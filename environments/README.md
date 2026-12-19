@@ -14,9 +14,11 @@ To inspect the same package through Grad, use `grad envs verify environments/mat
 
 If local tasks share a Docker build, link the whole `environment/` directory so Grad can track the build context. You can also share `instruction.md` and `task.toml` through file links.
 
-For local Compose tasks, keep mount and build paths relative to the project. Grad tracks the declared files and directories when you plan a run. For example, changing `env_file: ../settings.env` or switching a mounted directory link changes the task fingerprint. An unused virtual environment beside an image-only Compose file stays out of the plan.
+For local Compose tasks, Grad fingerprints the files the task uses. A build can use the task root (`build: ..`) or a shared context inside the suite. Edits to those inputs, file-backed settings or mounted data change the fingerprint. Keep bind mounts under the Compose project directory. The sandbox rejects parent paths in mounts.
 
-Grad uploads `tests/` as an archive. You can link the whole directory, but keep fixture directories inside it as ordinary directories. To exclude a stale `tests/.venv` link, add `.venv` to `tests/.dockerignore`. A trailing slash matches directories and misses a broken link.
+Grad skips `.git`, `.venv` and `__pycache__` directories when scanning a build context. Add those names to the context’s `.dockerignore` to keep Docker from copying them into your image.
+
+Grad uploads `tests/` as an archive. File links can point to files the verifier creates later inside that directory. Plans now reject nested directory links because the uploader silently skips them. If an existing task links `tests/fixtures` to another directory, copy the fixtures in or link the whole `tests/` directory instead. To exclude a stale `tests/.venv` link, add `.venv` to `tests/.dockerignore`. A trailing slash matches directories and misses a broken link.
 
 For a package others can pull or fork from Git, commit regular files with UTF-8 paths. Grad reports symlinks and submodules in the selected package and stops before writing a partial checkout.
 
