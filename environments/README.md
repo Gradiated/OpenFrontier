@@ -12,6 +12,10 @@ uvx --from harbor==0.30.0 harbor run -p environments/math-reasoning -a oracle
 
 To inspect the same package through Grad, use `grad envs verify environments/math-reasoning`. For an independent copy, run `grad envs pull grad/math-reasoning` in a fresh directory.
 
+If local tasks share a Docker build, link the whole `environment/` directory so Grad can track every file the Dockerfile copies. You can also link the whole `tests/` directory. Keep fixture directories inside it as ordinary directories. The sandbox skips nested directory links, so Grad rejects them before sampling.
+
+For a package others can pull or fork from Git, commit regular files with UTF-8 paths. Grad reports symlinks and submodules in the selected package and stops before writing a partial checkout.
+
 ## Training and evaluation
 
 The portable task asks an agent to solve the starter set as one batch. The agent gets the public inputs in `/workspace/inputs.json` and writes `/workspace/answers.json`. The verifier scores the fraction matching the references. For example, the line world task accepts move sequences. The math task expects final values as strings. These are small, deterministic integration checks. Exact wording is a poor metric for an open-ended task like summarization.
