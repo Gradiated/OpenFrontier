@@ -14,7 +14,9 @@ To inspect the same package through Grad, use `grad envs verify environments/mat
 
 If local tasks share a Docker build, link the whole `environment/` directory so Grad can track the build context. You can also share `instruction.md` and `task.toml` through file links.
 
-Docker Compose can mount a linked directory inside its project. Grad tracks the files at that path, including mounted dependencies such as `node_modules/`. The verifier works differently. Grad uploads `tests/` as an archive, so you can link the whole directory but should keep fixture directories inside it as ordinary directories. Remove broken links, including stale `.venv` links, before running.
+For local Compose tasks, keep mount and build paths relative to the project. Grad tracks the declared files and directories when you plan a run. For example, changing `env_file: ../settings.env` or switching a mounted directory link changes the task fingerprint. An unused virtual environment beside an image-only Compose file stays out of the plan.
+
+Grad uploads `tests/` as an archive. You can link the whole directory, but keep fixture directories inside it as ordinary directories. To exclude a stale `tests/.venv` link, add `.venv` to `tests/.dockerignore`. A trailing slash matches directories and misses a broken link.
 
 For a package others can pull or fork from Git, commit regular files with UTF-8 paths. Grad reports symlinks and submodules in the selected package and stops before writing a partial checkout.
 
