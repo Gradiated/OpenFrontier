@@ -12,7 +12,9 @@ uvx --from harbor==0.30.0 harbor run -p environments/math-reasoning -a oracle
 
 To inspect the same package through Grad, use `grad envs verify environments/math-reasoning`. For an independent copy, run `grad envs pull grad/math-reasoning` in a fresh directory.
 
-If local tasks share a Docker build, link the whole `environment/` directory so Grad can track every file the Dockerfile copies. You can also link the whole `tests/` directory. Keep fixture directories inside it as ordinary directories. The sandbox skips nested directory links, so Grad rejects them before sampling.
+If local tasks share a Docker build, link the whole `environment/` directory so Grad can track the build context. You can also share `instruction.md` and `task.toml` through file links.
+
+Docker Compose can mount a linked directory inside its project. Grad tracks the files at that path, including mounted dependencies such as `node_modules/`. The verifier works differently. Grad uploads `tests/` as an archive, so you can link the whole directory but should keep fixture directories inside it as ordinary directories. Remove broken links, including stale `.venv` links, before running.
 
 For a package others can pull or fork from Git, commit regular files with UTF-8 paths. Grad reports symlinks and submodules in the selected package and stops before writing a partial checkout.
 
