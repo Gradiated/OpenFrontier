@@ -5,7 +5,7 @@
 Yizhong Wang et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/self-instruct/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2212.10560"><img src="../../docs/assets/self-instruct-arxiv.svg" alt="arXiv 2212.10560"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ Each round removes duplicate prompts and exact seed matches. It omits the paperâ
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py self-instruct` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork self-instruct && cd self-instruct
 grad train --plan
 ```

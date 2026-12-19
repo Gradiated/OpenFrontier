@@ -1,11 +1,11 @@
-<sub>2023 &nbsp; / &nbsp; REASONING</sub>
+<sub>2023 &nbsp; / &nbsp; REASONING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # Math-Shepherd
 
 Peiyi Wang et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/math-shepherd/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2312.08935"><img src="../../docs/assets/math-shepherd-arxiv.svg" alt="arXiv 2312.08935"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ Sample completions of successive sentence prefixes and use any success as the pr
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py math-shepherd` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork math-shepherd && cd math-shepherd
 grad train --plan
 grad papers check

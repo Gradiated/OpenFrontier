@@ -1,11 +1,11 @@
-<sub>2024 &nbsp; / &nbsp; INSTRUCTION TUNING</sub>
+<sub>2024 &nbsp; / &nbsp; INSTRUCTION TUNING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # Aya
 
 Ahmet Üstün et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/aya/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2402.07827"><img src="../../docs/assets/aya-arxiv.svg" alt="arXiv 2402.07827"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ Two equal-budget runs use English alone or four languages. The multilingual set 
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py aya` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork aya && cd aya
 grad train --plan
 grad papers check

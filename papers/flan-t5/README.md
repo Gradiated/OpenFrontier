@@ -5,7 +5,7 @@
 Hyung Won Chung et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/flan-t5/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2210.11416"><img src="../../docs/assets/flan-t5-arxiv.svg" alt="arXiv 2210.11416"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ The run isolates the mixture of direct and worked answers on a causal model. It 
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py flan-t5` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork flan-t5 && cd flan-t5
 grad train --plan
 ```

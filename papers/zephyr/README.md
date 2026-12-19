@@ -5,7 +5,7 @@
 Lewis Tunstall et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/zephyr/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2310.16944"><img src="../../docs/assets/zephyr-arxiv.svg" alt="arXiv 2310.16944"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ The original pipeline used UltraChat and UltraFeedback. This shorter run uses th
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py zephyr` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork zephyr && cd zephyr
 grad train --plan
 ```

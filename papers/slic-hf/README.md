@@ -5,7 +5,7 @@
 Yao Zhao et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/slic-hf/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2305.10425"><img src="../../docs/assets/slic-hf-arxiv.svg" alt="arXiv 2305.10425"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ This uses a pairwise hinge on sequence log likelihood and a small cross-entropy 
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py slic-hf` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork slic-hf && cd slic-hf
 grad train --plan
 ```

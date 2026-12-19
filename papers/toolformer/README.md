@@ -1,11 +1,11 @@
-<sub>2023 &nbsp; / &nbsp; AGENT TRAINING</sub>
+<sub>2023 &nbsp; / &nbsp; AGENT TRAINING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # Toolformer
 
 Timo Schick et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/toolformer/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2302.04761"><img src="../../docs/assets/toolformer-arxiv.svg" alt="arXiv 2302.04761"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ For supplied candidate expressions, score the answer with the result, with the c
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py toolformer` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork toolformer && cd toolformer
 grad train --plan
 grad papers check

@@ -1,11 +1,11 @@
-<sub>2023 &nbsp; / &nbsp; REASONING</sub>
+<sub>2023 &nbsp; / &nbsp; REASONING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # Scaling Mathematical Reasoning
 
 Zheng Yuan et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/math-scaling/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2308.01825"><img src="../../docs/assets/math-scaling-arxiv.svg" alt="arXiv 2308.01825"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ Three nested subsets use the same shuffle and number of batches. This single-mod
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py math-scaling` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork math-scaling && cd math-scaling
 grad train --plan
 grad papers check

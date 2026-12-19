@@ -1,11 +1,11 @@
-<sub>2025 &nbsp; / &nbsp; AGENT TRAINING</sub>
+<sub>2025 &nbsp; / &nbsp; AGENT TRAINING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # RAGEN
 
 Zihan Wang et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/ragen/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2504.20073"><img src="../../docs/assets/ragen-arxiv.svg" alt="arXiv 2504.20073"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ A three-turn line game uses group-relative trajectory rewards and skips groups w
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py ragen` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork ragen && cd ragen
 grad train --plan
 grad papers check

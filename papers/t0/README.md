@@ -5,7 +5,7 @@
 Victor Sanh et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/t0/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2110.08207"><img src="../../docs/assets/t0-arxiv.svg" alt="arXiv 2110.08207"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ The fork applies three templates to each example. It uses a small decoder-only m
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py t0` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork t0 && cd t0
 grad train --plan
 ```

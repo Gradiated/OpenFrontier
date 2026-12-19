@@ -1,11 +1,11 @@
-<sub>2024 &nbsp; / &nbsp; REASONING</sub>
+<sub>2024 &nbsp; / &nbsp; REASONING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # ReST-MCTS*
 
 Dan Zhang et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/rest-mcts/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2406.03816"><img src="../../docs/assets/rest-mcts-arxiv.svg" alt="arXiv 2406.03816"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ Start with two ways to finish a calculation. An upper confidence bound picks whi
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py rest-mcts` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork rest-mcts && cd rest-mcts
 grad train --plan
 grad papers check

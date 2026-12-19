@@ -1,11 +1,11 @@
-<sub>2025 &nbsp; / &nbsp; REINFORCEMENT LEARNING</sub>
+<sub>2025 &nbsp; / &nbsp; REINFORCEMENT LEARNING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # Open-Reasoner-Zero
 
 Jingcheng Hu et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/open-reasoner-zero/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2503.24290"><img src="../../docs/assets/open-reasoner-zero-arxiv.svg" alt="arXiv 2503.24290"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ This is a PPO update with unit discount and unit GAE decay. A running table of p
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py open-reasoner-zero` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork open-reasoner-zero && cd open-reasoner-zero
 grad train --plan
 grad papers check

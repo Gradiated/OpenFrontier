@@ -1,11 +1,11 @@
-<sub>2025 &nbsp; / &nbsp; AGENT TRAINING</sub>
+<sub>2025 &nbsp; / &nbsp; AGENT TRAINING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # Memory-R1
 
 Sikuan Yan et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/memory-r1/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2508.19828"><img src="../../docs/assets/memory-r1-arxiv.svg" alt="arXiv 2508.19828"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ A shared policy writes a note and answers a follow-up. Both turns must contain t
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py memory-r1` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork memory-r1 && cd memory-r1
 grad train --plan
 grad papers check

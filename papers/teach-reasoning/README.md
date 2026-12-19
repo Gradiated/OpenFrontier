@@ -5,7 +5,7 @@
 Lucie Charlotte Magister et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/teach-reasoning/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2212.08410"><img src="../../docs/assets/teach-reasoning-arxiv.svg" alt="arXiv 2212.08410"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ This fork trains on worked examples from a single task. The original study explo
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py teach-reasoning` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork teach-reasoning && cd teach-reasoning
 grad train --plan
 ```

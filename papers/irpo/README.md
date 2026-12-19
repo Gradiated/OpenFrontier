@@ -5,7 +5,7 @@
 Richard Yuanzhe Pang et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/irpo/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2404.19733"><img src="../../docs/assets/irpo-arxiv.svg" alt="arXiv 2404.19733"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ Each update uses the first correct and incorrect answer in a mixed group. The re
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py irpo` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork irpo && cd irpo
 grad train --plan
 ```

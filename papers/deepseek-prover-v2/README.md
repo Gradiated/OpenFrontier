@@ -1,11 +1,11 @@
-<sub>2025 &nbsp; / &nbsp; REASONING</sub>
+<sub>2025 &nbsp; / &nbsp; REASONING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # DeepSeek-Prover-V2
 
 Z. Z. Ren et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/deepseek-prover-v2/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2504.21801"><img src="../../docs/assets/deepseek-prover-v2-arxiv.svg" alt="arXiv 2504.21801"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ The cold-start stage uses supplied Lean proof fragments. There is no Lean kernel
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py deepseek-prover-v2` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork deepseek-prover-v2 && cd deepseek-prover-v2
 grad train --plan
 grad papers check

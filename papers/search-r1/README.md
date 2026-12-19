@@ -1,11 +1,11 @@
-<sub>2025 &nbsp; / &nbsp; AGENT TRAINING</sub>
+<sub>2025 &nbsp; / &nbsp; AGENT TRAINING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # Search-R1
 
 Bowen Jin et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/search-r1/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2503.09516"><img src="../../docs/assets/search-r1-arxiv.svg" alt="arXiv 2503.09516"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ Two turns share one reward. Grad masks the retrieved note. The search engine her
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py search-r1` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork search-r1 && cd search-r1
 grad train --plan
 grad papers check

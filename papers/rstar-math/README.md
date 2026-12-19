@@ -1,11 +1,11 @@
-<sub>2025 &nbsp; / &nbsp; REASONING</sub>
+<sub>2025 &nbsp; / &nbsp; REASONING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # rStar-Math
 
 Xinyu Guan et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/rstar-math/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2501.04519"><img src="../../docs/assets/rstar-math-arxiv.svg" alt="arXiv 2501.04519"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ A process preference judge compares two supplied branches by rollout success. Ti
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py rstar-math` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork rstar-math && cd rstar-math
 grad train --plan
 grad papers check

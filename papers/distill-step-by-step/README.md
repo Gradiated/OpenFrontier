@@ -5,7 +5,7 @@
 Cheng-Yu Hsieh et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/distill-step-by-step/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2305.02301"><img src="../../docs/assets/distill-step-by-step-arxiv.svg" alt="arXiv 2305.02301"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ The example uses a causal model and worked math solutions as a substitute for th
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py distill-step-by-step` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork distill-step-by-step && cd distill-step-by-step
 grad train --plan
 ```

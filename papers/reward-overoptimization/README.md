@@ -1,11 +1,11 @@
-<sub>2022 &nbsp; / &nbsp; PREFERENCE LEARNING</sub>
+<sub>2022 &nbsp; / &nbsp; PREFERENCE LEARNING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # Reward Overoptimization
 
 Leo Gao et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/reward-overoptimization/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2210.10760"><img src="../../docs/assets/reward-overoptimization-arxiv.svg" alt="arXiv 2210.10760"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ Compare best-of-one with best-of-four using a deliberately imperfect proxy. Trac
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py reward-overoptimization` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork reward-overoptimization && cd reward-overoptimization
 grad train --plan
 grad papers check

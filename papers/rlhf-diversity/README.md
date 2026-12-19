@@ -1,11 +1,11 @@
-<sub>2023 &nbsp; / &nbsp; PREFERENCE LEARNING</sub>
+<sub>2023 &nbsp; / &nbsp; PREFERENCE LEARNING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # RLHF Generalisation and Diversity
 
 Robert Kirk et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/rlhf-diversity/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2310.06452"><img src="../../docs/assets/rlhf-diversity-arxiv.svg" alt="arXiv 2310.06452"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ Log the fraction of unique sampled strings on training prompts before each super
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py rlhf-diversity` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork rlhf-diversity && cd rlhf-diversity
 grad train --plan
 grad papers check

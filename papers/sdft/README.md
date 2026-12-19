@@ -7,7 +7,7 @@ SDFT helps a model learn to answer on its own by using a version of itself that 
 Idan Shenfeld, Mehul Damani, Jonas Hübotter, and Pulkit Agrawal · MIT and ETH Zurich
 
 <p>
-  <a href="https://console.gradiated.com/papers/sdft/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2601.19897"><img src="../../docs/assets/sdft-arxiv.svg" alt="arXiv 2601.19897"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,10 +20,15 @@ The student answers the bare question. A frozen copy of its initial weights rece
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py sdft` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 Install [uv](https://docs.astral.sh/uv/) for the isolated Python driver. Forking uses Git. Planning needs neither an account nor a GPU.
 
 ```sh
-brew install gradiated/tap/grad
 grad papers fork sdft && cd sdft && grad train --plan
 ```
 

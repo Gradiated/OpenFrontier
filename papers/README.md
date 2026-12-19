@@ -1,18 +1,17 @@
 # Fork a paper
 
-Start with a working training loop and change one thing. Each example isolates a post-training idea on a small model. Each fork starts with a few synthetic examples. Replace them before drawing conclusions about the method. These examples do not reproduce the published scores.
+Browse [the complete catalog](INDEX.md) and [install the paper CLI](../README.md#install-the-paper-cli). Start with a working training loop and change one thing. Each example isolates a post-training idea on a small model. Each fork starts with a few synthetic examples. Replace them before drawing conclusions about the method. These examples do not reproduce the published scores.
 
 ```sh
-brew install gradiated/tap/grad
 grad papers list
 grad papers fork dr-grpo && cd dr-grpo && grad train --plan
 ```
 
-Git fetches the latest Grad tree. Planning reads local files without signing in or running Python. Review the code, then run `grad papers check` with [uv](https://docs.astral.sh/uv/) installed. It exercises the update with synthetic responses and the Python SDK. The fork’s `requirements.txt` pins the published SDK used to test that revision. Examples marked `torch = true` use PyTorch for the loss.
+Git fetches the latest OpenFrontier commit. Planning reads local files without signing in or running Python. Review the code, then run `grad papers check` with [uv](https://docs.astral.sh/uv/) installed. It exercises the update with synthetic responses and the Python SDK. The fork’s `requirements.txt` pins the published SDK used to test that revision. Examples marked `torch = true` use PyTorch for the loss.
 
 ## Work in Python
 
-A fork gives you an editable `train.py`. Import its functions in a notebook or plug them into a loop you already own. The Grad CLI copies [grad.training](../sdks/python/grad/training.py) from the same commit into the fork as `training.py`, so changing a helper never changes another fork. Use a Python 3.11+ environment with the fork's requirements installed. For a method marked `torch = true`, also install NumPy and PyTorch.
+A fork gives you an editable `train.py`. Import its functions in a notebook or plug them into a loop you already own. The Grad CLI copies [the shared training functions](_shared/training.py) from the same commit into the fork as `training.py`, so changing a helper never changes another fork. Use a Python 3.11+ environment with the fork's requirements installed. For a method marked `torch = true`, also install NumPy and PyTorch.
 
 In a Dr. GRPO fork, try these commands after inspecting the source.
 
@@ -122,7 +121,7 @@ The fork puts the paper's method in `train.py` and settings in `paper.toml`. It 
 
 - **Training environment** — Change `tasks.jsonl` or the reward in `environment.py`. To add a task, copy the folder, keep `load_tasks(path)` and `build(tasks)`, and set `environment` in the manifest to the new folder name. Distillation uses the task prompts and teacher scores.
 - **Benchmark** — Edit the dataset and decoding defaults in `benchmark.toml`. The dataset import supplies the grader. An eval measures named models using that protocol. Command-line settings override the defaults. Pin the version with `--dataset-version` for repeated comparisons.
-- **Agent workflow** — Use `--json` on list, fork, check, plan and train. Use `--source /path/to/grad` on list, fork and pull to read a local Git checkout's HEAD. Set `GRAD_PYTHON` to an interpreter with the SDK installed to skip uv.
+- **Agent workflow** — Use `--json` on list, fork, check, plan and train. Use `--source /path/to/OpenFrontier` on list, fork and pull to read a local Git checkout's HEAD. Set `GRAD_PYTHON` to an interpreter with the SDK installed to skip uv.
 
 You can also pull just the pieces you need from any directory.
 

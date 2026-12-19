@@ -7,7 +7,7 @@ Generate several answers to the same question and reinforce the ones that score 
 Shao et al. · DeepSeek
 
 <p>
-  <a href="https://console.gradiated.com/papers/grpo/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2402.03300"><img src="../../docs/assets/grpo-arxiv.svg" alt="arXiv 2402.03300"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,10 +20,15 @@ Sample a group for the same question. A correct answer in a mixed group gets a p
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py grpo` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 Install [uv](https://docs.astral.sh/uv/) for the isolated Python driver. Forking uses Git. Planning needs neither an account nor a GPU.
 
 ```sh
-brew install gradiated/tap/grad
 grad papers fork grpo && cd grpo && grad train --plan
 ```
 

@@ -1,11 +1,11 @@
-<sub>2023 &nbsp; / &nbsp; PREFERENCE LEARNING</sub>
+<sub>2023 &nbsp; / &nbsp; PREFERENCE LEARNING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # Fine-Grained Human Feedback
 
 Zeqiu Wu et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/fine-grained-rlhf/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2306.01693"><img src="../../docs/assets/fine-grained-rlhf-arxiv.svg" alt="arXiv 2306.01693"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ Train a critique and a revision with explicit error categories. These are whole-
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py fine-grained-rlhf` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork fine-grained-rlhf && cd fine-grained-rlhf
 grad train --plan
 grad papers check

@@ -1,6 +1,6 @@
 # 100 highly cited post-training papers
 
-Each linked folder contains an editable small-model experiment. Open the README for the question, the part of the method that runs, and an ablation. A working training loop is only the first step toward reproducing a published result. No score in this table is a Grad result.
+Each linked folder contains an editable small-model experiment. Open the README for the question, the part of the method that runs, and an ablation. A working training loop is only the first step toward reproducing a published result. No score in this table is an OpenFrontier result.
 
 ## Selection
 
@@ -10,7 +10,7 @@ The table contains the 100 highest counts in that screened set. Each count links
 
 Each entry links to an executable small-model method or a specific training stage. The 45 reduced studies use substitutes such as a local document index, a smaller reward head or a supervised stage. Read each folder’s scope before comparing results. Earlier examples also simplify the published training setups. Four further examples outside this selection remain available in `grad papers list`.
 
-| Rank | Work | Citations | Grad example |
+| Rank | Work | Citations | OpenFrontier example |
 | ---: | --- | ---: | --- |
 | 1 | [Training Language Models to Follow Instructions with Human Feedback](https://doi.org/10.52202/068431-2011) | [33,543](https://openalex.org/W7133211372) | [instructgpt](instructgpt/) · reduced study |
 | 2 | [DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning](https://doi.org/10.1038/s41586-025-09422-z) | [20,981](https://openalex.org/W4414281281) | [r1-zero](r1-zero/) |

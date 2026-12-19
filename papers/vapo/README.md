@@ -7,7 +7,7 @@ VAPO uses a critic to estimate how likely a partial solution is to end in a corr
 Yue et al. · ByteDance Seed
 
 <p>
-  <a href="https://console.gradiated.com/papers/vapo/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2504.05118"><img src="../../docs/assets/vapo-arxiv.svg" alt="arXiv 2504.05118"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,10 +20,15 @@ A small critic remembers how often each token prefix led to a correct answer. Th
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py vapo` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 Install [uv](https://docs.astral.sh/uv/) for the isolated Python driver. Forking uses Git. Planning needs neither an account nor a GPU.
 
 ```sh
-brew install gradiated/tap/grad
 grad papers fork vapo && cd vapo && grad train --plan
 ```
 

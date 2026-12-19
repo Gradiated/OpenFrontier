@@ -5,7 +5,7 @@
 Yu Meng et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/simpo/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2405.14734"><img src="../../docs/assets/simpo-arxiv.svg" alt="arXiv 2405.14734"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ The fork uses β = 2 and a margin of 1 on paired responses. UltraFeedback suppli
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py simpo` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork simpo && cd simpo
 grad train --plan
 ```

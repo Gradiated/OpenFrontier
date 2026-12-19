@@ -5,7 +5,7 @@
 Yuntao Bai et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/constitutional-ai/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2212.08073"><img src="../../docs/assets/constitutional-ai-arxiv.svg" alt="arXiv 2212.08073"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ This isolates supervised revision. It uses a single principle and omits the late
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py constitutional-ai` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork constitutional-ai && cd constitutional-ai
 grad train --plan
 ```

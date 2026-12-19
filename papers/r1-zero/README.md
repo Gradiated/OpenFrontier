@@ -5,7 +5,7 @@
 Daya Guo et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/r1-zero/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2501.12948"><img src="../../docs/assets/r1-zero-arxiv.svg" alt="arXiv 2501.12948"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ This run checks a boxed answer instead of the original reasoning tags. It isolat
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py r1-zero` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork r1-zero && cd r1-zero
 grad train --plan
 ```

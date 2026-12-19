@@ -1,0 +1,113 @@
+<p align="center">
+  <img src="docs/assets/openfrontier.svg" alt="OpenFrontier" width="100%">
+</p>
+
+<h3 align="center">Post-training papers you can run, inspect and change.</h3>
+
+<p align="center">
+  <a href="papers/INDEX.md"><img alt="104 paper examples" src="https://img.shields.io/badge/papers-104-e76c39"></a>
+  <a href="environments/"><img alt="15 environments" src="https://img.shields.io/badge/environments-15-397475"></a>
+  <a href="benchmarks/"><img alt="13 benchmarks" src="https://img.shields.io/badge/benchmarks-13-417495"></a>
+  <a href="https://github.com/Gradiated/OpenFrontier/actions/workflows/check.yml"><img alt="Paper checks" src="https://github.com/Gradiated/OpenFrontier/actions/workflows/check.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-263842"></a>
+</p>
+
+<p align="center">
+  <a href="#quickstart"><b>Quickstart</b></a> ·
+  <a href="papers/INDEX.md"><b>Browse papers</b></a> ·
+  <a href="#fork-a-paper"><b>Fork a paper</b></a> ·
+  <a href="papers/README.md"><b>Training guide</b></a> ·
+  <a href="CONTRIBUTING.md"><b>Contribute</b></a>
+</p>
+
+**Why do wrong answers get longer during training?** Imagine two equally wrong answers. One takes 100 tokens, the other takes 400. If you divide the penalty by the length of each answer, every token in the longer mistake gets a quarter of the penalty.
+
+That one line of code is half the story behind [Dr. GRPO](papers/dr-grpo/). The other half is how you score an answer relative to its peers.
+
+```diff
+- advantage = (reward - group_mean) / group_std
++ advantage = reward - group_mean
+
+- token_weight = advantage / response_length
++ token_weight = advantage / max_tokens
+```
+
+Which change matters more? [Run all four combinations](papers/dr-grpo/experiments.py), keep the model and questions fixed, and measure how long the mistakes get.
+
+OpenFrontier is a collection of small-model experiments built around questions like this. Each folder pairs a paper with readable Python, a training setup and something worth changing.
+
+## Quickstart
+
+With [uv](https://docs.astral.sh/uv/) installed, try the four-way comparison on your laptop. No GPU, account or model download required.
+
+```sh
+git clone https://github.com/Gradiated/OpenFrontier.git
+cd OpenFrontier
+uv run verify.py dr-grpo --experiment ablation
+```
+
+This runs the [loss tests](papers/dr-grpo/test_objective.py) and exercises the training loop with synthetic responses. It checks the math and the wiring. To measure what a model learns, [train it](#fork-a-paper).
+
+Try changing the length divisor in [train.py](papers/dr-grpo/train.py) and run the check again. Which test catches it?
+
+## Pick a question
+
+| | Paper | Open the implementation |
+| --- | --- | --- |
+| Why do wrong answers get longer? | [Dr. GRPO](papers/dr-grpo/) | [Loss](papers/dr-grpo/train.py) · [Ablations](papers/dr-grpo/experiments.py) |
+| What if every answer gets the same reward? | [DAPO](papers/dapo/) | [Sampler and clipping](papers/dapo/train.py) |
+| How strongly should one preference change a model? | [DPO](papers/dpo/) | [Objective](papers/dpo/train.py) · [β sweep](papers/dpo/experiments.py) |
+| Can a model learn from a problem it got wrong? | [STaR](papers/star/) | [Retry with a hint](papers/star/train.py) |
+| Who should write the training answers? | [GKD](papers/gkd/) | [Student rollouts](papers/gkd/train.py) |
+| Can a correct answer teach a model what to search for? | [Search-R1](papers/search-r1/) | [Training loop](papers/search-r1/train.py) · [Search environment](environments/search/) |
+| When is it worth calling a calculator? | [ReTool](papers/retool/) | [Training loop](papers/retool/train.py) · [Tool](environments/arithmetic-tool/) |
+
+**[Browse all 104 examples by topic →](papers/INDEX.md)**
+
+## Fork a paper
+
+A paper fork is a directory you own. [Grad](https://github.com/Gradiated/grad) pulls the training code, tasks, scoring logic and benchmark settings together at one Git revision. Open the files in your editor, import a function in a notebook or hand the folder to a coding agent.
+
+> The paper commands are in [Grad PR #274](https://github.com/Gradiated/grad/pull/274). If your version lacks `grad papers`, follow the [source install](#install-the-paper-cli) below. The quickstart above works independently.
+
+```sh
+grad papers fork dr-grpo
+cd dr-grpo
+grad train --experiment ablation --plan
+grad papers check --experiment ablation
+```
+
+The plan shows the model, runs and total training budget. Review the code before running a check. When you're ready to train, run `grad train --experiment ablation` with a Grad SDK key, or follow the [local GPU instructions](papers/README.md#train-and-compare). Cloud training and evaluation can incur charges.
+
+| To change… | Edit |
+| --- | --- |
+| How a model learns | [train.py](papers/dr-grpo/train.py) |
+| Which variants to compare | [experiments.py](papers/dr-grpo/experiments.py) |
+| The model, data source or budget | [paper.toml](papers/dr-grpo/paper.toml) |
+| What counts as a correct answer | [environments/](environments/) |
+| How to measure the result | [benchmarks/](benchmarks/) |
+
+The [training guide](papers/README.md) shows how to combine one paper’s loss with another’s sampler, bring your own data and evaluate checkpoints side by side.
+
+## What has been reproduced?
+
+**These are implementations and experiments.** A passing check means the code ran on synthetic examples. It tells you nothing about benchmark accuracy.
+
+The [citation index](papers/CITATIONS.md) explains how we selected 100 papers and identifies 45 reduced studies. For instance, [InstructGPT](papers/instructgpt/) focuses on ranking preferences, and [Search-R1](papers/search-r1/) searches four local documents. Four additional examples are included in the [full catalog](papers/INDEX.md).
+
+When you test a claim, share the exact code revision, model, data, seeds, baseline and evaluation settings. A well-documented result that disagrees with a paper is especially useful. [Contributions are welcome.](CONTRIBUTING.md)
+
+## Install the paper CLI
+
+With [Rust](https://rustup.rs/) and Git installed, build the revision that reads this repository.
+
+```sh
+cargo install --locked --git https://github.com/Gradiated/grad.git --rev 5e260f6e7b29624456e219e539289ca4b9b90748 grad-cli
+grad papers list
+```
+
+To fork from your own committed changes, run `grad papers fork dr-grpo --source "$PWD"` at the root of your OpenFrontier clone. Use `uv run verify.py dr-grpo` to check uncommitted edits.
+
+---
+
+Maintained by [Gradiated](https://gradiated.com) and [contributors](https://github.com/Gradiated/OpenFrontier/graphs/contributors). Code is released under the [MIT license](LICENSE). Papers, datasets and models retain their own licenses.

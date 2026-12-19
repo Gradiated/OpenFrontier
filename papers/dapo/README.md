@@ -7,7 +7,7 @@ DAPO trains on questions with mixed outcomes and gives promising rare tokens mor
 Yu et al. · ByteDance Seed
 
 <p>
-  <a href="https://console.gradiated.com/papers/dapo/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2503.14476"><img src="../../docs/assets/dapo-arxiv.svg" alt="arXiv 2503.14476"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,10 +20,15 @@ Draw more questions until the batch contains groups with mixed outcomes or you r
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py dapo` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 Install [uv](https://docs.astral.sh/uv/) for the isolated Python driver. Forking uses Git. Planning needs neither an account nor a GPU.
 
 ```sh
-brew install gradiated/tap/grad
 grad papers fork dapo && cd dapo && grad train --plan
 ```
 

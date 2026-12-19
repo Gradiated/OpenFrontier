@@ -7,7 +7,7 @@ CISPO lets useful tokens keep contributing when GRPO would stop reinforcing them
 MiniMax Team · MiniMax
 
 <p>
-  <a href="https://console.gradiated.com/papers/cispo/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2506.13585"><img src="../../docs/assets/cispo-arxiv.svg" alt="arXiv 2506.13585"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,10 +20,15 @@ Clip the importance weight and stop gradients through that weight. A useful toke
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py cispo` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 Install [uv](https://docs.astral.sh/uv/) for the isolated Python driver. Forking uses Git. Planning needs neither an account nor a GPU.
 
 ```sh
-brew install gradiated/tap/grad
 grad papers fork cispo && cd cispo && grad train --plan
 ```
 

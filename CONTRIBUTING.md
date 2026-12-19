@@ -1,0 +1,17 @@
+# Contributing to OpenFrontier
+
+A good contribution makes one research question easier to test. Small fixes to losses, task graders and data preparation are welcome. If the code and the paper disagree, point to the equation, figure or passage and show a small input that exposes the difference.
+
+## Add a paper
+
+1. Pick a question the authors tested. Link the paper and the authors’ code. Say which part runs here and what you changed for a smaller model.
+2. Start from a similar folder in [the catalog](papers/INDEX.md). Keep the method visible in `train.py`. Use [shared functions](papers/_shared/training.py) for routine work. Put comparisons in `experiments.py` and their defaults in `paper.toml`.
+3. Reuse an [environment](environments/) and a [benchmark](benchmarks/) when they fit. Keep training and evaluation examples separate. Use synthetic starter tasks and link to any external data with its revision and terms.
+4. Write a test for something that could silently go wrong. For example, [DPO](papers/dpo/test_objective.py) checks the direction of the gradient and [Dr. GRPO](papers/dr-grpo/test_objective.py) checks the penalty per token.
+5. Add an entry to [papers/INDEX.md](papers/INDEX.md). Leave the historical citation ranking intact. Run `uv run verify.py YOUR-PAPER` from the repository root. Run `uv run verify.py all` for changes to shared code. Some examples install PyTorch.
+
+## Report a result
+
+Include the paper’s claim, your hypothesis, source commit, model revision, data splits, seeds, settings, hardware, runtime and evaluation command. Show the baseline alongside your change. Link public logs or checkpoints when you can share them. Identify any failures and how the setup differs from the original.
+
+Keep API keys, private data, model weights and generated run directories out of Git. Only share material you have permission to publish.

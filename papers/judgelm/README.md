@@ -5,7 +5,7 @@
 Lianghui Zhu et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/judgelm/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2310.17631"><img src="../../docs/assets/judgelm-arxiv.svg" alt="arXiv 2310.17631"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ This is binary verdict training on preference pairs. The original judges also pr
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py judgelm` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork judgelm && cd judgelm
 grad train --plan
 ```

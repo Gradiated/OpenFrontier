@@ -1,11 +1,11 @@
-<sub>2022 &nbsp; / &nbsp; PREFERENCE LEARNING</sub>
+<sub>2022 &nbsp; / &nbsp; PREFERENCE LEARNING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # Helpful and Harmless RLHF
 
 Yuntao Bai et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/hh-rlhf/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2204.05862"><img src="../../docs/assets/hh-rlhf-arxiv.svg" alt="arXiv 2204.05862"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ This fits two kinds of verbal preference judgments using supplied helpfulness an
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py hh-rlhf` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork hh-rlhf && cd hh-rlhf
 grad train --plan
 grad papers check

@@ -1,11 +1,11 @@
-<sub>2021 &nbsp; / &nbsp; INSTRUCTION TUNING</sub>
+<sub>2021 &nbsp; / &nbsp; INSTRUCTION TUNING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # Recursively Summarizing Books
 
 Jeff Wu et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/recursive-summarization/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2109.10862"><img src="../../docs/assets/recursive-summarization-arxiv.svg" alt="arXiv 2109.10862"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ Two levels of supervised examples teach section and parent summaries. The short 
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py recursive-summarization` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork recursive-summarization && cd recursive-summarization
 grad train --plan
 grad papers check

@@ -1,11 +1,11 @@
-<sub>2023 &nbsp; / &nbsp; PREFERENCE LEARNING</sub>
+<sub>2023 &nbsp; / &nbsp; PREFERENCE LEARNING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # AlpacaFarm
 
 Yann Dubois et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/alpacafarm/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2305.14387"><img src="../../docs/assets/alpacafarm-arxiv.svg" alt="arXiv 2305.14387"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ Three rubric prompts simulate an annotator pool with the same frozen model. The 
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py alpacafarm` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork alpacafarm && cd alpacafarm
 grad train --plan
 grad papers check

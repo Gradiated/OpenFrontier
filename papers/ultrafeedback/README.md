@@ -5,7 +5,7 @@
 Ganqu Cui et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/ultrafeedback/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2310.01377"><img src="../../docs/assets/ultrafeedback-arxiv.svg" alt="arXiv 2310.01377"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ The fork consumes the public binarized split and trains DPO on filtered pairs. I
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py ultrafeedback` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork ultrafeedback && cd ultrafeedback
 grad train --plan
 ```

@@ -8,6 +8,7 @@ import argparse
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
 import tomllib
 from pathlib import Path
@@ -29,6 +30,8 @@ def verify(folder, experiment):
         "uv",
         "run",
         "--no-project",
+        "--python",
+        sys.executable,
         "--with-requirements",
         str(SHARED / "requirements.txt"),
     ]
@@ -73,8 +76,9 @@ def main():
             verify(folder, args.experiment)
         except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as error:
             parser.exit(1, f"{folder.name} failed: {error}\n")
+    noun = "paper" if len(folders) == 1 else "papers"
     print(
-        f"\nPassed {len(folders)} paper(s) with synthetic responses. No model was trained."
+        f"\nPassed {len(folders)} {noun} with synthetic responses. No model was trained."
     )
 
 

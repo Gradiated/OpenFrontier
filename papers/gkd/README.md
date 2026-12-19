@@ -7,7 +7,7 @@ The student writes its own answer and learns what the teacher would predict next
 Agarwal et al. · Google DeepMind
 
 <p>
-  <a href="https://console.gradiated.com/papers/gkd/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2306.13649"><img src="../../docs/assets/gkd-arxiv.svg" alt="arXiv 2306.13649"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,10 +20,15 @@ The student samples an answer. A frozen larger teacher scores the tokens along t
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py gkd` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 Install [uv](https://docs.astral.sh/uv/) for the isolated Python driver. Forking uses Git. Planning needs neither an account nor a GPU.
 
 ```sh
-brew install gradiated/tap/grad
 grad papers fork gkd && cd gkd && grad train --plan
 ```
 

@@ -5,7 +5,7 @@
 Lichang Chen et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/alpagasus/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2307.08701"><img src="../../docs/assets/alpagasus-arxiv.svg" alt="arXiv 2307.08701"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ The example keeps answers rated at least 4.5. UltraFeedback provides a scored su
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py alpagasus` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork alpagasus && cd alpagasus
 grad train --plan
 ```

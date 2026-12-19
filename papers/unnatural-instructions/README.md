@@ -5,7 +5,7 @@
 Or Honovich et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/unnatural-instructions/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2212.09689"><img src="../../docs/assets/unnatural-instructions-arxiv.svg" alt="arXiv 2212.09689"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ The fork generates tasks from a few examples and adds a paraphrase for each. The
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py unnatural-instructions` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork unnatural-instructions && cd unnatural-instructions
 grad train --plan
 ```

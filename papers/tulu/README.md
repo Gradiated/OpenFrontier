@@ -1,11 +1,11 @@
-<sub>2023 &nbsp; / &nbsp; INSTRUCTION TUNING</sub>
+<sub>2023 &nbsp; / &nbsp; INSTRUCTION TUNING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # Tülu
 
 Yizhong Wang et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/tulu/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2306.04751"><img src="../../docs/assets/tulu-arxiv.svg" alt="arXiv 2306.04751"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ The narrow run draws a single category from the same synthetic collection as the
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py tulu` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork tulu && cd tulu
 grad train --plan
 grad papers check

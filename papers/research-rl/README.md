@@ -1,11 +1,11 @@
-<sub>2025 &nbsp; / &nbsp; AGENT TRAINING</sub>
+<sub>2025 &nbsp; / &nbsp; AGENT TRAINING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # ReSearch
 
 Mingyang Chen et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/research-rl/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2503.19470"><img src="../../docs/assets/research-rl-arxiv.svg" alt="arXiv 2503.19470"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ One search action and one answer get a combined format and outcome reward. The f
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py research-rl` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork research-rl && cd research-rl
 grad train --plan
 grad papers check

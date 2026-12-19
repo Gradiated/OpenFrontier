@@ -1,11 +1,11 @@
-<sub>2025 &nbsp; / &nbsp; REINFORCEMENT LEARNING</sub>
+<sub>2025 &nbsp; / &nbsp; REINFORCEMENT LEARNING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # Kimi k1.5
 
 Kimi Team et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/kimi-k1-5/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2501.12599"><img src="../../docs/assets/kimi-k1-5-arxiv.svg" alt="arXiv 2501.12599"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ This text-only run isolates a group-relative length reward with a correctness fl
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py kimi-k1-5` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork kimi-k1-5 && cd kimi-k1-5
 grad train --plan
 grad papers check

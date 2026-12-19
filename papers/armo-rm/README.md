@@ -1,11 +1,11 @@
-<sub>2024 &nbsp; / &nbsp; PREFERENCE LEARNING</sub>
+<sub>2024 &nbsp; / &nbsp; PREFERENCE LEARNING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # ArmoRM
 
 Haoxiang Wang et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/armo-rm/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2406.12845"><img src="../../docs/assets/armo-rm-arxiv.svg" alt="arXiv 2406.12845"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ A two-way gate learns from pair rankings using fixed attribute labels. The proba
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py armo-rm` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork armo-rm && cd armo-rm
 grad train --plan
 grad papers check

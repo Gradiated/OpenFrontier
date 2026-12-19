@@ -1,11 +1,11 @@
-<sub>2023 &nbsp; / &nbsp; PREFERENCE LEARNING</sub>
+<sub>2023 &nbsp; / &nbsp; PREFERENCE LEARNING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # Safe RLHF
 
 Josef Dai et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/safe-rlhf/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2310.12773"><img src="../../docs/assets/safe-rlhf-arxiv.svg" alt="arXiv 2310.12773"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ A constrained two-action policy uses fixed helpfulness and privacy labels and an
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py safe-rlhf` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork safe-rlhf && cd safe-rlhf
 grad train --plan
 grad papers check

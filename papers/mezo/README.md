@@ -1,11 +1,11 @@
-<sub>2023 &nbsp; / &nbsp; PREFERENCE LEARNING</sub>
+<sub>2023 &nbsp; / &nbsp; PREFERENCE LEARNING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # MeZO
 
 Sadhika Malladi et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/mezo/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2305.17333"><img src="../../docs/assets/mezo-arxiv.svg" alt="arXiv 2305.17333"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ The fork runs a two-sided zeroth-order optimizer on a local two-feature ranking 
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py mezo` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork mezo && cd mezo
 grad train --plan
 grad papers check

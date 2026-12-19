@@ -5,7 +5,7 @@
 Nathan O. Lambert et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/tulu-3/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2411.15124"><img src="../../docs/assets/tulu-3-arxiv.svg" alt="arXiv 2411.15124"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ The small run reuses the preferred answers for supervision, keeps the original r
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py tulu-3` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork tulu-3 && cd tulu-3
 grad train --plan
 ```

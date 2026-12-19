@@ -1,11 +1,11 @@
-<sub>2020 &nbsp; / &nbsp; PREFERENCE LEARNING</sub>
+<sub>2020 &nbsp; / &nbsp; PREFERENCE LEARNING &nbsp; / &nbsp; REDUCED STUDY</sub>
 
 # Learning to Summarize from Human Feedback
 
 Nisan Stiennon et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/summarize-feedback/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2009.01325"><img src="../../docs/assets/summarize-feedback-arxiv.svg" alt="arXiv 2009.01325"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -22,8 +22,13 @@ The fork trains an order-balanced comparison judge on short passages. It stops b
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py summarize-feedback` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork summarize-feedback && cd summarize-feedback
 grad train --plan
 grad papers check

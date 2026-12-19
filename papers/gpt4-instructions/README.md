@@ -5,7 +5,7 @@
 Baolin Peng et al.
 
 <p>
-  <a href="https://console.gradiated.com/papers/gpt4-instructions/fork"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
   <a href="https://arxiv.org/abs/2304.03277"><img src="../../docs/assets/gpt4-instructions-arxiv.svg" alt="arXiv 2304.03277"></a>
   <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
 </p>
@@ -20,8 +20,13 @@ Use the pinned Alpaca GPT-4 conversion for teacher targets. The small starter fi
 
 ## Quickstart
 
+From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFrontier#quickstart), run `uv run verify.py gpt4-instructions` to check the code with synthetic responses.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
+
 ```sh
-brew install gradiated/tap/grad
 grad papers fork gpt4-instructions && cd gpt4-instructions
 grad train --plan
 ```
