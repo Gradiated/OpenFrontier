@@ -5,9 +5,9 @@
 <h3 align="center">Post-training papers you can run, inspect and change.</h3>
 
 <p align="center">
-  <a href="papers/INDEX.md"><img alt="104 paper examples" src="https://img.shields.io/badge/papers-104-e76c39"></a>
-  <a href="environments/"><img alt="15 environments" src="https://img.shields.io/badge/environments-15-397475"></a>
-  <a href="benchmarks/"><img alt="13 benchmarks" src="https://img.shields.io/badge/benchmarks-13-417495"></a>
+  <a href="papers/INDEX.md"><img alt="108 paper examples" src="https://img.shields.io/badge/papers-108-e76c39"></a>
+  <a href="environments/"><img alt="17 environments" src="https://img.shields.io/badge/environments-17-397475"></a>
+  <a href="benchmarks/"><img alt="19 benchmarks" src="https://img.shields.io/badge/benchmarks-19-417495"></a>
   <a href="https://github.com/Gradiated/OpenFrontier/actions/workflows/check.yml"><img alt="Paper checks" src="https://github.com/Gradiated/OpenFrontier/actions/workflows/check.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-263842"></a>
 </p>
@@ -55,6 +55,10 @@ Try changing the length divisor in [train.py](papers/dr-grpo/train.py) and run t
 | | Paper | Open the implementation |
 | --- | --- | --- |
 | Why do wrong answers get longer? | [Dr. GRPO](papers/dr-grpo/) | [Loss](papers/dr-grpo/train.py) · [Ablations](papers/dr-grpo/experiments.py) |
+| When should you give a model more room to think? | [DeepScaleR](papers/deepscaler/) | [Rollout schedules](papers/deepscaler/train.py) · [AIME](benchmarks/aime24/) |
+| Should a lucky answer count more on a hard problem? | [REINFORCE++](papers/reinforce-plus-plus/) | [Reward normalization](papers/reinforce-plus-plus/train.py) |
+| Does explaining a search help with the next lookup? | [ReAct](papers/react/) | [Demonstrations](environments/evidence-search/solution/traces.json) · [HotpotQA](benchmarks/hotpotqa/) |
+| What can a coding agent learn from a failed patch? | [SWE-Gym](papers/swe-gym/) | [Trace selection](papers/swe-gym/train.py) · [Repair tasks](benchmarks/repair-suite/) |
 | What if every answer gets the same reward? | [DAPO](papers/dapo/) | [Sampler and clipping](papers/dapo/train.py) |
 | How strongly should one preference change a model? | [DPO](papers/dpo/) | [Objective](papers/dpo/train.py) · [β sweep](papers/dpo/experiments.py) |
 | Can a model learn from a problem it got wrong? | [STaR](papers/star/) | [Retry with a hint](papers/star/train.py) |
@@ -62,7 +66,7 @@ Try changing the length divisor in [train.py](papers/dr-grpo/train.py) and run t
 | Can a correct answer teach a model what to search for? | [Search-R1](papers/search-r1/) | [Training loop](papers/search-r1/train.py) · [Search environment](environments/search/) |
 | When is it worth calling a calculator? | [ReTool](papers/retool/) | [Training loop](papers/retool/train.py) · [Tool](environments/arithmetic-tool/) |
 
-**[Browse all 104 examples by topic →](papers/INDEX.md)**
+**[Browse all 108 examples by topic →](papers/INDEX.md)**
 
 ## Fork a paper
 
@@ -103,7 +107,7 @@ The portable check scores a batch of answers. During training, the included Pyth
 
 **These are implementations and experiments.** A passing check means the code ran on synthetic examples. It tells you nothing about benchmark accuracy.
 
-The [citation index](papers/CITATIONS.md) explains how we selected 100 papers and identifies 45 reduced studies. For instance, [InstructGPT](papers/instructgpt/) focuses on ranking preferences, and [Search-R1](papers/search-r1/) searches four local documents. Four additional examples are included in the [full catalog](papers/INDEX.md).
+The [citation index](papers/CITATIONS.md) explains how we selected 100 papers and identifies 45 reduced studies. For instance, [InstructGPT](papers/instructgpt/) focuses on ranking preferences, and [Search-R1](papers/search-r1/) searches four local documents. Eight additional examples are included in the [full catalog](papers/INDEX.md).
 
 When you test a claim, share the exact code revision, model, data, seeds, baseline and evaluation settings. A well-documented result that disagrees with a paper is especially useful. [Contributions are welcome.](CONTRIBUTING.md)
 
@@ -112,7 +116,7 @@ When you test a claim, share the exact code revision, model, data, seeds, baseli
 With [Rust](https://rustup.rs/) and Git installed, build the revision that reads this repository.
 
 ```sh
-cargo install --locked --git https://github.com/Gradiated/grad.git --rev b02e5265e2e04b6d4e5ed1ea1827e87010ba7a70 grad-cli
+cargo install --locked --git https://github.com/Gradiated/grad.git --rev 726c109015eeff7443e5994217ec1781bbe3e7c2 grad-cli
 grad papers list
 ```
 

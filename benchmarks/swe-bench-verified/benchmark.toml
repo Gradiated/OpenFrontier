@@ -1,0 +1,6 @@
+dataset = "swe-bench-verified"
+samples = 1
+temperature = 0.0
+max_tokens = 1024
+harbor_max_turns = 30
+sampler_max_cost_usd = 2.0

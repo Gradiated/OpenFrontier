@@ -1,0 +1,5 @@
+dataset = "aime25"
+samples = 1
+temperature = 0.0
+max_tokens = 4096
+sampler_max_cost_usd = 2.0

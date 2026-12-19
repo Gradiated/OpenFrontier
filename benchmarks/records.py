@@ -1,7 +1,7 @@
 """Prompt and answer formats for the pinned Hugging Face splits.
 
 Adapted from Gradiated/grad server/trainer/grad_trainer/benchmarks.py
-at b02e5265e2e04b6d4e5ed1ea1827e87010ba7a70 (MIT).
+at 726c109015eeff7443e5994217ec1781bbe3e7c2 (MIT).
 """
 
 from __future__ import annotations
@@ -217,6 +217,22 @@ def math500(row: dict[str, Any], index: int) -> dict[str, Any]:
     )
 
 
+def _aime(name: str, row: dict[str, Any], index: int) -> dict[str, Any]:
+    problem = row["problem"]
+    if not isinstance(problem, str):
+        raise TypeError(f"{name} requires a text problem")
+    problem = problem.strip()
+    answer = str(row["answer"]).strip()
+    if not problem or not answer.isascii() or not answer.isdigit() or len(answer) > 3:
+        raise ValueError(f"{name} requires a problem and an integer from 0 to 999")
+    return _record(
+        f"{name}:{index}",
+        f"{problem}\n\n{MATH500_INSTRUCTION}",
+        str(int(answer)),
+        benchmark=name,
+    )
+
+
 def ifeval(row: dict[str, Any], index: int) -> dict[str, Any]:
     prompt = str(row["prompt"]).strip()
     if not prompt:
@@ -257,6 +273,8 @@ TRANSFORMS: dict[str, Callable[[dict[str, Any], int], dict[str, Any]]] = {
     "openbookqa": openbookqa,
     "commonsense_qa": commonsense_qa,
     "math500": math500,
+    "aime24": lambda row, index: _aime("aime24", row, index),
+    "aime25": lambda row, index: _aime("aime25", row, index),
     "ifeval": ifeval,
 }
 

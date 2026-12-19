@@ -16,7 +16,7 @@ To inspect the same package through Grad, use `grad envs verify environments/mat
 
 The portable task asks an agent to solve the starter set as one batch. The agent gets the public inputs in `/workspace/inputs.json` and writes `/workspace/answers.json`. The verifier scores the fraction matching the references. For example, the line world task accepts move sequences. The math task expects final values as strings. These are small, deterministic integration checks. Exact wording is a poor metric for an open-ended task like summarization.
 
-A paper often needs individual records, token log probabilities or live tool interactions. The bundled tasks opt in to an in-process Python adapter under `[metadata.openfrontier]` in `task.toml`. Grad reads the Harbor package and calls `environment.py` on individual rows of `tasks.jsonl`. This preserves the paper’s training behavior and keeps `uv run verify.py dr-grpo` usable without Docker. A search rollout, for example, has two turns. The standalone Harbor check supplies a document collection and grades final answers. Scores from the two paths are not interchangeable.
+A paper often needs individual records, token log probabilities or live tool interactions. The 15 row-based tasks opt in to an in-process Python adapter under `[metadata.openfrontier]` in `task.toml`. Grad reads the Harbor package and calls `environment.py` on individual rows of `tasks.jsonl`. This preserves the paper’s training behavior and keeps `uv run verify.py dr-grpo` usable without Docker. A search rollout, for example, has two turns. The standalone Harbor check supplies a document collection and grades final answers. Scores from the two paths are not interchangeable.
 
 A standard Harbor directory or suite without the adapter uses `grad.HarborEnvironment` and Grad’s sandbox provider. Pick an agent training loop that accepts `env` and provides enough turns and generation budget to use tools. For sandbox tasks with an oracle, use `grad envs verify PATH --oracle --check-baseline` with Docker and the Grad Python SDK. Synthetic responses cannot check a real shell interaction.
 
@@ -28,13 +28,26 @@ Build the shared setup once. Each task can reuse the same pinned image and suppl
 
 Choose the [agent](https://docs.harborframework.com/agents/custom-agents) when running the tasks. A [benchmark](../benchmarks/) might pick ten tasks for pull requests and a hundred for nightly checks. Switching agents leaves both sets intact.
 
-Try the [analytics fixture](../tests/fixtures/analytics/). The bug counts events across all projects. The verifier switches the active project in PostgreSQL and checks the corresponding counts in ClickHouse. Two concurrent attempts each create the same tables, so sharing a database breaks the check.
+Try the [analytics fixture](../benchmarks/repair-suite/tasks/analytics/). The bug counts events across all projects. The verifier switches the active project in PostgreSQL and checks the corresponding counts in ClickHouse. Two concurrent attempts each create the same tables, so sharing a database breaks the check.
 
 ```sh
-uvx --from harbor==0.30.0 harbor run -p tests/fixtures/analytics -a oracle -k 2 -n 2
+uvx --from harbor==0.30.0 harbor run -p benchmarks/repair-suite/tasks/analytics -a oracle -k 2 -n 2
 ```
 
 Both rewards should be one. The fixture uses disposable databases on an internal Docker network with no published ports. Use only synthetic data. This tests workspace isolation and grading with a known patch. To measure a coding agent, run the same tasks with that agent and keep its traces.
+
+## Start with your own answers
+
+In a paper fork, make a new folder containing just a JSONL file. Each row needs a prompt and an answer string. The scaffold shares one editable Python scorer between Grad training and the Harbor verifier.
+
+```sh
+mkdir -p environments/colours
+echo '{"prompt":"What colour is a ripe lemon?","answer":"yellow"}' > environments/colours/tasks.jsonl
+uv run pack_harbor.py --init environments/colours
+grad envs verify environments/colours --oracle --check-baseline
+```
+
+In an OpenFrontier clone use `papers/_shared/pack_harbor.py`. Edit `tests/score.py` to change the answer check. Point a compatible paper’s `environment` at `"colours"` and run `grad train --plan`. One question is enough to check the package. Training with relative rewards needs questions the model sometimes gets right.
 
 ## Change the data
 
@@ -50,6 +63,8 @@ Inside a paper fork the helper is `pack_harbor.py`. Inside a standalone environm
 
 ## Catalog
 
+- [Evidence search](evidence-search/) · follow a name from a design credit to a birth record
+- [Repository repair](repo-repair/) · fix a counting bug, with passing and failing attempts
 - [Math reasoning](math-reasoning/) · single-turn Python task
 - [Instructions](instructions/) · categories and demonstrations
 - [Preferences](preferences/) · chosen and rejected answers with optional scores

@@ -11,6 +11,12 @@ from pathlib import Path
 
 # Only training splits are selectable. Record the revision separately from the benchmark.
 SOURCES = {
+    "deepscaler": (
+        "agentica-org/DeepScaleR-Preview-Dataset",
+        "b6ae8c60f5c1f2b594e2140b91c49c9ad0949e29",
+        None,
+        "train",
+    ),
     "limo": ("GAIR/LIMO", "b60f4462da9d927930b9c9bd43399cf875564416", None, "train"),
     "gpt4": (
         "vicgalle/alpaca-gpt4",
@@ -88,6 +94,12 @@ SOURCES = {
 
 
 def convert(source, row):
+    if source == "deepscaler":
+        return {
+            "prompt": row["problem"],
+            "answer": str(row["answer"]),
+            "rationale": row["solution"],
+        }
     if source == "limo":
         return {
             "prompt": row["question"],

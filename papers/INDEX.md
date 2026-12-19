@@ -10,6 +10,8 @@ Pick a question or jump straight to its Python implementation. Run `uv run verif
 
 | Paper | Question | Python |
 | --- | --- | --- |
+| [DeepScaleR](deepscaler/) † | When should the model get more room to think? | [`deepscaler`](deepscaler/train.py) |
+| [REINFORCE++](reinforce-plus-plus/) † | Should every question have its own reward scale? | [`reinforce-plus-plus`](reinforce-plus-plus/train.py) |
 | [Beyond the 80/20 Rule](high-entropy/) † | Which tokens deserve a gradient? | [`high-entropy`](high-entropy/train.py) |
 | [CISPO](cispo/) | What happens to a token outside the clip range? | [`cispo`](cispo/train.py) |
 | [DAPO](dapo/) | What if an entire group gets the same score? | [`dapo`](dapo/train.py) |
@@ -122,6 +124,8 @@ Pick a question or jump straight to its Python implementation. Run `uv run verif
 
 | Paper | Question | Python |
 | --- | --- | --- |
+| [ReAct](react/) † | Does explaining a lookup help an agent find the next clue? | [`react`](react/train.py) |
+| [SWE-Gym](swe-gym/) † | Which repair attempts should a coding agent study? | [`swe-gym`](swe-gym/train.py) |
 | [Absolute Zero](absolute-zero/) † | Can a solver make its own homework? | [`absolute-zero`](absolute-zero/train.py) |
 | [Memory-R1](memory-r1/) † | Which detail belongs in memory? | [`memory-r1`](memory-r1/train.py) |
 | [RAGEN](ragen/) † | Can a short game teach recovery from a wrong move? | [`ragen`](ragen/train.py) |

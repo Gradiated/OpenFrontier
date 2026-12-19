@@ -322,6 +322,8 @@ def execute(train, plan, runs=None, *, check=False, preview=False):
             "openbookqa",
             "commonsense_qa",
             "math500",
+            "aime24",
+            "aime25",
             "ifeval",
         ):
             result["import_once"] = shlex.join(

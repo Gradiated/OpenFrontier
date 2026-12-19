@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "papers" / "_shared"))
 sys.path.insert(0, str(ROOT / "benchmarks"))
 
 from build import SOURCES, build
-from pack_harbor import pack
+from pack_harbor import initialize, pack
 from paper_runtime import load_environment
 from records import TRANSFORMS
 from score import GRADERS, score
@@ -72,6 +72,39 @@ class HarborTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "tests/test.sh"):
                 load_environment(folder)
 
+    def test_init_shares_a_scorer_and_protects_edits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "short-answer"
+            folder.mkdir()
+            (folder / "tasks.jsonl").write_text(
+                json.dumps(
+                    {"prompt": "What colour?", "answer": "green", "hint": "private"}
+                )
+            )
+            initialize(folder)
+            pack(folder, check=True)
+            self.assertEqual(Task(folder).name, "local/short-answer")
+            self.assertEqual(
+                json.loads((folder / "environment/inputs.json").read_text()),
+                [{"prompt": "What colour?"}],
+            )
+            with self.assertRaises(ValueError):
+                initialize(folder)
+            (folder / "tests/score.py").write_text(
+                "def score(a,b): return float(a.lower()==b.lower())"
+            )
+            env, rows = load_environment(folder)
+            self.assertEqual(rows[0].expected_output, "green")
+            self.assertEqual(
+                env.rubric.score_local(
+                    grad.Trajectory(
+                        messages=[{"role": "assistant", "content": "GREEN"}],
+                        expected_output="green",
+                    )
+                )["answer"],
+                1,
+            )
+
     def test_stale_data(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp) / "task"
@@ -97,7 +130,11 @@ class HarborTests(unittest.TestCase):
         "set CHECK_DOCKER=1 to run sandbox checks",
     )
     def test_oracles(self):
-        for path in ("environments", "tests/fixtures/analytics"):
+        for path in (
+            "environments",
+            "benchmarks/repair-suite/tasks",
+            "benchmarks/two-hop/tasks",
+        ):
             with self.subTest(path=path):
                 self.check_oracles(path)
 
@@ -119,7 +156,12 @@ class BenchmarkTests(unittest.TestCase):
     def test_catalog(self):
         presets = (ROOT / "benchmarks").glob("*/benchmark.toml")
         self.assertEqual(
-            {tomllib.loads(p.read_text())["dataset"] for p in presets}, set(SOURCES)
+            {
+                tomllib.loads(p.read_text())["dataset"]
+                for p in presets
+                if "harbor_max_turns" not in p.read_text()
+            },
+            set(SOURCES),
         )
         self.assertEqual(set(SOURCES), set(TRANSFORMS))
         for source in SOURCES.values():

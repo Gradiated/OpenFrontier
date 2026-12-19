@@ -23,13 +23,15 @@ Report the two protocols separately. A shell agent can use Python to solve a pro
 
 ## What to pin
 
-- **Examples.** [sources.json](sources.json) identifies the upstream repository, revision, configuration, split and validator. [records.py](records.py) formats questions and references using the [Grad import rules](https://github.com/Gradiated/grad/blob/b02e5265e2e04b6d4e5ed1ea1827e87010ba7a70/server/trainer/grad_trainer/benchmarks.py).
+- **Examples.** [sources.json](sources.json) identifies the upstream repository, revision, configuration, split and validator. [records.py](records.py) formats questions and references using the [Grad import rules](https://github.com/Gradiated/grad/blob/726c109015eeff7443e5994217ec1781bbe3e7c2/server/trainer/grad_trainer/benchmarks.py).
 - **Scoring.** [score.py](score.py) grades one answer. A missing or empty submission earns zero. Harbor [averages rewards](https://docs.harborframework.com/datasets/metrics) across tasks. For IFEval we first compute the fraction of constraints met per prompt. Report that separately from strict accuracy.
 - **Run settings.** When sharing a result, include the manifest, agent and model revisions, tool access, sampling settings, attempts, limits and failure count. Mark any subset as a sample. Save the per-task outputs so someone else can check the score.
 
 ## Catalog
 
 - [MATH500](math500/)
+- [AIME 2024](aime24/)
+- [AIME 2025](aime25/)
 - [GSM8K](gsm8k/)
 - [MMLU](mmlu/)
 - [MMLU PRO](mmlu_pro/)
@@ -42,3 +44,10 @@ Report the two protocols separately. A shell agent can use Python to solve a pro
 - [OPENBOOKQA](openbookqa/)
 - [COMMONSENSE QA](commonsense_qa/)
 - [IFEVAL](ifeval/)
+
+## Agent benchmarks
+
+For an agent, each benchmark supplies a `tasks/` directory of Harbor tasks. The `harbor_max_turns` field in `benchmark.toml` selects Grad’s bash agent. `grad eval --benchmark NAME --models "$MODEL" --plan` inspects the local files without starting a model or Docker. Review the build contexts and tests first. `--wait` runs the workspaces locally and sends prompts, trajectories and scores to the selected Grad workspace. The sampler budget covers model use only.
+
+- [Two-hop lookup](two-hop/) and [repository repairs](repair-suite/) include two held-out tasks each.
+- [HotpotQA](hotpotqa/) and [SWE-bench Verified](swe-bench-verified/) download the pinned data when you run their `prepare.py` files.

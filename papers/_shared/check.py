@@ -124,7 +124,13 @@ class Fixture:
         assert data
         if isinstance(data[0], dict):
             assert all(
-                d["train_on"] == "last" and d["messages"][-1]["content"] for d in data
+                d["train_on"] in ("last", "all_assistant")
+                and any(
+                    m["role"] == "assistant"
+                    and (m.get("content") or m.get("tool_calls"))
+                    for m in d["messages"]
+                )
+                for d in data
             )
             data = self.render(data).result().data
         elif getattr(loss, "kind", None) == "cross_entropy":
@@ -174,7 +180,9 @@ class Fixture:
 
 def check(config, method=train.train, runs=None):
     env, tasks = load_environment(config["environment"])
-    if isinstance(env, grad.HarborEnvironment):
+    if isinstance(env, grad.HarborEnvironment) and not getattr(
+        train, "OFFLINE_TRACES", False
+    ):
         raise TypeError(
             "Synthetic responses cannot exercise sandbox tools. Run "
             f"grad envs verify environments/{config['environment']} --oracle --check-baseline "
