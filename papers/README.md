@@ -119,7 +119,7 @@ Set `model` in `paper.toml` to an exported `name@version` in the same workspace 
 
 The fork puts the paper's method in `train.py` and settings in `paper.toml`. It copies the [shared driver](_shared/paper_runtime.py) and the selected [environments](../environments/) and [benchmarks](../benchmarks/) from the same commit.
 
-- **Training environment** — Change `tasks.jsonl` or the reward in `environment.py`. To add a task, copy the folder, keep `load_tasks(path)` and `build(tasks)`, and set `environment` in the manifest to the new folder name. Distillation uses the task prompts and teacher scores.
+- **Training environment** — Choose a [Harbor package](../environments/) by folder name in `paper.toml`. The included adapters read `tasks.jsonl` and define the per-example reward in `environment.py`. Refresh the portable task after changing the data with `uv run pack_harbor.py environments/math-reasoning` inside a fork. A plain Harbor task uses the sandbox runner.
 - **Benchmark** — Edit the dataset and decoding defaults in `benchmark.toml`. The dataset import supplies the grader. An eval measures named models using that protocol. Command-line settings override the defaults. Pin the version with `--dataset-version` for repeated comparisons.
 - **Agent workflow** — Use `--json` on list, fork, check, plan and train. Use `--source /path/to/OpenFrontier` on list, fork and pull to read a local Git checkout's HEAD. Set `GRAD_PYTHON` to an interpreter with the SDK installed to skip uv.
 

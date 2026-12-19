@@ -8,7 +8,7 @@ Supply tasks with a prompt and expected output. A correct answer earns one point
 
 ## Inspect locally
 
-[environment.py](environment.py) builds a Python Grad environment. This task needs no shell or container. Use a Harbor bundle for tasks that need an isolated filesystem and executable tests.
+[environment.py](environment.py) builds a Python Grad environment. Use this adapter for per-question training without Docker. The [Harbor task](instruction.md) evaluates a batch of final answers. Run `uvx --from harbor==0.30.0 harbor run -p . -a oracle` in this folder to check the reference solution in Docker.
 
 ## Train on your own questions
 

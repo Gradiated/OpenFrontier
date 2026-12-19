@@ -1,0 +1,6 @@
+[
+  "def f(x): return x*x",
+  "def f(x,y): return x-y",
+  "def head(xs): return xs[:2]",
+  "def clean(x): return x.strip()"
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "prompt": "What is 17 times 23?"
+  },
+  {
+    "prompt": "Find the positive square root of 729."
+  },
+  {
+    "prompt": "How many ways can 3 people be chosen from 12?"
+  },
+  {
+    "prompt": "What is the remainder of 2^17 divided by 13?"
+  },
+  {
+    "prompt": "Solve 5x - 7 = 38 for x."
+  },
+  {
+    "prompt": "How many trailing zeroes are in 100 factorial?"
+  },
+  {
+    "prompt": "What is the sum of the first twenty odd positive integers?"
+  },
+  {
+    "prompt": "Find the smallest multiple of both 36 and 84."
+  },
+  {
+    "prompt": "How many positive divisors does 360 have?"
+  },
+  {
+    "prompt": "What is the units digit of 7^2025?"
+  },
+  {
+    "prompt": "Find the area of a triangle with sides 13, 14 and 15."
+  },
+  {
+    "prompt": "What is the sum of the digits of 2^20?"
+  },
+  {
+    "prompt": "How many subsets of a 9-element set have even cardinality?"
+  },
+  {
+    "prompt": "How many distinct arrangements of the letters BANANA are there?"
+  },
+  {
+    "prompt": "How many integers from 1 through 200 are divisible by 3 or 5?"
+  },
+  {
+    "prompt": "What is the sum of the squares from 1 through 12?"
+  }
+]

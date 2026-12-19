@@ -89,6 +89,16 @@ The plan shows the model, runs and total training budget. Review the code before
 
 The [training guide](papers/README.md) shows how to combine one paper’s loss with another’s sampler, bring your own data and evaluate checkpoints side by side.
 
+## Run an environment with Harbor
+
+Each [environment](environments/) is a standalone [Harbor task](https://docs.harborframework.com/tasks/overview). Try the math task’s reference solution with Docker.
+
+```sh
+uvx --from harbor==0.30.0 harbor run -p environments/math-reasoning -a oracle
+```
+
+The portable check scores a batch of answers. During training, the included Python adapters handle individual examples and tool calls without starting a container per rollout. [How the two paths work →](environments/README.md#training-and-evaluation)
+
 ## What has been reproduced?
 
 **These are implementations and experiments.** A passing check means the code ran on synthetic examples. It tells you nothing about benchmark accuracy.

@@ -10,6 +10,10 @@ A good contribution makes one research question easier to test. Small fixes to l
 4. Write a test for something that could silently go wrong. For example, [DPO](papers/dpo/test_objective.py) checks the direction of the gradient and [Dr. GRPO](papers/dr-grpo/test_objective.py) checks the penalty per token.
 5. Add an entry to [papers/INDEX.md](papers/INDEX.md). Leave the historical citation ranking intact. Run `uv run verify.py YOUR-PAPER` from the repository root. Run `uv run verify.py all` for changes to shared code. Some examples install PyTorch.
 
+## Add an environment
+
+Start with a [Harbor task](environments/README.md). Include an instruction, a reproducible environment, a verifier and a reference solution. Keep answer keys and tests out of the agent image. Add a Python adapter only for methods that need per-example training. Run `uv run tests/test_harbor.py` to validate packaging. With Docker, `CHECK_DOCKER=1 uv run tests/test_harbor.py` checks that an empty workspace scores zero and the reference solution scores one.
+
 ## Report a result
 
 Include the paper’s claim, your hypothesis, source commit, model revision, data splits, seeds, settings, hardware, runtime and evaluation command. Show the baseline alongside your change. Link public logs or checkpoints when you can share them. Identify any failures and how the setup differs from the original.

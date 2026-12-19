@@ -20,3 +20,7 @@ jobs:
           persist-credentials: false
       - run: python3 -m pip install uv==0.11.28
       - run: uv run verify.py all
+      - name: Validate Harbor packages, empty workspaces and reference solutions
+        env:
+          CHECK_DOCKER: "1"
+        run: uv run tests/test_harbor.py

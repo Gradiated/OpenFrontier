@@ -22,7 +22,31 @@ from training import Sampling
 
 
 def load_environment(name):
+    """Use Harbor's task format. Only an explicit Python adapter bypasses the sandbox."""
     folder = Path("environments") / name
+    # Keep pre-Harbor forks usable without silently accepting damaged bundles.
+    if (
+        not (folder / "task.toml").exists()
+        and not (folder / "instruction.md").exists()
+        and (folder / "environment.py").is_file()
+    ):
+        return python_environment(folder)
+    tasks = grad.load_harbor(folder)
+    for task in tasks:
+        if not task.instruction.strip() or not (task.tests_dir / "test.sh").is_file():
+            raise ValueError(f"{task.path} needs instruction.md and tests/test.sh")
+    if len(tasks) == 1 and tasks[0].path == folder.resolve():
+        settings = tasks[0].metadata.get("openfrontier", {})
+        runtime = settings.get("runtime", "sandbox")
+        if runtime == "python":
+            return python_environment(folder)
+        if runtime != "sandbox":
+            raise ValueError(f"Unknown OpenFrontier runtime: {runtime}")
+    env = grad.HarborEnvironment(tasks)
+    return env, list(env.tasks)
+
+
+def python_environment(folder):
     spec = importlib.util.spec_from_file_location(
         "paper_environment", folder / "environment.py"
     )
@@ -188,6 +212,13 @@ def execute(train, plan, runs=None, *, check=False, preview=False):
         print(json.dumps(result))
         return result
     env, tasks = load_environment(config["environment"])
+    if (
+        isinstance(env, grad.HarborEnvironment)
+        and "env" not in inspect.signature(train).parameters
+    ):
+        raise ValueError(
+            "This method needs training records. Choose a Python adapter or a method that takes env."
+        )
     # uv may have installed dependencies between planning and this process.
     # Check all sources after reading them and before opening a paid session.
     for path, digest in plan["input_sha256"].items():
@@ -205,6 +236,8 @@ def execute(train, plan, runs=None, *, check=False, preview=False):
     folder.mkdir(parents=True)
     (folder / "plan.json").write_text(json.dumps(plan, indent=2))
     with ExitStack() as stack:
+        if isinstance(env, grad.HarborEnvironment):
+            stack.callback(env.provider.close)
         client = stack.enter_context(grad.Grad(profile="local" if local else None))
         loopback = urlparse(client.base_url).hostname in (
             "localhost",

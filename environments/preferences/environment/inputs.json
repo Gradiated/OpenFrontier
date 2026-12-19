@@ -1,0 +1,50 @@
+[
+  {
+    "prompt": "Return the first month of the year in lowercase."
+  },
+  {
+    "prompt": "Write the number 23 in Roman numerals."
+  },
+  {
+    "prompt": "Translate the word moon into Spanish."
+  },
+  {
+    "prompt": "Sort these values in ascending order, separated by spaces: 4 11 2."
+  },
+  {
+    "prompt": "Which is a mammal, a whale or a tuna? One word."
+  },
+  {
+    "prompt": "Extract just the year from 17 May 1986."
+  },
+  {
+    "prompt": "Write the plural of goose."
+  },
+  {
+    "prompt": "How many sides does a hexagon have? Use a digit."
+  },
+  {
+    "prompt": "Reverse the letters in train."
+  },
+  {
+    "prompt": "Give a synonym for rapid. One word."
+  },
+  {
+    "prompt": "Convert 2 km to meters. Digits only."
+  },
+  {
+    "prompt": "Output the last three letters of umbrella."
+  },
+  {
+    "prompt": "Identify the verb in \"Birds sing loudly.\""
+  },
+  {
+    "prompt": "Classify iron as a metal or gas."
+  },
+  {
+    "prompt": "Write the German word for water."
+  },
+  {
+    "prompt": "What is the opposite of north?"
+  }
+]

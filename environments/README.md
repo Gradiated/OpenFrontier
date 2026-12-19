@@ -1,6 +1,38 @@
 # Environments
 
-Shared tasks and scoring logic live here. Each folder stands alone and can be reused by training or evaluation code. For a sandbox task, keep the Harbor task directory intact, including its instruction, environment and tests. A lightweight Python task can run in process.
+[Harbor](https://docs.harborframework.com/tasks/overview) is the default package format. Each directory is a complete Harbor task. You can hand one to a Harbor agent, use it in Grad or fork it independently of a paper.
+
+## Try one
+
+From an OpenFrontier clone, inspect the [math instruction](math-reasoning/instruction.md) and [verifier](math-reasoning/tests/test.sh). With Docker running, check the reference solution using the upstream Harbor CLI.
+
+```sh
+uvx --from harbor==0.30.0 harbor run -p environments/math-reasoning -a oracle
+```
+
+To inspect the same package through Grad, use `grad envs verify environments/math-reasoning`. For an independent copy, run `grad envs pull grad/math-reasoning` in a fresh directory.
+
+## Training and evaluation
+
+The portable task asks an agent to solve the starter set as one batch. The agent gets the public inputs in `/workspace/inputs.json` and writes `/workspace/answers.json`. The verifier scores the fraction matching the references. For example, the line world task accepts move sequences. The math task expects final values as strings. These are small, deterministic integration checks. Exact wording is a poor metric for an open-ended task like summarization.
+
+A paper often needs individual records, token log probabilities or live tool interactions. The bundled tasks opt in to an in-process Python adapter under `[metadata.openfrontier]` in `task.toml`. Grad reads the Harbor package and calls `environment.py` on individual rows of `tasks.jsonl`. This preserves the paper’s training behavior and keeps `uv run verify.py dr-grpo` usable without Docker. A search rollout, for example, has two turns. The standalone Harbor check supplies a document collection and grades final answers. Scores from the two paths are not interchangeable.
+
+A standard Harbor directory or suite without the adapter uses `grad.HarborEnvironment` and Grad’s sandbox provider. Pick an agent training loop that accepts `env` and provides enough turns and generation budget to use tools. For sandbox tasks with an oracle, use `grad envs verify PATH --oracle --check-baseline` with Docker and the Grad Python SDK. Synthetic responses cannot check a real shell interaction.
+
+## Change the data
+
+Edit `tasks.jsonl` for training. Before sharing an updated Harbor package, regenerate its public inputs, hidden answer key and reference submission. Review the files for private data. Anyone with the repository can read the keys.
+
+```sh
+uv run papers/_shared/pack_harbor.py environments/math-reasoning
+uv run papers/_shared/pack_harbor.py --check environments/math-reasoning
+uv run tests/test_harbor.py
+```
+
+Inside a paper fork the helper is `pack_harbor.py`. Inside a standalone environment pull run `uv run pack_harbor.py .`. Keep the list of public fields in `task.toml` small. Edit the instruction and verifier when the answer format changes. Only the files under `environment/` go into the agent image. Check the oracle again after editing the task.
+
+## Catalog
 
 - [Math reasoning](math-reasoning/) · single-turn Python task
 - [Instructions](instructions/) · categories and demonstrations
@@ -17,5 +49,3 @@ Shared tasks and scoring logic live here. Each folder stands alone and can be re
 - [Arithmetic tool](arithmetic-tool/) · Send a small integer expression to a calculator, read the result, then give a final answer. The parser accepts two operands and one operator.
 - [Line world](line-world/) · Move a token along a number line using left and right actions. Feedback after each move shows the current position.
 - [Editable memory](memory/) · Write one fact to a per-episode notebook. A second turn tests whether that fact helps answer a question.
-
-These examples run in process with `grad.Environment`. Paper forks load `environment.py` and `tasks.jsonl`. The CLI's existing Harbor integrations are separate. A Harbor directory needs an adapter before it can serve as one of these paper environments.

@@ -1,0 +1,13 @@
+schema_version = "1.4"
+
+[metadata.openfrontier]
+runtime = "python"
+inputs = ["prompt", "schema"]
+
+[environment]
+cpus = 1
+memory_mb = 512
+network_mode = "no-network"
+
+[verifier]
+timeout_sec = 30

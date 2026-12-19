@@ -173,13 +173,19 @@ class Fixture:
 
 
 def check(config, method=train.train, runs=None):
+    env, tasks = load_environment(config["environment"])
+    if isinstance(env, grad.HarborEnvironment):
+        raise TypeError(
+            "Synthetic responses cannot exercise sandbox tools. Run "
+            f"grad envs verify environments/{config['environment']} --oracle --check-baseline "
+            "with Docker to check the task."
+        )
     suite = unittest.defaultTestLoader.discover(".", pattern="test_*.py")
     if (
         suite.countTestCases()
         and not unittest.TextTestRunner().run(suite).wasSuccessful()
     ):
         raise SystemExit(1)
-    env, tasks = load_environment(config["environment"])
     steps = getattr(train, "CHECK_STEPS", 1)
     config.update(steps=steps, max_tokens=64, seed=42)
     for kwargs in parameters(method, config, runs).values():
