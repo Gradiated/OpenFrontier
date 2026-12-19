@@ -19,7 +19,7 @@ def build(tasks, ask):
         )
     )
     if not unique:
-        raise ValueError("No new tasks generated")
+        return []
     return zip(unique, ask(unique, 1), strict=True)
 
 

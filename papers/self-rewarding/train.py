@@ -3,6 +3,7 @@ import torch.nn.functional as F
 if __package__:
     from .training import (
         DEFAULT_SAMPLING,
+        IncompleteGeneration,
         PairLoss,
         answer_scores,
         chat,
@@ -13,6 +14,7 @@ if __package__:
 else:
     from training import (
         DEFAULT_SAMPLING,
+        IncompleteGeneration,
         PairLoss,
         answer_scores,
         chat,
@@ -27,11 +29,15 @@ def loss(total, mean, ratios):
 
 
 def train(trainer, tasks, *, steps=4, sampling=DEFAULT_SAMPLING):
+    updates = 0
     for i in range(steps):
         batch = task_batch(tasks, i)
-        drafts = generate(
-            trainer, [t.prompt for t in batch], sampling, sampling.seed + i
-        )
+        try:
+            drafts = generate(
+                trainer, [t.prompt for t in batch], sampling, sampling.seed + i
+            )
+        except IncompleteGeneration:
+            continue
         pairs = []
         for t, draft in zip(batch, drafts, strict=True):
             candidates = [draft, t.expected_output]
@@ -47,7 +53,14 @@ def train(trainer, tasks, *, steps=4, sampling=DEFAULT_SAMPLING):
             if scores[0] < scores[1]:
                 candidates.reverse()
             pairs.extend(chat(t.prompt, a) for a in candidates)
+        if not pairs:
+            continue
         update(trainer, pairs, PairLoss(loss, True), "dpo")
+        updates += 1
+    if not updates:
+        raise ValueError(
+            "No complete examples. Check sampling and increase the token budget."
+        )
 
 
 if __name__ == "__main__":

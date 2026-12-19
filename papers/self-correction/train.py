@@ -4,18 +4,33 @@ import grad
 from grad.validators import math_equivalence_matches
 
 if __package__:
-    from .training import DEFAULT_SAMPLING, generate, task_batch, update
+    from .training import (
+        DEFAULT_SAMPLING,
+        IncompleteGeneration,
+        generate,
+        task_batch,
+        update,
+    )
 else:
-    from training import DEFAULT_SAMPLING, generate, task_batch, update
+    from training import (
+        DEFAULT_SAMPLING,
+        IncompleteGeneration,
+        generate,
+        task_batch,
+        update,
+    )
 
 
 def train(trainer, tasks, *, env, steps=4, sampling=DEFAULT_SAMPLING):
     updates = 0
     for i in range(steps):
         batch = task_batch(tasks, i)
-        drafts = generate(
-            trainer, [t.prompt for t in batch], sampling, sampling.seed + i
-        )
+        try:
+            drafts = generate(
+                trainer, [t.prompt for t in batch], sampling, sampling.seed + i
+            )
+        except IncompleteGeneration:
+            continue
         revised = [
             grad.Task(
                 id=t.id,

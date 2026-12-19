@@ -13,7 +13,10 @@ def train(trainer, tasks, *, steps=4, env, sampling=DEFAULT_SAMPLING):
         for group in rollouts(trainer, env, tasks, sampling, i):
             good = next((t for t in group if not t.failed and t.reward == 1), None)
             if good:
-                batch.extend(grad.Datum.from_trajectory(good))
+                question = next(
+                    m["content"] for m in good.messages if m["role"] == "user"
+                )
+                batch.append(chat(question, good.text))
                 continue
             # Rationalize missed questions with the answer visible, then remove the hint.
             t = group[0]
