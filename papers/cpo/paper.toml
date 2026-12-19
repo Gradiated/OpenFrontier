@@ -1,6 +1,6 @@
 name = "cpo"
 model = "qwen/qwen3.5-2b"
-environment = "translation-pairs"
+dataset = "translation-pairs"
 benchmarks = []
 variants = ["cpo"]
 steps = 4

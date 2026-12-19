@@ -1,6 +1,6 @@
 name = "tulu"
 model = "qwen/qwen3.5-2b"
-environment = "instructions"
+dataset = "instructions"
 benchmarks = ["ifeval"]
 variants = ["format", "mixture"]
 steps = 4

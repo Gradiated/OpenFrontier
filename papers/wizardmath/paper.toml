@@ -1,6 +1,6 @@
 name = "wizardmath"
 model = "qwen/qwen3.5-2b"
-environment = "math-reasoning"
+dataset = "math-reasoning"
 benchmarks = ["gsm8k", "math500"]
 variants = ["wizardmath"]
 steps = 4

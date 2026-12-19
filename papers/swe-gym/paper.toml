@@ -1,6 +1,6 @@
 name = "swe-gym"
 model = "qwen/qwen3.5-2b"
-environment = "repo-repair"
+dataset = "repo-repair-traces"
 benchmarks = ["repair-suite"]
 variants = ["all-traces", "successful"]
 steps = 4

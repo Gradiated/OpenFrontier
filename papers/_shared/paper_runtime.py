@@ -21,7 +21,46 @@ import grad
 from training import Sampling
 
 
-def load_environment(name):
+def records(path):
+    """Stream standalone training records. Keep extra fields available to the method."""
+    with path.open() as source:
+        for index, line in enumerate(source, 1):
+            row = json.loads(line)
+            if not isinstance(row, dict):
+                raise ValueError(f"{path}:{index} needs a JSON object")
+            if "messages" in row:
+                if type(row.get("passed")) is not bool or not any(
+                    m.get("role") == "assistant" for m in row["messages"]
+                ):
+                    raise ValueError(f"{path}:{index} needs a labeled conversation")
+                yield grad.Task(
+                    id=str(index), messages=row.pop("messages"), metadata=row
+                )
+                continue
+            prompt, answer = row.pop("prompt", None), row.pop("answer", None)
+            if not all(isinstance(s, str) and s.strip() for s in (prompt, answer)):
+                raise ValueError(f"{path}:{index} needs prompt and answer strings")
+            if row.get("rejected") == answer:
+                raise ValueError(f"{path}:{index} has identical preference answers")
+            yield grad.Task(
+                id=str(index), prompt=prompt, expected_output=answer, metadata=row
+            )
+
+
+def load_inputs(config):
+    dataset = config.get("dataset")
+    path = Path("datasets") / dataset / "train.jsonl" if dataset else None
+    if config.get("environment"):
+        return load_environment(config["environment"], path)
+    if path is None:
+        raise ValueError("Choose a training dataset or environment")
+    tasks = list(records(path))
+    if not tasks:
+        raise ValueError(f"Empty training dataset: {path}")
+    return None, tasks
+
+
+def load_environment(name, path=None):
     """Use Harbor's task format. Only an explicit Python adapter bypasses the sandbox."""
     folder = Path("environments") / name
     # Keep pre-Harbor forks usable without silently accepting damaged bundles.
@@ -30,7 +69,7 @@ def load_environment(name):
         and not (folder / "instruction.md").exists()
         and (folder / "environment.py").is_file()
     ):
-        return python_environment(folder)
+        return python_environment(folder, path)
     tasks = grad.load_harbor(folder)
     for task in tasks:
         if not task.instruction.strip() or not (task.tests_dir / "test.sh").is_file():
@@ -39,20 +78,22 @@ def load_environment(name):
         settings = tasks[0].metadata.get("openfrontier", {})
         runtime = settings.get("runtime", "sandbox")
         if runtime == "python":
-            return python_environment(folder)
+            return python_environment(folder, path)
         if runtime != "sandbox":
             raise ValueError(f"Unknown OpenFrontier runtime: {runtime}")
+    if path is not None:
+        raise ValueError("Sandbox tasks supply their own records")
     env = grad.HarborEnvironment(tasks)
     return env, list(env.tasks)
 
 
-def python_environment(folder):
+def python_environment(folder, path=None):
     spec = importlib.util.spec_from_file_location(
         "paper_environment", folder / "environment.py"
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    tasks = module.load_tasks(folder / "tasks.jsonl")
+    tasks = module.load_tasks(path or folder / "tasks.jsonl")
     if not tasks:
         raise ValueError(f"{folder}/tasks.jsonl needs at least one task")
     return module.build(tasks), tasks
@@ -211,7 +252,9 @@ def execute(train, plan, runs=None, *, check=False, preview=False):
         result = verify(config, train, runs)
         print(json.dumps(result))
         return result
-    env, tasks = load_environment(config["environment"])
+    env, tasks = load_inputs(config)
+    if env is None and "env" in inspect.signature(train).parameters:
+        raise ValueError("This method requires an environment in paper.toml")
     if (
         isinstance(env, grad.HarborEnvironment)
         and "env" not in inspect.signature(train).parameters

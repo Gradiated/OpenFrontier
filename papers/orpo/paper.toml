@@ -1,6 +1,6 @@
 name = "orpo"
 model = "qwen/qwen3.5-2b"
-environment = "preferences"
+dataset = "preferences"
 benchmarks = ["ifeval", "truthfulqa_mc1", "mmlu"]
 variants = ["orpo"]
 steps = 4

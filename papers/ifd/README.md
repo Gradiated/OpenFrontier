@@ -31,13 +31,13 @@ grad papers fork ifd && cd ifd
 grad train --plan
 ```
 
-Open [train.py](train.py) to change the method and [paper.toml](paper.toml) to set the budget. The [instructions environment](../../environments/instructions/) starts with synthetic examples. Install [uv](https://docs.astral.sh/uv/) and run `grad papers check` to test an update without a GPU.
+Open [train.py](train.py) to change the method and [paper.toml](paper.toml) to set the budget. The [instructions environment](../../datasets/instructions/) starts with synthetic examples. Install [uv](https://docs.astral.sh/uv/) and run `grad papers check` to test an update without a GPU.
 
-To try real training data, inspect [the pinned tatsu-lab/alpaca split](https://huggingface.co/datasets/tatsu-lab/alpaca/tree/dce01c9b08f87459cf36a430d809084718273017) and its terms. Prepare a small sample from `train`. Review `train.jsonl` before replacing [tasks.jsonl](../../environments/instructions/tasks.jsonl).
+To try real training data, inspect [the pinned tatsu-lab/alpaca split](https://huggingface.co/datasets/tatsu-lab/alpaca/tree/dce01c9b08f87459cf36a430d809084718273017) and its terms. Prepare a small sample from `train`. Review `train.jsonl` before replacing [train.jsonl](../../datasets/instructions/train.jsonl).
 
 ```sh
 uv run prepare.py alpaca --limit 128
-cp -i train.jsonl environments/instructions/tasks.jsonl
+cp -i train.jsonl datasets/instructions/train.jsonl
 grad train --plan
 ```
 

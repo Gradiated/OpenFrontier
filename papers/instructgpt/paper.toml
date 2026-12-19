@@ -1,6 +1,6 @@
 name = "instructgpt"
 model = "qwen/qwen3.5-2b"
-environment = "preferences"
+dataset = "preferences"
 benchmarks = []
 variants = ["instructgpt"]
 steps = 4

@@ -1,6 +1,6 @@
 name = "webthinker"
 model = "qwen/qwen3.5-2b"
-environment = "search"
+dataset = "search"
 benchmarks = []
 variants = ["webthinker"]
 steps = 4

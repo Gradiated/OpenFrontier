@@ -1,6 +1,6 @@
 name = "fine-grained-rlhf"
 model = "qwen/qwen3.5-2b"
-environment = "feedback"
+dataset = "feedback"
 benchmarks = []
 variants = ["fine-grained-rlhf"]
 steps = 4

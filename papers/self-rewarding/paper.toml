@@ -1,6 +1,6 @@
 name = "self-rewarding"
 model = "qwen/qwen3.5-2b"
-environment = "preferences"
+dataset = "preferences"
 benchmarks = ["ifeval"]
 variants = ["self-rewarding"]
 steps = 4

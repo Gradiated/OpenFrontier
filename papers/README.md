@@ -70,7 +70,7 @@ grad eval --latest --experiment ablation --limit 8 --plan
 
 The first plan compares two runs. The second isolates both changes in four runs. For a different question try `--experiment long-answers`. The top-level budget covers the whole selected experiment, including any teacher. Training runs sequentially. Results appear in `.grad/runs/`. Grad updates the per-experiment and overall latest references only after all variants export. Use `--experiment default` to retrieve the main comparison.
 
-To add a comparison, append a section such as this to Dr. GRPO’s `paper.toml`. For a new variant, put its keyword arguments in `experiments.py`. Named comparisons in the manifest only select those variants. All remaining settings inherit from the paper. You can override the model, environment, benchmarks, step count, group size, token limit and seed. The fork pulls dependencies for every experiment.
+To add a comparison, append a section such as this to Dr. GRPO’s `paper.toml`. For a new variant, put its keyword arguments in `experiments.py`. Named comparisons in the manifest only select those variants. All remaining settings inherit from the paper. You can override the model, dataset, environment, benchmarks, step count, group size, token limit and seed. The fork pulls dependencies for every experiment.
 
 ```toml
 [experiments.only-length]
@@ -81,7 +81,7 @@ seed = 42
 
 ## Bring real data
 
-Each fork includes `uv run prepare.py --help` for public training splits pinned to a revision. The paper README recommends a compatible source where available. Review its terms, inspect the converted rows, then replace the environment’s tasks. Grad hashes the exact training file at plan time. Use a held-out evaluation split and record the dataset version, decoding settings, input hashes, seeds and checkpoints.
+Each fork includes `uv run prepare.py --help` for public training splits pinned to a revision. The paper README recommends a compatible source where available. Review its terms, inspect the converted rows, then replace the matching training records. Grad hashes the exact training file at plan time. Use a held-out evaluation split and record the dataset version, decoding settings, input hashes, seeds and checkpoints.
 
 ## Pick an experiment
 
@@ -117,8 +117,9 @@ Set `model` in `paper.toml` to an exported `name@version` in the same workspace 
 
 ## Swap one component
 
-The fork puts the paper's method in `train.py` and settings in `paper.toml`. It copies the [shared driver](_shared/paper_runtime.py) and the selected [environments](../environments/) and [benchmarks](../benchmarks/) from the same commit.
+The fork puts the paper's method in `train.py` and settings in `paper.toml`. It copies the [shared driver](_shared/paper_runtime.py) and the selected [datasets](../datasets/), [environments](../environments/) and [benchmarks](../benchmarks/) from the same commit.
 
+- **Dataset** — Select a folder with `dataset = "preferences"`. Its `train.jsonl` supplies records. Offline methods can train without an environment. A Python environment can read compatible rows from a separate dataset. Sandbox tasks supply their own inputs.
 - **Training environment** — Choose a [Harbor package](../environments/) by folder name in `paper.toml`. The included adapters read `tasks.jsonl` and define the per-example reward in `environment.py`. Refresh the portable task after changing the data with `uv run pack_harbor.py environments/math-reasoning` inside a fork. A plain Harbor task uses the sandbox runner.
 - **Benchmark** — Edit the dataset and decoding defaults in `benchmark.toml`. The dataset import supplies the grader. An eval measures named models using that protocol. Command-line settings override the defaults. Pin the version with `--dataset-version` for repeated comparisons.
 - **Agent workflow** — Use `--json` on list, fork, check, plan and train. Use `--source /path/to/OpenFrontier` on list, fork and pull to read a local Git checkout's HEAD. Set `GRAD_PYTHON` to an interpreter with the SDK installed to skip uv.
@@ -127,6 +128,7 @@ You can also pull just the pieces you need from any directory.
 
 ```sh
 grad envs pull grad/math-reasoning
+grad datasets pull grad/preferences
 grad benchmarks pull grad/math500
 grad datasets import benchmark math500
 grad eval --benchmark math500 --models "$MODEL" --plan

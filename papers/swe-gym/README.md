@@ -13,7 +13,7 @@ A patch can look reasonable and still leave a customer’s bug untouched. Should
 
 ## Let the test decide
 
-The training repository counts returned items as purchases. Two agents inspect the same function. One fixes the sum and the other leaves the behavior unchanged. The [test](../../environments/repo-repair/tests/check.py) distinguishes the two.
+The training repository counts returned items as purchases. Two agents inspect the same function. One fixes the sum and the other leaves the behavior unchanged. The [test](https://github.com/Gradiated/OpenFrontier/blob/main/environments/repo-repair/tests/check.py) distinguishes the two.
 
 The `successful` run imitates only the passing trajectory. `all-traces` also imitates the failed attempt. Both train on assistant actions, with command output available as context. The ablation adds a run that trains just the final action. Filtering changes how many training tokens the model sees, even with the same number of optimizer steps.
 
@@ -42,10 +42,10 @@ grad eval --latest --limit 2 --plan
 grad eval --latest --limit 2 --wait
 ```
 
-[Training environment](../../environments/repo-repair/) · [repair-suite](../../benchmarks/repair-suite/)
+[Training data](../../datasets/repo-repair-traces/) · [repair-suite](../../benchmarks/repair-suite/)
 
 ## Move beyond the starter repository
 
-Run `uv run prepare_traces.py --limit 4` inside the fork to get [the released OpenHands conversations](https://huggingface.co/datasets/SWE-Gym/OpenHands-SFT-Trajectories). Review the file, then use it in place of `environments/repo-repair/solution/traces.json`. These examples all passed. Choose `grad train --experiment imitation --plan` to compare all assistant turns with the final turn. Check the context limit first. The original OpenHands tool syntax differs from Grad’s bash interface. Use a matching agent harness for a faithful comparison.
+Run `uv run prepare_traces.py --limit 4` inside the fork to get [the released OpenHands conversations](https://huggingface.co/datasets/SWE-Gym/OpenHands-SFT-Trajectories). Review the file, then use it in place of `datasets/repo-repair-traces/train.jsonl`. These examples all passed. Choose `grad train --experiment imitation --plan` to compare all assistant turns with the final turn. Check the context limit first. The original OpenHands tool syntax differs from Grad’s bash interface. Use a matching agent harness for a faithful comparison.
 
 For [SWE-bench Verified](../../benchmarks/swe-bench-verified/), run `uv run benchmarks/swe-bench-verified/prepare.py` and review the tasks. Use `grad eval --latest --benchmark swe-bench-verified --limit 1 --plan` to inspect one attempt per model. The default agent has bash and a short turn limit. Record that distinction when reporting results.

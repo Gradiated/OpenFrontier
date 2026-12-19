@@ -1,6 +1,6 @@
 name = "distill-step-by-step"
 model = "qwen/qwen3.5-2b"
-environment = "worked-math"
+dataset = "worked-math"
 benchmarks = ["gsm8k", "math500"]
 variants = ["distill-step-by-step"]
 steps = 4

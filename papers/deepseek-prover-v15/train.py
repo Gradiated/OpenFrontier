@@ -1,0 +1,21 @@
+"""Can a prover finish a proof from a useful prefix?"""
+
+from training import supervise
+
+
+def examples(t, enabled):
+    q, a, m = t.prompt, t.expected_output, t.metadata
+    if not enabled:
+        yield q, m["lemma"] + "\n  " + a
+        return
+    yield q + "\n  " + m["lemma"], a
+
+
+def train(trainer, tasks, *, steps=4, enabled=True):
+    supervise(trainer, tasks, steps, lambda t: examples(t, enabled))
+
+
+if __name__ == "__main__":
+    from paper_runtime import run
+
+    run(train)

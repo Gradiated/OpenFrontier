@@ -1,6 +1,6 @@
 name = "flan-t5"
 model = "qwen/qwen3.5-2b"
-environment = "worked-math"
+dataset = "worked-math"
 benchmarks = ["gsm8k", "math500"]
 variants = ["flan-t5"]
 steps = 4

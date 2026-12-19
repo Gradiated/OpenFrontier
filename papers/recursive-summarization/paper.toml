@@ -1,6 +1,6 @@
 name = "recursive-summarization"
 model = "qwen/qwen3.5-2b"
-environment = "summaries"
+dataset = "summaries"
 benchmarks = []
 variants = ["recursive-summarization"]
 steps = 4

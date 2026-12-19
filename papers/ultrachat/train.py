@@ -1,0 +1,29 @@
+"""Can a follow-up teach the model to use an earlier answer?"""
+
+import grad
+from training import task_batch, update
+
+
+def conversation(t, enabled):
+    q, a = t.prompt, t.expected_output
+    messages = [{"role": "user", "content": "Put this inside brackets: " + a}]
+    if enabled:
+        messages = [
+            {"role": "user", "content": q},
+            {"role": "assistant", "content": a},
+            {"role": "user", "content": "Put your previous reply inside brackets."},
+        ]
+    messages.append({"role": "assistant", "content": "[" + a + "]"})
+    return {"messages": messages, "train_on": "last", "thinking": "off"}
+
+
+def train(trainer, tasks, *, steps=4, enabled=True):
+    for step in range(steps):
+        batch = [conversation(t, enabled) for t in task_batch(tasks, step)]
+        update(trainer, batch, grad.losses.CrossEntropy())
+
+
+if __name__ == "__main__":
+    from paper_runtime import run
+
+    run(train)

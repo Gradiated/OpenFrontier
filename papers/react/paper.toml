@@ -1,6 +1,6 @@
 name = "react"
 model = "qwen/qwen3.5-2b"
-environment = "evidence-search"
+dataset = "evidence-search-traces"
 benchmarks = ["two-hop"]
 variants = ["actions", "react"]
 steps = 4

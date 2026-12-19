@@ -1,7 +1,7 @@
 name = "gkd"
 model = "qwen/qwen3.5-2b"
 teacher = "qwen/qwen3.5-4b"
-environment = "math-reasoning"
+dataset = "math-reasoning"
 benchmarks = ["math500", "gsm8k"]
 variants = ["gkd"]
 steps = 4

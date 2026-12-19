@@ -31,13 +31,13 @@ grad papers fork limo && cd limo
 grad train --plan
 ```
 
-Open [train.py](train.py) to change the method and [paper.toml](paper.toml) to set the budget. The [worked-math environment](../../environments/worked-math/) starts with synthetic examples. Install [uv](https://docs.astral.sh/uv/) and run `grad papers check` to test an update without a GPU.
+Open [train.py](train.py) to change the method and [paper.toml](paper.toml) to set the budget. The [worked-math environment](../../datasets/worked-math/) starts with synthetic examples. Install [uv](https://docs.astral.sh/uv/) and run `grad papers check` to test an update without a GPU.
 
-To try real training data, inspect [the pinned GAIR/LIMO split](https://huggingface.co/datasets/GAIR/LIMO/tree/b60f4462da9d927930b9c9bd43399cf875564416) and its terms. Prepare a small sample from `train`. Review `train.jsonl` before replacing [tasks.jsonl](../../environments/worked-math/tasks.jsonl).
+To try real training data, inspect [the pinned GAIR/LIMO split](https://huggingface.co/datasets/GAIR/LIMO/tree/b60f4462da9d927930b9c9bd43399cf875564416) and its terms. Prepare a small sample from `train`. Review `train.jsonl` before replacing [train.jsonl](../../datasets/worked-math/train.jsonl).
 
 ```sh
 uv run prepare.py limo --limit 128
-cp -i train.jsonl environments/worked-math/tasks.jsonl
+cp -i train.jsonl datasets/worked-math/train.jsonl
 grad train --plan
 ```
 

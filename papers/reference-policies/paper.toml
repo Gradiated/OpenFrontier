@@ -1,0 +1,11 @@
+name = "reference-policies"
+model = "qwen/qwen3.5-2b"
+dataset = "preferences"
+benchmarks = ["ifeval"]
+variants = ["dpo", "no-reference"]
+steps = 4
+group_size = 1
+max_tokens = 256
+seed = 11
+max_cost_usd = 2.0
+torch = true

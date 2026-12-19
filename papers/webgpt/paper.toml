@@ -1,6 +1,6 @@
 name = "webgpt"
 model = "qwen/qwen3.5-2b"
-environment = "search"
+dataset = "search"
 benchmarks = []
 variants = ["webgpt"]
 steps = 4

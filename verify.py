@@ -6,6 +6,7 @@
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -50,8 +51,10 @@ def verify(folder, experiment):
             for src in (SHARED, folder):
                 for path in src.glob("*.py"):
                     shutil.copy(path, tmp)
-            env = Path("environments") / config["environment"]
-            shutil.copytree(ROOT / env, Path(tmp) / env)
+            for key in ("dataset", "environment"):
+                if config.get(key):
+                    folder_path = Path(key + "s") / config[key]
+                    shutil.copytree(ROOT / folder_path, Path(tmp) / folder_path)
             subprocess.run(
                 [*cmd, "python", "check.py"],
                 input=json.dumps({"paper": config}),
@@ -61,13 +64,40 @@ def verify(folder, experiment):
             )
 
 
+def check_catalog(folders):
+    """Keep the index, citations and linked files in sync with the forks."""
+    index = (PAPERS / "INDEX.md").read_text()
+    linked = re.findall(r"\]\(([\w-]+)/train\.py\)", index)
+    if sorted(linked) != sorted(folder.name for folder in folders):
+        raise ValueError("List every paper exactly once in papers/INDEX.md")
+    citations = {}
+    for folder in folders:
+        readme = (folder / "README.md").read_text()
+        match = re.search(r"arxiv\.org/abs/(\d{4}\.\d+)", readme)
+        if match:
+            source = match[1]
+            if source in citations:
+                raise ValueError(
+                    f"{folder.name} and {citations[source]} both cite {source}"
+                )
+            citations[source] = folder.name
+        for link in re.findall(r"\]\(([^)#]+)", readme):
+            if (
+                not link.startswith(("http:", "https:"))
+                and not (folder / link).exists()
+            ):
+                raise ValueError(f"{folder.name}: broken link to {link}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper", help="folder under papers/ or 'all'")
     parser.add_argument("--experiment", help="check only one named comparison")
     args = parser.parse_args()
     folders = sorted(path.parent for path in PAPERS.glob("*/paper.toml"))
-    if args.paper != "all":
+    if args.paper == "all":
+        check_catalog(folders)
+    else:
         folders = [folder for folder in folders if folder.name == args.paper]
     if not folders:
         parser.error("Unknown paper. See papers/INDEX.md for the available names.")

@@ -1,6 +1,6 @@
 name = "aya"
 model = "qwen/qwen3.5-2b"
-environment = "multilingual"
+dataset = "multilingual"
 benchmarks = ["ifeval"]
 variants = ["english", "mixed"]
 steps = 4

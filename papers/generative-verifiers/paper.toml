@@ -1,6 +1,6 @@
 name = "generative-verifiers"
 model = "qwen/qwen3.5-2b"
-environment = "worked-math"
+dataset = "worked-math"
 benchmarks = []
 variants = ["generative-verifiers"]
 steps = 4

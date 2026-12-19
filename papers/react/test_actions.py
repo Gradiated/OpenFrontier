@@ -1,23 +1,26 @@
 import unittest
-from unittest.mock import Mock
+
 
 import grad
-from training import tool_chat
+from train import example
 
 
 class ActionTest(unittest.TestCase):
     def test_only_explanations_change(self):
-        env = Mock()
-        env.tools.return_value = [{"type": "function", "function": {"name": "bash"}}]
-        task = grad.Task(prompt="Find the colour and write it to answer.txt")
-        trace = {
-            "turns": [
-                ["Read the label", "cat label", "blue"],
-                ["Record the colour", "echo blue > answer.txt", ""],
-            ]
-        }
-        full = tool_chat(env, task, trace)
-        plain = tool_chat(env, task, trace, explain=False)
+        task = grad.Task(
+            messages=[
+                {"role": "user", "content": "Find the colour"},
+                {
+                    "role": "assistant",
+                    "content": "Read it",
+                    "tool_calls": [{"id": "a"}],
+                },
+                {"role": "tool", "content": "blue"},
+            ],
+            metadata={"tools": [{"type": "function", "function": {"name": "bash"}}]},
+        )
+        plain = example(task, explain=False, last_only=False)
+        full = example(task, explain=True, last_only=False)
         self.assertEqual(full["train_on"], "all_assistant")
         self.assertEqual([x["function"]["name"] for x in full["tools"]], ["bash"])
         for a, b in zip(full["messages"], plain["messages"], strict=True):

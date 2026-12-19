@@ -1,6 +1,6 @@
 name = "orca"
 model = "qwen/qwen3.5-2b"
-environment = "worked-math"
+dataset = "worked-math"
 benchmarks = ["gsm8k", "math500"]
 variants = ["orca"]
 steps = 4

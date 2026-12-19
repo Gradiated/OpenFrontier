@@ -1,6 +1,6 @@
 name = "openthoughts"
 model = "qwen/qwen3.5-2b"
-environment = "instructions"
+dataset = "instructions"
 benchmarks = ["gsm8k", "math500"]
 variants = ["openthoughts"]
 steps = 4

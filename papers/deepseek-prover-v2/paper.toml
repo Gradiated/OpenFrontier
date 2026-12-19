@@ -1,6 +1,6 @@
 name = "deepseek-prover-v2"
 model = "qwen/qwen3.5-2b"
-environment = "proofs"
+dataset = "proofs"
 benchmarks = []
 variants = ["deepseek-prover-v2"]
 steps = 4

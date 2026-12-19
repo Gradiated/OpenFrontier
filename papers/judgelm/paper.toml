@@ -1,6 +1,6 @@
 name = "judgelm"
 model = "qwen/qwen3.5-2b"
-environment = "preferences"
+dataset = "preferences"
 benchmarks = []
 variants = ["judgelm"]
 steps = 4

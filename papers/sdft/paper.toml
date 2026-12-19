@@ -1,6 +1,6 @@
 name = "sdft"
 model = "qwen/qwen3.5-2b"
-environment = "math-reasoning"
+dataset = "math-reasoning"
 benchmarks = ["math500", "gsm8k"]
 variants = ["sdft"]
 steps = 4

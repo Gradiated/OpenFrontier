@@ -1,0 +1,10 @@
+name = "teacher-compatibility"
+model = "qwen/qwen3.5-2b"
+dataset = "ranked-answers"
+benchmarks = ["ifeval"]
+variants = ["reward", "compatible"]
+steps = 4
+group_size = 1
+max_tokens = 256
+seed = 11
+max_cost_usd = 2.0

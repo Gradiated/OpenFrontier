@@ -1,29 +1,23 @@
 """Imitate complete repair trajectories or restrict training to accepted fixes."""
 
 import grad
-from training import demonstrations, task_batch, tool_chat, update
-
-OFFLINE_TRACES = True
+from training import task_batch, update
 
 
-def select(env, tasks, *, successful_only, last_only):
-    for task, trace in demonstrations(env, tasks):
-        if successful_only and not trace["passed"]:
+def select(tasks, *, successful_only, last_only):
+    for task in tasks:
+        if successful_only and not task.metadata["passed"]:
             continue
-        if "messages" in trace:
-            # Original OpenHands transcripts already include their tool protocol.
-            yield {
-                "messages": trace["messages"],
-                "train_on": "last" if last_only else "all_assistant",
-            }
-        else:
-            yield tool_chat(env, task, trace, last_only=last_only)
+        row = dict(
+            messages=task.messages, train_on="last" if last_only else "all_assistant"
+        )
+        if "tools" in task.metadata:
+            row.update(tools=task.metadata["tools"], thinking="off")
+        yield row
 
 
-def train(trainer, tasks, *, env, steps=4, successful_only=True, last_only=False):
-    examples = list(
-        select(env, tasks, successful_only=successful_only, last_only=last_only)
-    )
+def train(trainer, tasks, *, steps=4, successful_only=True, last_only=False):
+    examples = list(select(tasks, successful_only=successful_only, last_only=last_only))
     if not examples:
         raise ValueError("No verified repairs. Include a passing trace.")
     for step in range(steps):

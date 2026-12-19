@@ -20,7 +20,7 @@ from grad.trainers import (
     SampledPrompt,
     SampleResult,
 )
-from paper_runtime import invoke, load_environment, parameters
+from paper_runtime import invoke, load_inputs, parameters
 
 
 def resolved(value):
@@ -56,11 +56,12 @@ class Fixture:
             .split("\nContinue:")[0]
         )
         task = self.tasks[original]
-        good = ((req.seed or 0) // 1000) % 2 == 0
-        answer = task.expected_output if good else "999999"
+        attempt = (req.seed or 0) // 1000
+        good = attempt % 2 == 0
+        answer = task.expected_output if good else str(999999 + attempt)
         reply = "\\boxed{" + answer + "}"
         first = not any(m["role"] == "assistant" for m in req.messages)
-        if any(key in task.metadata for key in ("goal", "question")) or (
+        if any(key in task.metadata for key in ("goal", "question", "before")) or (
             not first and "query" in task.metadata
         ):
             reply = answer
@@ -68,7 +69,7 @@ class Fixture:
             reply = "SEARCH " + task.metadata["query"]
         elif first and "expression" in task.metadata:
             reply = task.metadata["expression"]
-        tokens = [4, 5] if good else [6, 7, 8, 9]
+        tokens = ([4, 5] if good else [6, 7, 8, 9]) + [10] * (attempt % 8)
         return TurnResult(
             message={"role": "assistant", "content": reply},
             text=reply,
@@ -179,10 +180,8 @@ class Fixture:
 
 
 def check(config, method=train.train, runs=None):
-    env, tasks = load_environment(config["environment"])
-    if isinstance(env, grad.HarborEnvironment) and not getattr(
-        train, "OFFLINE_TRACES", False
-    ):
+    env, tasks = load_inputs(config)
+    if isinstance(env, grad.HarborEnvironment):
         raise TypeError(
             "Synthetic responses cannot exercise sandbox tools. Run "
             f"grad envs verify environments/{config['environment']} --oracle --check-baseline "

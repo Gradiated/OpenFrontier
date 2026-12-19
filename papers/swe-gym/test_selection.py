@@ -1,5 +1,5 @@
 import unittest
-from unittest.mock import patch
+import grad
 
 from train import select
 
@@ -15,14 +15,13 @@ class SelectionTest(unittest.TestCase):
             {"role": "assistant", "content": "Skipped"},
         ]
         rows = [
-            (None, {"passed": False, "messages": bad}),
-            (None, {"passed": True, "messages": good}),
+            grad.Task(messages=msg, metadata={"passed": success})
+            for msg, success in ((bad, False), (good, True))
         ]
-        with patch("train.demonstrations", return_value=rows):
-            self.assertEqual(
-                list(select(None, [], successful_only=True, last_only=False)),
-                [{"messages": good, "train_on": "all_assistant"}],
-            )
-            examples = list(select(None, [], successful_only=False, last_only=True))
-            self.assertEqual(len(examples), 2)
-            self.assertTrue(all(x["train_on"] == "last" for x in examples))
+        self.assertEqual(
+            list(select(rows, successful_only=True, last_only=False)),
+            [{"messages": good, "train_on": "all_assistant"}],
+        )
+        examples = list(select(rows, successful_only=False, last_only=True))
+        self.assertEqual(len(examples), 2)
+        self.assertTrue(all(x["train_on"] == "last" for x in examples))

@@ -1,6 +1,6 @@
 name = "instructuie"
 model = "qwen/qwen3.5-2b"
-environment = "extraction"
+dataset = "extraction"
 benchmarks = []
 variants = ["instructuie"]
 steps = 4

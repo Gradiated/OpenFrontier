@@ -1,6 +1,6 @@
 name = "lima"
 model = "qwen/qwen3.5-2b"
-environment = "instructions"
+dataset = "instructions"
 benchmarks = ["ifeval", "truthfulqa_mc1", "mmlu"]
 variants = ["lima"]
 steps = 4

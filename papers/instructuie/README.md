@@ -34,6 +34,6 @@ grad train --plan
 grad papers check
 ```
 
-Open [train.py](train.py) to change the method. Start with the synthetic [extraction tasks](../../environments/extraction/tasks.jsonl) and replace them before drawing conclusions. The example uses Qwen3.5-2B and a short training budget. It does not reproduce the published scores.
+Open [train.py](train.py) to change the method. Start with the synthetic [extraction tasks](../../datasets/extraction/train.jsonl) and replace them before drawing conclusions. The example uses Qwen3.5-2B and a short training budget. It does not reproduce the published scores.
 
 Install [uv](https://docs.astral.sh/uv/) for the offline check. To run from Python with the fork’s dependencies, use `uv run --with-requirements requirements.txt python train.py --check`. Review the total budget in [paper.toml](paper.toml) before using `grad train` with a Grad SDK key. For a local GPU use `grad local up -d`, `grad train --local --plan` and `grad train --local`.

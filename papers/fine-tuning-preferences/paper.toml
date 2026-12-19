@@ -1,6 +1,6 @@
 name = "fine-tuning-preferences"
 model = "qwen/qwen3.5-2b"
-environment = "preferences"
+dataset = "preferences"
 benchmarks = []
 variants = ["fine-tuning-preferences"]
 steps = 4

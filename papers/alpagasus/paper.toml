@@ -1,6 +1,6 @@
 name = "alpagasus"
 model = "qwen/qwen3.5-2b"
-environment = "preferences"
+dataset = "preferences"
 benchmarks = ["ifeval", "truthfulqa_mc1", "mmlu"]
 variants = ["alpagasus"]
 steps = 4

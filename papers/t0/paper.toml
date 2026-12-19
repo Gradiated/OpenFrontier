@@ -1,6 +1,6 @@
 name = "t0"
 model = "qwen/qwen3.5-2b"
-environment = "instructions"
+dataset = "instructions"
 benchmarks = ["boolq", "winogrande", "hellaswag", "arc_challenge"]
 variants = ["t0"]
 steps = 4

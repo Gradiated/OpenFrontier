@@ -1,6 +1,6 @@
 name = "tulu-3"
 model = "qwen/qwen3.5-2b"
-environment = "preferences"
+dataset = "preferences"
 benchmarks = ["ifeval", "truthfulqa_mc1", "mmlu"]
 variants = ["tulu-3"]
 steps = 4

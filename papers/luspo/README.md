@@ -1,0 +1,49 @@
+<sub>2026 &nbsp; / &nbsp; REINFORCEMENT LEARNING &nbsp; / &nbsp; REDUCED STUDY</sub>
+
+# Length-Unbiased Sequence Policy Optimization
+
+How much influence does a long sequence get after taking a geometric mean?
+
+[![arXiv](https://img.shields.io/badge/arXiv-2602.05261-b31b1b)](https://arxiv.org/abs/2602.05261) · [Length-Unbiased Sequence Policy Optimization: Revealing and Controlling Response Length Variation in RLVR](https://arxiv.org/abs/2602.05261)
+
+<p>
+  <a href="#fork-with-grad"><img src="../../docs/assets/fork-with-grad.svg" alt="Fork with Grad"></a>
+  <a href="#quickstart"><img src="../../docs/assets/quickstart.svg" alt="Quickstart"></a>
+</p>
+
+## What changes?
+
+Averaging a log ratio introduces an inverse length factor in its gradient. Multiplying the sequence loss by token count cancels that factor.
+
+Compare sequence clipping with and without the length multiplier. Report gradient scale alongside response lengths.
+
+| Run | [Settings](experiments.py) |
+| --- | --- |
+| baseline | `enabled=False` |
+| rescaled | `enabled=True` |
+
+Read the [training code](train.py) alongside the [starter environment](../../environments/math-reasoning/). The small synthetic examples check the implementation. Published scores have not been reproduced.
+
+## Quickstart
+
+Run `uv run verify.py luspo` from the repository root for an offline check with synthetic model outputs.
+
+### Fork with Grad
+
+[Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) and [uv](https://docs.astral.sh/uv/). Review the files and cost cap before starting paid training.
+
+```sh
+grad papers fork luspo
+cd luspo
+grad train --plan
+grad papers check
+grad train
+```
+
+Use [gsm8k](../../benchmarks/gsm8k/) as a separate transfer check. Import it once per workspace and inspect the evaluation budget before running.
+
+```sh
+grad datasets import benchmark gsm8k
+grad eval --latest --limit 8 --plan
+grad eval --latest --limit 8 --wait
+```

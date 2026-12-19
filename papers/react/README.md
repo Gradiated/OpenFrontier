@@ -15,7 +15,7 @@ The question asks for a birthplace. The first file only tells you who designed t
 
 A useful trace shows how one observation changes the next action. When the credit says Lin, the agent has a reason to open Lin’s file. A model trained only on the final answer never sees that decision.
 
-The [demonstrations](../../environments/evidence-search/solution/traces.json) contain short notes, shell commands and tool responses. Both runs train on the same successful attempts. `actions` removes just the notes. `react` retains them. The third run in `grad train --experiment ablation --plan` trains only the last assistant turn with the earlier history still visible.
+The [demonstrations](../../datasets/evidence-search-traces/train.jsonl) contain short notes, shell commands and tool responses. Both runs train on the same successful attempts. `actions` removes just the notes. `react` retains them. The third run in `grad train --experiment ablation --plan` trains only the last assistant turn with the earlier history still visible.
 
 This is the paper’s supervised comparison at small scale. The starter task uses local notes and bash in place of the paper’s Wikipedia interface. Inspect the tool calls as well as the score. A correct guess and a successful lookup can earn the same point.
 
@@ -42,7 +42,7 @@ grad eval --latest --limit 2 --plan
 grad eval --latest --limit 2 --wait
 ```
 
-[Training environment](../../environments/evidence-search/) · [two-hop](../../benchmarks/two-hop/)
+[Training data](../../datasets/evidence-search-traces/) · [two-hop](../../benchmarks/two-hop/)
 
 ## Try held-out questions
 

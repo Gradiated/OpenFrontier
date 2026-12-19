@@ -30,14 +30,15 @@ def prepare(limit, out):
     if not records:
         raise ValueError("No demonstrations")
     with out.open("x") as f:
-        json.dump(records, f, ensure_ascii=False, indent=2)
+        for record in records:
+            print(json.dumps(record, ensure_ascii=False), file=f)
     print(f"Wrote {len(records)} successful traces to {out}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=4)
-    parser.add_argument("--out", type=Path, default=Path("openhands.json"))
+    parser.add_argument("--out", type=Path, default=Path("openhands.jsonl"))
     args = parser.parse_args()
     if args.limit < 1 or args.out.exists():
         parser.error("Choose a positive limit and a new output file")

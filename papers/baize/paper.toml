@@ -1,6 +1,6 @@
 name = "baize"
 model = "qwen/qwen3.5-2b"
-environment = "instructions"
+dataset = "instructions"
 benchmarks = ["ifeval", "truthfulqa_mc1", "mmlu"]
 variants = ["baize"]
 steps = 4

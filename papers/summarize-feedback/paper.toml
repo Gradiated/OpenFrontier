@@ -1,6 +1,6 @@
 name = "summarize-feedback"
 model = "qwen/qwen3.5-2b"
-environment = "summaries"
+dataset = "summaries"
 benchmarks = []
 variants = ["summarize-feedback"]
 steps = 4

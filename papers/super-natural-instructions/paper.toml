@@ -1,6 +1,6 @@
 name = "super-natural-instructions"
 model = "qwen/qwen3.5-2b"
-environment = "instructions"
+dataset = "instructions"
 benchmarks = ["boolq", "arc_easy", "ifeval"]
 variants = ["super-natural-instructions"]
 steps = 4

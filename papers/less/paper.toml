@@ -1,6 +1,6 @@
 name = "less"
 model = "qwen/qwen3.5-2b"
-environment = "instructions"
+dataset = "instructions"
 benchmarks = ["ifeval"]
 variants = ["less"]
 steps = 4

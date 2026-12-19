@@ -1,6 +1,6 @@
 name = "octopack"
 model = "qwen/qwen3.5-2b"
-environment = "code-edits"
+dataset = "code-edits"
 benchmarks = []
 variants = ["octopack"]
 steps = 4
