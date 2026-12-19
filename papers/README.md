@@ -9,6 +9,12 @@ grad papers fork dr-grpo && cd dr-grpo && grad train --plan
 
 Git fetches the latest OpenFrontier commit. Planning reads local files without signing in or running Python. Review the code, then run `grad papers check` with [uv](https://docs.astral.sh/uv/) installed. It exercises the update with synthetic responses and the Python SDK. The fork’s `requirements.txt` pins the published SDK used to test that revision. Examples marked `torch = true` use PyTorch for the loss.
 
+## What to fork
+
+Try [DPOP](dpop/) to change a preference loss or [MetaMath](metamath/) to change how a dataset becomes training examples. For [ReAct](react/), training reads recorded actions, while evaluation runs a new agent in Docker. The three folders use the same commands.
+
+Open [TTRL](ttrl/train.py) and [MC-GRPO](mc-grpo/train.py) side by side to change how a group earns credit. Both call `group_ppo`. Pass a function that returns one number per valid trajectory to try another estimator. If the experiment needs a different loss, supply your own objective to `rl`.
+
 ## Work in Python
 
 A fork gives you an editable `train.py`. Import its functions in a notebook or plug them into a loop you already own. The Grad CLI copies [the shared training functions](_shared/training.py) from the same commit into the fork as `training.py`, so changing a helper never changes another fork. Use a Python 3.11+ environment with the fork's requirements installed. For a method marked `torch = true`, also install NumPy and PyTorch.

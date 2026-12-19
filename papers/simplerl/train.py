@@ -1,14 +1,6 @@
 """What does a formatting bonus buy?"""
 
-from statistics import fmean
-
-import grad
-from training import DEFAULT_SAMPLING, normalized_ppo, rl
-
-
-def centered(values):
-    mean = fmean(values)
-    return [v - mean for v in values]
+from training import DEFAULT_SAMPLING, centered, group_ppo, rl
 
 
 def credit(group, budget):
@@ -23,20 +15,9 @@ def credit(group, budget):
 
 def train(trainer, tasks, *, env, steps=4, sampling=DEFAULT_SAMPLING, enabled=True):
     def objective(groups):
-        batch = []
-        for group in groups:
-            valid = [t for t in group if not t.failed]
-            if len(valid) < 2:
-                continue
-            advantages = (
-                credit(valid, sampling.max_tokens)
-                if enabled
-                else centered([t.reward for t in valid])
-            )
-            for t, advantage in zip(valid, advantages, strict=True):
-                if advantage:
-                    batch.extend(grad.Datum.from_trajectory(t, advantage))
-        return batch, normalized_ppo(batch) if batch else None
+        if not enabled:
+            return group_ppo(groups)
+        return group_ppo(groups, lambda group: credit(group, sampling.max_tokens))
 
     rl(trainer, env, tasks, steps, sampling, objective)
 

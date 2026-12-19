@@ -19,6 +19,8 @@ def train(trainer, tasks, *, steps=4, enabled=True, beta=0.1):
         def objective(total, mean, ratios):
             win, lose = ratios.unbind(dim=1)
             margin = beta * (win - lose)
+            if not enabled:
+                return F.softplus(-margin)
             return F.softplus(-margin) + F.relu(-2 - lose).square() - 0.05 * mean[:, 0]
 
         update(trainer, batch, PairLoss(objective, True), "dpo")
