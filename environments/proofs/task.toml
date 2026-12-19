@@ -1,5 +1,8 @@
 schema_version = "1.4"
 
+[task]
+name = "gradiated/proofs"
+
 [metadata.openfrontier]
 runtime = "python"
 inputs = ["prompt", "lemma"]

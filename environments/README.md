@@ -20,6 +20,14 @@ A paper often needs individual records, token log probabilities or live tool int
 
 A standard Harbor directory or suite without the adapter uses `grad.HarborEnvironment` and Grad’s sandbox provider. Pick an agent training loop that accepts `env` and provides enough turns and generation budget to use tools. For sandbox tasks with an oracle, use `grad envs verify PATH --oracle --check-baseline` with Docker and the Grad Python SDK. Synthetic responses cannot check a real shell interaction.
 
+## Using your own codebase
+
+Start with one bug that has already been fixed. Check out the commit before the fix, install its dependencies and give the agent the original issue. Keep the patch and regression test out of the checkout and its Git history. Verify that the unchanged checkout fails, the known fix passes and previously passing tests still pass. For independent grading, apply the agent's diff to a clean checkout and run the tests there.
+
+Build the shared setup once. Each task can reuse the same pinned image and supply a different issue and verifier. If tests need a database, use [Docker Compose](https://docs.harborframework.com/tasks/multi-container) with a `main` workspace and only the services required by the test. Give each trial fresh data. For local Docker, an internal Compose network allows service discovery. Harbor 0.30.0's `no-network` setting also disconnects `main` from the other services.
+
+Choose the [agent](https://docs.harborframework.com/agents/custom-agents) when running the tasks. A [benchmark](../benchmarks/) might pick ten tasks for pull requests and a hundred for nightly checks. Switching agents leaves both sets intact.
+
 ## Change the data
 
 Edit `tasks.jsonl` for training. Before sharing an updated Harbor package, regenerate its public inputs, hidden answer key and reference submission. Review the files for private data. Anyone with the repository can read the keys.

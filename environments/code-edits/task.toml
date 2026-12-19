@@ -1,5 +1,8 @@
 schema_version = "1.4"
 
+[task]
+name = "gradiated/code-edits"
+
 [metadata.openfrontier]
 runtime = "python"
 inputs = ["prompt", "before"]

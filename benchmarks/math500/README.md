@@ -1,5 +1,7 @@
 # MATH500
 
+[HuggingFaceH4/MATH-500](https://huggingface.co/datasets/HuggingFaceH4/MATH-500/tree/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be) · default · test · [Harbor agent variant](../README.md#try-math500)
+
 Evaluate mathematical reasoning on 500 held-out competition problems. Score one greedy answer per problem and report the fraction correct.
 
 ## Protocol

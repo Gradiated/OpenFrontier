@@ -9,18 +9,25 @@ import os
 import shutil
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 import grad
+from harbor.models.dataset.manifest import DatasetManifest
 from harbor.models.task.task import Task
+from harbor.publisher.packager import Packager
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "papers" / "_shared"))
+sys.path.insert(0, str(ROOT / "benchmarks"))
 
+from build import SOURCES, build
 from pack_harbor import pack
 from paper_runtime import load_environment
+from records import TRANSFORMS
+from score import GRADERS, score
 
 
 class HarborTests(unittest.TestCase):
@@ -36,6 +43,7 @@ class HarborTests(unittest.TestCase):
             folder = path.parent
             with self.subTest(name=folder.name):
                 standard = Task(folder)
+                self.assertEqual(standard.name, f"gradiated/{folder.name}")
                 (task,) = grad.load_harbor(folder)
                 self.assertEqual(standard.instruction.strip(), task.instruction.strip())
                 self.assertTrue(task.solution_script.is_file())
@@ -100,6 +108,77 @@ class HarborTests(unittest.TestCase):
                     self.assertEqual(result.reward, 1)
         finally:
             env.provider.close()
+
+
+class BenchmarkTests(unittest.TestCase):
+    def test_catalog(self):
+        presets = (ROOT / "benchmarks").glob("*/benchmark.toml")
+        self.assertEqual(
+            {tomllib.loads(p.read_text())["dataset"] for p in presets}, set(SOURCES)
+        )
+        self.assertEqual(set(SOURCES), set(TRANSFORMS))
+        for source in SOURCES.values():
+            self.assertRegex(source["revision"], "^[a-f0-9]{40}$")
+            self.assertIn(source["validator"], GRADERS)
+
+    def test_harbor_dataset(self):
+        rows = [
+            {"problem": "Half of one?", "answer": "0.5"},
+            {"problem": "Next?", "answer": "2"},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "sample"
+            build("math500", rows, out, limit=1)
+            manifest = DatasetManifest.from_toml_file(out / "dataset.toml")
+            self.assertIn("sample-1", manifest.dataset.name)
+            (ref,) = manifest.tasks
+            folder = out / ref.short_name
+            task = Task(folder)
+            self.assertEqual(task.name, ref.name)
+            self.assertIn("Half of one?", task.instruction)
+            self.assertNotIn("0.5", task.instruction)
+            self.assertNotIn("Next?", task.instruction)
+            self.assertEqual(
+                [p.name for p in (folder / "environment").iterdir()], ["Dockerfile"]
+            )
+            self.assertEqual(
+                ref.digest, "sha256:" + Packager.compute_content_hash(folder)[0]
+            )
+            self.assertEqual(build("math500", rows, Path(tmp) / "all").tasks[0], ref)
+            with self.assertRaises(FileExistsError):
+                build("math500", rows, out)
+            with self.assertRaises(ValueError):
+                build("math500", [*rows, {}], Path(tmp) / "partial")
+            self.assertFalse((Path(tmp) / "partial").exists())
+
+    def test_grading(self):
+        constraints = json.dumps(
+            {
+                "instruction_id_list": [
+                    "punctuation:no_comma",
+                    "length_constraints:number_words",
+                ],
+                "kwargs": [{}, {"num_words": 5, "relation": "at least"}],
+            }
+        )
+        cases = [
+            ("math_equivalence", "0.5", r"\boxed{\frac{1}{2}}", 1, r"\boxed{2}"),
+            ("final_number", "1234", "Earlier 5. #### 1,234", 1, "1234 #### 5"),
+            ("choice", "B", "Answer: B", 1, "Answer: C"),
+            ("ifeval", constraints, "short", 0.5, "short, too"),
+        ]
+        for validator, ref, good, expected, bad in cases:
+            with (
+                self.subTest(validator=validator),
+                tempfile.TemporaryDirectory() as tmp,
+            ):
+                key = {"validator": validator, "reference": ref}
+                answer = Path(tmp) / "answer.txt"
+                self.assertEqual(score(answer, key), 0)
+                answer.write_text(good)
+                self.assertEqual(score(answer, key), expected)
+                answer.write_text(bad)
+                self.assertEqual(score(answer, key), 0)
 
 
 if __name__ == "__main__":
