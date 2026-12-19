@@ -97,7 +97,12 @@ class HarborTests(unittest.TestCase):
         "set CHECK_DOCKER=1 to run sandbox checks",
     )
     def test_oracles(self):
-        env = grad.HarborEnvironment.from_source("environments")
+        for path in ("environments", "tests/fixtures/analytics"):
+            with self.subTest(path=path):
+                self.check_oracles(path)
+
+    def check_oracles(self, path):
+        env = grad.HarborEnvironment.from_source(path)
         try:
             for result in env.verify_oracle(check_baseline=True):
                 with self.subTest(name=result.task_name):

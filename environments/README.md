@@ -28,6 +28,14 @@ Build the shared setup once. Each task can reuse the same pinned image and suppl
 
 Choose the [agent](https://docs.harborframework.com/agents/custom-agents) when running the tasks. A [benchmark](../benchmarks/) might pick ten tasks for pull requests and a hundred for nightly checks. Switching agents leaves both sets intact.
 
+Try the [analytics fixture](../tests/fixtures/analytics/). The bug counts events across all projects. The verifier switches the active project in PostgreSQL and checks the corresponding counts in ClickHouse. Two concurrent attempts each create the same tables, so sharing a database breaks the check.
+
+```sh
+uvx --from harbor==0.30.0 harbor run -p tests/fixtures/analytics -a oracle -k 2 -n 2
+```
+
+Both rewards should be one. The fixture uses disposable databases on an internal Docker network with no published ports. Use only synthetic data. This tests workspace isolation and grading with a known patch. To measure a coding agent, run the same tasks with that agent and keep its traces.
+
 ## Change the data
 
 Edit `tasks.jsonl` for training. Before sharing an updated Harbor package, regenerate its public inputs, hidden answer key and reference submission. Review the files for private data. Anyone with the repository can read the keys.
