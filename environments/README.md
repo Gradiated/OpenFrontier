@@ -16,13 +16,13 @@ If local tasks share a Docker build, link the whole `environment/` directory so 
 
 ## Local Compose tasks
 
-Define the primary service in the top-level `services` mapping. Use `include` for supporting services and `extends.file` for shared defaults. Keep imported manifests inside the project that imports them. An include can set `project_directory: ../worker` within the task suite. A nested `extends.file: base.yaml` then reads `worker/base.yaml`.
+Define the primary service in the top-level `services` mapping. Use `include` for supporting services and `extends.file` for shared defaults. Nested projects can share manifests under the root Compose directory. An include can set `project_directory: ../worker` within the task suite. A nested `extends.file: base.yaml` then reads `worker/base.yaml`.
 
-Compose runs on the machine that starts the task, even with a cloud trainer. Grad checks `[environment.env]` in `task.toml` first, then your shell, then the project's `.env`. An included project fills in missing values from its own `.env` or the explicit `include.env_file` list. Paths in that list are relative to the parent project. The plan lists variable names. Keep private values out of the repository.
+Compose runs on the machine that starts the task, even with a cloud trainer. Grad checks `[environment.env]` in `task.toml` first, then your shell, then the project's `.env`. An included project fills in missing values from its own `.env` or the explicit `include.env_file` list. Paths in that list are relative to the parent project. When you supply multiple files, later ones can read variables from earlier ones. The plan lists variable names. Keep private values out of the repository.
 
 Paper forks currently pin `grad-sdk==0.7.0`. For a single manifest on that version, put required path variables in your shell or the project’s `.env` so container lookup and cleanup see the same values as startup.
 
-For `include` or `extends`, use the Python SDK from the Grad revision in the [quickstart](../README.md#quickstart). The CLI stops before training or evaluation if the SDK cannot validate and limit imported services. From a checkout of that Grad revision, run
+For `include`, `extends` or escaped closing brackets in verifier ignore rules, use the Python SDK from the Grad revision in the [quickstart](../README.md#quickstart). Grad checks that the installed SDK can read your ignore rules and apply resource limits to imported services before starting a run. From a checkout of that Grad revision, run
 
 ```sh
 uv venv --python 3.12 .venv-compose
@@ -32,7 +32,7 @@ export GRAD_PYTHON="$PWD/.venv-compose/bin/python"
 
 Return to your paper or benchmark directory in the same shell. Install any extra dependencies your driver needs into this environment.
 
-- **Builds** can use a parent directory or additional local contexts inside the task suite. If `environment/` is a link, `build: ..` refers to the parent of its target. Check out remote build sources locally or use a pinned image.
+- **Builds** can use a parent directory or additional local contexts inside the task suite. If `environment/` is a link, `build: ..` refers to the parent of its target. Check out remote build sources locally or use a pinned image. If a variable switches a named context from one service to another, `grad train --plan` lists the manifest in `changed_files`. The lock stores a separate digest of the mapping so you can still verify the file bytes.
 - **Ignore rules** determine which files Grad fingerprints in a Docker build context. For `Dockerfile.worker`, a sibling `Dockerfile.worker.dockerignore` takes precedence over `.dockerignore`. Exclude `.git`, `.venv` and `__pycache__` there unless the build needs them.
 - **Bind mounts** expose the whole directory. Editing `app/.venv/bin/tool` changes the fingerprint when you mount `./app:/app`. Use literal relative paths. The Docker provider requires all host binds, including those from imported services, to stay under the root Compose directory. A fresh checkout can declare `./output:/output` before the directory exists. Docker creates it at launch.
 

@@ -83,6 +83,21 @@ def load_environment(name, path=None):
             raise ValueError(f"Unknown OpenFrontier runtime: {runtime}")
     if path is not None:
         raise ValueError("Sandbox tasks supply their own records")
+    # The installed SDK may predate the CLI's glob parser. Fail before
+    # opening a paid session if it cannot pack a verifier or build context.
+    from grad.sandboxes.base import DockerIgnore
+
+    for task in tasks:
+        roots = [task.tests_dir]
+        if task.spec.dockerfile:
+            roots.append(Path(task.spec.dockerfile).resolve().parent)
+        for directory in roots:
+            try:
+                DockerIgnore.from_file(directory / ".dockerignore")
+            except re.error as exc:
+                raise ValueError(
+                    f"Cannot parse {directory}/.dockerignore. Update grad-sdk or simplify the pattern."
+                ) from exc
     env = grad.HarborEnvironment(tasks)
     return env, list(env.tasks)
 

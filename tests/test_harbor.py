@@ -68,6 +68,9 @@ class HarborTests(unittest.TestCase):
             env, rows = load_environment(folder)
             self.assertIsInstance(env, grad.HarborEnvironment)
             self.assertEqual(rows[0].prompt, (folder / "instruction.md").read_text())
+            (folder / "tests/.dockerignore").write_text("bad[z-a].txt")
+            with self.assertRaisesRegex(ValueError, "Cannot parse .*dockerignore"):
+                load_environment(folder)
             (folder / "tests/test.sh").unlink()
             with self.assertRaisesRegex(ValueError, "tests/test.sh"):
                 load_environment(folder)
