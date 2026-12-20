@@ -14,11 +14,16 @@ To inspect the same package through Grad, use `grad envs verify environments/mat
 
 If local tasks share a Docker build, link the whole `environment/` directory so Grad can track the build context. You can also share `instruction.md` and `task.toml` through file links.
 
-For local Compose tasks, Grad follows local `extends.file` and `include` references inside the project. A build can use the task root (`build: ..`) or a shared context inside the suite. Grad tracks the Dockerfile even when `.dockerignore` keeps it out of `COPY`. If you select `Dockerfile.worker`, its sibling `Dockerfile.worker.dockerignore` takes precedence over the context’s `.dockerignore`.
+## Local Compose tasks
 
-You can set a file path with a variable such as `env_file: ${SETTINGS_FILE:-settings.env}`. For bind mounts, use literal relative paths inside the Compose project. A fresh checkout can declare `./output:/output` before the directory exists. Docker creates it at launch. Planning leaves your checkout untouched.
+Grad follows local `include` and `extends.file` references inside the project. An included file can set `project_directory`. A service can inherit a Dockerfile and set its own build context. If you link the whole `environment/` directory, `build: ..` refers to the parent of the link target. Keep the resolved build inputs inside the task suite.
 
-Grad skips `.git`, `.venv` and `__pycache__` directories when scanning a build context. Add those names to the active ignore file to keep Docker from copying them into your image. Bind mounts expose the whole directory, so editing `app/.venv/bin/tool` changes the fingerprint when you mount `./app:/app`.
+For paths like `env_file: ${SETTINGS_FILE:-settings.env}`, Grad checks `[environment.env]` in `task.toml` first, then your shell, then the project’s `.env`.
+
+- **Builds** use the selected Dockerfile even when `.dockerignore` keeps it out of `COPY`. For `Dockerfile.worker`, a sibling `Dockerfile.worker.dockerignore` takes precedence over the context’s `.dockerignore`. Grad skips `.git`, `.venv` and `__pycache__` directories when scanning a build context. Add those names to the active ignore file to keep Docker from copying them into your image.
+- **Bind mounts** expose the whole directory. Editing `app/.venv/bin/tool` changes the fingerprint when you mount `./app:/app`. Use literal relative paths inside the Compose project. A fresh checkout can declare `./output:/output` before the directory exists. Docker creates it at launch.
+
+## Verifier files
 
 Grad uploads `tests/` as an archive. File links can point to files the verifier creates later inside that directory. Plans now reject nested directory links selected for upload because the uploader silently skips them. If an existing task links `tests/fixtures` to another directory, copy the fixtures in or link the whole `tests/` directory instead.
 
