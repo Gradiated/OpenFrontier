@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["grad-sdk @ git+https://github.com/Gradiated/grad.git@8a91ad7acd8b319b56a5ab9a45ddd08304dda7fb#subdirectory=sdks/python", "harbor==0.30.0", "tomli==2.4.0"]
+# dependencies = ["grad-sdk @ git+https://github.com/Gradiated/grad.git@95874123bab38ae680443a602a0fcc10e2117ffe#subdirectory=sdks/python", "harbor==0.30.0", "tomli==2.4.0"]
 # ///
 """Check task portability and keep the laptop path independent of Docker."""
 
