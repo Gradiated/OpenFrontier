@@ -1,10 +1,12 @@
 """Call a training function without allocating a trainer."""
 
+import hashlib
+import os
 import tempfile
 import unittest
 from pathlib import Path
 
-from paper_runtime import invoke, parameters, records
+from paper_runtime import invoke, parameters, records, verify_sources
 from training import Sampling
 
 
@@ -17,6 +19,32 @@ class CompositionTests(unittest.TestCase):
             "max_tokens": 256,
             "seed": 11,
         }
+
+    @unittest.skipUnless(os.name == "posix", "POSIX permissions and links")
+    def test_source_verification_checks_exec_and_link_changes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tool = Path(tmp) / "helper"
+            tool.write_bytes(b"contents")
+            tool.chmod(0o755)
+            link = Path(tmp) / "out"
+            link.symlink_to("result")
+            plan = {
+                "input_sha256": {
+                    str(tool): hashlib.sha256(b"contents").hexdigest(),
+                    str(link): hashlib.sha256(b"link\0result").hexdigest(),
+                },
+                "input_execute_bits": {str(tool): 0o111},
+                "input_links": [str(link)],
+            }
+            verify_sources(plan)
+            tool.chmod(0o644)
+            with self.assertRaisesRegex(ValueError, "helper changed"):
+                verify_sources(plan)
+            tool.chmod(0o755)
+            link.unlink()
+            link.symlink_to("other")
+            with self.assertRaisesRegex(ValueError, "out changed"):
+                verify_sources(plan)
 
     def test_bind_only_requested_arguments(self):
         def method(trainer, tasks, *, beta):

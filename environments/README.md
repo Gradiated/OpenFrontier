@@ -16,11 +16,14 @@ If local tasks share a Docker build, link the whole `environment/` directory so 
 
 ## Local Compose tasks
 
-Grad follows local `include` and `extends.file` references inside the project. An included file can set `project_directory`. A service can inherit a Dockerfile and set its own build context. If you link the whole `environment/` directory, `build: ..` refers to the parent of the link target. Keep the resolved build inputs inside the task suite.
+Define the primary service in the top-level `services` mapping. The Harbor provider checks that service before starting Docker. You can use `include` for supporting services and `extends.file` for shared defaults. Both files need to live inside the project.
 
-For paths like `env_file: ${SETTINGS_FILE:-settings.env}`, Grad checks `[environment.env]` in `task.toml` first, then your shell, then the project’s `.env`.
+Compose runs on the machine that starts the task, even with a cloud trainer. For paths like `env_file: ${SETTINGS_FILE:-settings.env}`, Grad checks `[environment.env]` in `task.toml` first, then your shell, then the project’s `.env`. The plan lists the variables it used. Keep private values out of the repository.
 
-- **Builds** use the selected Dockerfile even when `.dockerignore` keeps it out of `COPY`. For `Dockerfile.worker`, a sibling `Dockerfile.worker.dockerignore` takes precedence over the context’s `.dockerignore`. Grad skips `.git`, `.venv` and `__pycache__` directories when scanning a build context. Add those names to the active ignore file to keep Docker from copying them into your image.
+Paper forks currently pin `grad-sdk==0.7.0`. That version only passes task variables to `docker compose up`. Put required path variables in the Compose project’s `.env` or export them in your shell so container lookup and cleanup see the same values. If you also set a variable in `task.toml`, use the same value in both places.
+
+- **Builds** can use a parent directory or additional local contexts inside the task suite. If `environment/` is a link, `build: ..` refers to the parent of its target. Check out remote build sources locally or use a pinned image.
+- **Ignore rules** determine which files Grad fingerprints in a Docker build context. For `Dockerfile.worker`, a sibling `Dockerfile.worker.dockerignore` takes precedence over `.dockerignore`. Exclude `.git`, `.venv` and `__pycache__` there unless the build needs them.
 - **Bind mounts** expose the whole directory. Editing `app/.venv/bin/tool` changes the fingerprint when you mount `./app:/app`. Use literal relative paths inside the Compose project. A fresh checkout can declare `./output:/output` before the directory exists. Docker creates it at launch.
 
 ## Verifier files

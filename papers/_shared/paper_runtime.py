@@ -231,6 +231,29 @@ def compare(
     return execute(train, plan, runs, check=check, preview=preview)
 
 
+def verify_sources(plan):
+    """Check checkout bytes, archived links and executable bits before spending."""
+    links = set(plan.get("input_links", ()))
+    modes = plan.get("input_execute_bits")
+    for path, digest in plan["input_sha256"].items():
+        if path in links:
+            target = os.readlink(path).replace(os.sep, "/")
+            actual = hashlib.sha256(b"link\0" + target.encode()).hexdigest()
+            bits = 0
+        else:
+            with open(path, "rb") as source:
+                bits = (
+                    os.fstat(source.fileno()).st_mode & 0o111
+                    if os.name == "posix"
+                    else 0
+                )
+                actual = hashlib.file_digest(source, "sha256").hexdigest()
+        if actual != digest or (modes is not None and modes.get(path, 0) != bits):
+            raise ValueError(
+                f"{path} changed while starting. Review grad train --plan and retry."
+            )
+
+
 def execute(train, plan, runs=None, *, check=False, preview=False):
     config = plan["paper"]
     experiment = plan.get("experiment", "default")
@@ -264,12 +287,7 @@ def execute(train, plan, runs=None, *, check=False, preview=False):
         )
     # uv may have installed dependencies between planning and this process.
     # Check all sources after reading them and before opening a paid session.
-    for path, digest in plan["input_sha256"].items():
-        with open(path, "rb") as source:
-            if hashlib.file_digest(source, "sha256").hexdigest() != digest:
-                raise ValueError(
-                    f"{path} changed while starting. Review grad train --plan and retry."
-                )
+    verify_sources(plan)
     random.Random(config["seed"]).shuffle(tasks)
     local = plan["target"] == "local"
     sessions = len(config["variants"]) + int(bool(config["teacher"]) and not local)
