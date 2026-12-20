@@ -1,7 +1,4 @@
-if __package__:
-    from .training import DEFAULT_SAMPLING, synthesize
-else:
-    from training import DEFAULT_SAMPLING, synthesize
+from grad.training import DEFAULT_SAMPLING, synthesize
 
 
 def build(tasks, ask):
@@ -22,7 +19,23 @@ def train(trainer, tasks, *, steps=4, sampling=DEFAULT_SAMPLING):
     synthesize(trainer, tasks, steps, sampling, build)
 
 
-if __name__ == "__main__":
-    from paper_runtime import run
+def main(runs=None, *, max_tokens=256):
+    from runtime import run
 
-    run(train)
+    if runs is None:
+        runs = {"wizardcoder": {}}
+    return run(
+        train,
+        runs=runs,
+        name="wizardcoder",
+        model="qwen/qwen3.5-2b",
+        dataset="code-edits",
+        group_size=4,
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

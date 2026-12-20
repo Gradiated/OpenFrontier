@@ -1,12 +1,12 @@
-"""One training step on the included tasks. Uses a Grad API-key profile."""
+"""One training step on the included tasks. Uses the selected Grad profile."""
 
 from pathlib import Path
 
 import grad
-from environment import build, load_tasks
+from environment import build
 
 if __name__ == "__main__":
-    env = build(load_tasks(Path(__file__).with_name("tasks.jsonl")))
+    env = build(grad.load_tasks(Path(__file__).with_name("tasks.jsonl")))
     with (
         grad.Grad() as client,
         client.trainers.create(

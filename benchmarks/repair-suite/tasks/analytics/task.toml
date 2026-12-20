@@ -1,0 +1,8 @@
+schema_version = "1.4"
+
+[task]
+name = "gradiated/analytics-fixture"
+
+[environment]
+memory_mb = 2048
+cpus = 2

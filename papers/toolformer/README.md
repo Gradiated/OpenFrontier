@@ -29,14 +29,14 @@ From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFronti
 [Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
 
 ```sh
-grad papers fork toolformer && cd toolformer
-grad train --plan
-grad papers check
+grad fork openfrontier/toolformer && cd toolformer
+grad run train.py --plan
+grad run train.py --check
 ```
 
-Open [train.py](train.py) to change the method. Start with the synthetic [arithmetic-tool tasks](../../environments/arithmetic-tool/tasks.jsonl) and replace them before drawing conclusions. The example uses Qwen3.5-2B and a short training budget. It does not reproduce the published scores.
+Open [train.py](train.py) to change the method. Start with the synthetic [arithmetic-tool tasks](../../datasets/arithmetic-tool/train.jsonl) and replace them before drawing conclusions. The example uses Qwen3.5-2B and a short training budget. It does not reproduce the published scores.
 
-Install [uv](https://docs.astral.sh/uv/) for the offline check. To run from Python with the fork’s dependencies, use `uv run --with-requirements requirements.txt python train.py --check`. Review the total budget in [paper.toml](paper.toml) before using `grad train` with a Grad SDK key. For a local GPU use `grad local up -d`, `grad train --local --plan` and `grad train --local`.
+Install [uv](https://docs.astral.sh/uv/) for the offline check. To run from Python with the fork’s dependencies, use `grad run train.py --check`. Review the budget in [train.py](train.py). For Cloud, run `grad login` once, then `grad run train.py`. For a local GPU use `grad local up -d`, `grad run train.py --local --plan` and `grad run train.py --local`.
 
 ## Compare runs
 
@@ -44,5 +44,5 @@ Install [uv](https://docs.astral.sh/uv/) for the offline check. To run from Pyth
 
 ```sh
 grad datasets import benchmark gsm8k
-grad eval --latest --limit 8 --plan
+grad run benchmarks/gsm8k/benchmark.py --latest --limit 8 --plan
 ```

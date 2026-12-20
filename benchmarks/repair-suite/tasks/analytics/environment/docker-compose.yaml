@@ -1,0 +1,30 @@
+services:
+  main:
+    build: .
+    command: ["sleep", "infinity"]
+    depends_on:
+      db:
+        condition: service_healthy
+      events:
+        condition: service_healthy
+  db:
+    image: postgres:16-alpine@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 1s
+      timeout: 3s
+      retries: 45
+  events:
+    image: clickhouse/clickhouse-server:26.7.1-alpine@sha256:79b3b3d5765447b928473d0f510e000c5738d066bc018b5e8a105a7c57b1e345
+    environment:
+      CLICKHOUSE_SKIP_USER_SETUP: "1"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8123/ping"]
+      interval: 1s
+      timeout: 3s
+      retries: 45
+networks:
+  default:
+    internal: true

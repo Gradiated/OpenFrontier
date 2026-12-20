@@ -41,9 +41,11 @@ The default comparison trains two models from the same starting weights. The fou
 | `center-only` | No | Yes |
 | `dr-grpo` | No | No |
 
-Inside the fork, run `grad train --experiment ablation --plan` to preview all four. Remove `--plan` to train. Later, `grad eval --latest --experiment ablation --limit 8 --plan` selects those exports even if you have run another experiment since.
+A question where every response gets the same reward contributes zero gradient. Its responses still count in the average. A whole batch of ties skips the optimizer step.
 
-For a second question, try `grad train --experiment long-answers --plan`. Does length bias get worse when the model has 1,024 tokens to spend?
+Inside the fork, run `grad run ablation.py --plan` to preview all four. Remove `--plan` to train. Later, `grad run benchmarks/math500/benchmark.py --latest --limit 8 --plan` selects the most recent complete comparison. Run it before training another variant.
+
+For a second question, try `grad run long_answers.py --plan`. Does length bias get worse when the model has 1,024 tokens to spend?
 
 ## Quickstart
 
@@ -56,14 +58,32 @@ From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFronti
 Install [uv](https://docs.astral.sh/uv/) for the isolated Python driver. Forking uses Git. Planning needs neither an account nor a GPU.
 
 ```sh
-grad papers fork dr-grpo && cd dr-grpo && grad train --plan
+grad fork openfrontier/dr-grpo && cd dr-grpo
+grad run train.py --plan
+grad run train.py --check
 ```
 
-Read [train.py](train.py) and [paper.toml](paper.toml), then run `grad papers check` to exercise the update with synthetic responses. The [math environment](../../environments/math-reasoning/) includes 16 example questions. Replace its [tasks.jsonl](../../environments/math-reasoning/tasks.jsonl) with your own training data for a meaningful comparison.
+Read [train.py](train.py) before training. Edit the 16 example questions in [train.jsonl](../../datasets/math-reasoning/train.jsonl). The [math scorer](../../environments/math-reasoning/environment.py) works with any file of prompt and answer pairs.
 
-**Grad Cloud.** Configure an SDK API key in `GRADIATED_API_KEY` or an API-key profile. Browser login alone only authenticates the CLI. Review the budget and run `grad train`. Keep your terminal open while the driver runs.
+### Try a change for free
 
-**Local GPU.** Run `grad local up -d`, then `grad train --local --plan` and `grad train --local`. Both targets use the interactive Trainer. The driver writes run IDs and exported artifact references to `.grad/runs/`.
+These scripts use synthetic responses with `--check`. The two-run comparison checks the endpoints. The four-run ablation also isolates each change. The last script gives both methods 1,024 tokens.
+
+```sh
+grad run train.py --check
+grad run ablation.py --check
+grad run long_answers.py --check
+```
+
+Change one row in `datasets/math-reasoning/train.jsonl` to `{"prompt":"What is 19 times 6?","answer":"114"}`. Set `group_size=8` in `train.py` and rerun the first command. Compare the dataset hash and the sampling settings printed at the end. The synthetic policy knows the references. Its rewards test the wiring and tell you nothing about model quality.
+
+To compare another training split, put it in `datasets/mine/train.jsonl` and set `dataset="mine"`. Keep the math environment unchanged. No export or Docker build is involved.
+
+Read [ablation.py](ablation.py) or [long_answers.py](long_answers.py) to write a new comparison. Pass a dictionary of labels and keyword arguments to `run(train, runs=...)`. No registration step is needed. A Python `--plan` executes local imports and binds arguments. Review scripts before running them, including with `--plan`.
+
+**Grad Cloud.** Run `grad login` once. Training and evaluation share that login. Review the budget and run `grad run train.py`. Keep your terminal open while the driver runs.
+
+**Local GPU.** Run `grad local up -d`, then `grad run train.py --local --plan` and `grad run train.py --local`. Both targets use the interactive Trainer. The driver writes run IDs and exported artifact references to `.grad/runs/`.
 
 ## Benchmarks
 
@@ -71,13 +91,13 @@ Import [MATH500](../../benchmarks/math500/) once per workspace. Preview the exac
 
 ```sh
 grad datasets import benchmark math500
-grad eval --latest --limit 8 --plan
-grad eval --latest --limit 8 --wait
+grad run benchmarks/math500/benchmark.py --latest --limit 8 --plan
+grad run benchmarks/math500/benchmark.py --latest --limit 8 --wait
 ```
 
-Remove `--limit 8` for the full set. To switch to [GSM8K](../../benchmarks/gsm8k/), import `gsm8k` and add `--benchmark gsm8k`. Use `--models name@version --benchmark math500` instead of `--latest` to revisit an older checkpoint.
+Remove `--limit 8` for the full set. To switch to [GSM8K](../../benchmarks/gsm8k/), import `gsm8k` and use `grad run benchmarks/gsm8k/benchmark.py --latest --limit 8 --plan`. Use `--models name@version` instead of `--latest` to revisit an older checkpoint.
 
-Evaluation has a separate sampler budget. Keep the terminal open. For local runs use `grad --profile local` for both import and eval.
+Evaluation has a separate sampler budget. Keep the terminal open. For local runs, import with `grad --profile local` and pass `--local` to the evaluation script.
 
 ## Models and datasets
 
@@ -89,4 +109,4 @@ Try Dr. GRPO when your model spends more tokens on problems it still gets wrong.
 
 ## Edit the Python
 
-Import `train` from [train.py](train.py) to use your own trainer and tasks. To exercise your edits with synthetic responses inside the fork, run `uv run --with-requirements requirements.txt python train.py --check`. Edit the named runs in [experiments.py](experiments.py). The group-size comparison uses ordinary Python. Run `uv run --with-requirements requirements.txt python experiments.py --plan` to see the arguments for groups of 4, 8 and 16.
+Import `train` from [train.py](train.py) to use your own trainer and tasks. To exercise your edits with synthetic responses inside the fork, run `grad run train.py --check`. Edit the named runs in [experiments.py](experiments.py). The group-size comparison uses ordinary Python. Run `grad run experiments.py --plan` to see the arguments for groups of 4, 8 and 16.

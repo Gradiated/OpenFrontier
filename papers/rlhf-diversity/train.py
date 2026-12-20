@@ -1,10 +1,7 @@
 import grad
 import torch.nn.functional as F
 
-if __package__:
-    from .training import DEFAULT_SAMPLING, PairLoss, chat, rollouts, task_batch, update
-else:
-    from training import DEFAULT_SAMPLING, PairLoss, chat, rollouts, task_batch, update
+from grad.training import DEFAULT_SAMPLING, PairLoss, chat, rollouts, task_batch, update
 
 
 def loss(total, mean, ratios):
@@ -40,7 +37,25 @@ def train(trainer, tasks, *, env, steps=4, sampling=DEFAULT_SAMPLING, preference
         )
 
 
-if __name__ == "__main__":
-    from paper_runtime import run
+def main(runs=None, *, max_tokens=256):
+    from runtime import run
+    from experiments import variants
 
-    run(train)
+    if runs is None:
+        runs = {"sft": variants["sft"], "dpo": variants["dpo"]}
+    return run(
+        train,
+        runs=runs,
+        name="rlhf-diversity",
+        model="qwen/qwen3.5-2b",
+        dataset="preferences",
+        environment="preferences",
+        group_size=4,
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

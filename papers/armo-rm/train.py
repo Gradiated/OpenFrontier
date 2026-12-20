@@ -2,10 +2,7 @@ import grad
 import torch
 import torch.nn.functional as F
 
-if __package__:
-    from .training import chat, task_batch, update
-else:
-    from training import chat, task_batch, update
+from grad.training import chat, task_batch, update
 
 
 class Gate(grad.losses.CustomLoss):
@@ -41,7 +38,22 @@ def train(trainer, tasks, *, steps=4):
         update(trainer, choices, Gate(batch))
 
 
-if __name__ == "__main__":
-    from paper_runtime import run
+def main(runs=None, *, max_tokens=256):
+    from runtime import run
 
-    run(train)
+    if runs is None:
+        runs = {"armo-rm": {}}
+    return run(
+        train,
+        runs=runs,
+        name="armo-rm",
+        model="qwen/qwen3.5-2b",
+        dataset="feedback",
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

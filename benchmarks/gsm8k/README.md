@@ -8,14 +8,12 @@ Use the Grad GSM8K benchmark import with its default prompt and answer check. Pi
 
 ## Run an evaluation
 
-Import the dataset once. From this directory, plan the eval, then run with `--wait` and keep the terminal open. Set MODEL to a catalog ID or an exported name@version. Use a comma-separated pair for a comparison.
+Import the complete split once in a fresh workspace. Set `MODEL` to a model ID or an exported `name@version`. For a comparison, separate the model references with commas.
 
 ```sh
 grad datasets import benchmark gsm8k
-grad eval --benchmark . --models "$MODEL" --plan
-grad eval --benchmark . --models "$MODEL" --wait
+grad run benchmark.py --models "$MODEL" --limit 8 --plan
+grad run benchmark.py --models "$MODEL" --limit 8 --wait
 ```
 
-Edit [benchmark.toml](benchmark.toml) to change decoding. Use `--dataset-version` for repeat comparisons. The dataset import supplies the answer check. Use `--limit 8` on both commands for a quick check.
-
-The `sampler_max_cost_usd` setting caps total sampler spend for one evaluation. The CLI runs a single-turn Grad environment eval with extended thinking off and reuses a sampler for artifacts sharing a base model. The sampler supports math equivalence and final-number checks. Remove that setting to use server-side inference on installations that provide it.
+Review [benchmark.py](benchmark.py) and [the grader](grading.py) first. Planning executes local Python. Only `--wait` starts a sampler and can incur charges. Omit `--limit 8` to evaluate the full split. Results are the mean of per-example scores.

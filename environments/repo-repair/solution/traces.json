@@ -1,0 +1,32 @@
+[
+  {
+    "passed": true,
+    "turns": [
+      [
+        "Inspect the implementation.",
+        "cat app.py",
+        "def units(items):\n    return sum(items)"
+      ],
+      [
+        "Correct the expression.",
+        "cat > app.py <<'PY'\ndef units(items):\n    return sum(n for n in items if n > 0)\nPY",
+        "(no output)"
+      ]
+    ]
+  },
+  {
+    "passed": false,
+    "turns": [
+      [
+        "Inspect the implementation.",
+        "cat app.py",
+        "def units(items):\n    return sum(items)"
+      ],
+      [
+        "Keep the existing behavior.",
+        "echo '# no change' >> app.py",
+        "(no output)"
+      ]
+    ]
+  }
+]

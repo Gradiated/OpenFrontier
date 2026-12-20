@@ -5,75 +5,89 @@
 """Exercise a paper's local edits and tests with synthetic model outputs."""
 
 import argparse
-import json
-import shutil
+import re
 import subprocess
 import sys
-import tempfile
-import tomllib
 from pathlib import Path
+
 
 ROOT = Path(__file__).resolve().parent
 PAPERS = ROOT / "papers"
-SHARED = PAPERS / "_shared"
 
 
-def verify(folder, experiment):
-    paper = tomllib.loads((folder / "paper.toml").read_text())
-    if paper["name"] != folder.name:
-        raise ValueError(f"{folder.name} does not match the name in paper.toml")
-    experiments = paper.pop("experiments", {})
-    if experiment and experiment != "default" and experiment not in experiments:
-        raise ValueError(f"Unknown experiment. Choose from {['default', *experiments]}")
-    names = [experiment] if experiment else ["default", *experiments]
-    cmd = [
-        "uv",
-        "run",
-        "--no-project",
-        "--python",
-        sys.executable,
-        "--with-requirements",
-        str(SHARED / "requirements.txt"),
-    ]
-    if paper.get("torch"):
-        cmd += ["--with", "numpy", "--with", "torch>=2.2"]
-    for name in names:
-        config = {"teacher": None, **paper, **experiments.get(name, {})}
-        print(
-            f"\n{folder.name} / {name}  ·  {', '.join(config['variants'])}", flush=True
+def verify(folder, script=None):
+    """Run the same editable scripts that a fork contains."""
+    scripts = ["train.py"] + sorted(
+        p.name
+        for p in folder.glob("*.py")
+        if p.name not in {"train.py", "experiments.py"}
+        and not p.name.startswith(("test_", "prepare_"))
+    )
+    if script is not None and script not in scripts:
+        raise ValueError(f"Unknown script. Choose from {scripts}")
+    for name in [script] if script else scripts:
+        print(f"{folder.name} / {name}", flush=True)
+        subprocess.run(
+            [
+                "uv",
+                "run",
+                "--no-project",
+                "--python",
+                sys.executable,
+                "--with-requirements",
+                "requirements.txt",
+                "python",
+                name,
+                "--check",
+            ],
+            cwd=folder,
+            check=True,
         )
-        for benchmark in config["benchmarks"]:
-            path = ROOT / "benchmarks" / benchmark / "benchmark.toml"
-            tomllib.loads(path.read_text())
-        # Match the layout of a fork without requiring Git or a Grad installation.
-        with tempfile.TemporaryDirectory() as tmp:
-            for src in (SHARED, folder):
-                for path in src.glob("*.py"):
-                    shutil.copy(path, tmp)
-            env = Path("environments") / config["environment"]
-            shutil.copytree(ROOT / env, Path(tmp) / env)
-            subprocess.run(
-                [*cmd, "python", "check.py"],
-                input=json.dumps({"paper": config}),
-                text=True,
-                cwd=tmp,
-                check=True,
-            )
+
+
+def check_catalog(folders):
+    """Keep the index, citations and linked files in sync with the forks."""
+    index = (PAPERS / "INDEX.md").read_text()
+    linked = re.findall(r"\]\(([\w-]+)/train\.py\)", index)
+    if sorted(linked) != sorted(folder.name for folder in folders):
+        raise ValueError("List every paper exactly once in papers/INDEX.md")
+    citations = {}
+    for folder in folders:
+        for entry in folder.rglob("*"):
+            if entry.is_symlink() and not entry.exists():
+                raise ValueError(f"Broken dependency: {entry}")
+        readme = (folder / "README.md").read_text()
+        match = re.search(r"arxiv\.org/abs/(\d{4}\.\d+)", readme)
+        if match:
+            source = match[1]
+            if source in citations:
+                raise ValueError(
+                    f"{folder.name} and {citations[source]} both cite {source}"
+                )
+            citations[source] = folder.name
+        for link in re.findall(r"\]\(([^)#]+)", readme):
+            if (
+                not link.startswith(("http:", "https:"))
+                and not (folder / link).exists()
+            ):
+                raise ValueError(f"{folder.name}: broken link to {link}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper", help="folder under papers/ or 'all'")
-    parser.add_argument("--experiment", help="check only one named comparison")
+    parser.add_argument("script", nargs="?", help="check only one Python script")
     args = parser.parse_args()
-    folders = sorted(path.parent for path in PAPERS.glob("*/paper.toml"))
-    if args.paper != "all":
+    folders = sorted(path.parent for path in PAPERS.glob("*/train.py"))
+    if args.paper == "all":
+        check_catalog(folders)
+    else:
         folders = [folder for folder in folders if folder.name == args.paper]
     if not folders:
         parser.error("Unknown paper. See papers/INDEX.md for the available names.")
     for folder in folders:
         try:
-            verify(folder, args.experiment)
+            verify(folder, args.script)
         except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as error:
             parser.exit(1, f"{folder.name} failed: {error}\n")
     noun = "paper" if len(folders) == 1 else "papers"

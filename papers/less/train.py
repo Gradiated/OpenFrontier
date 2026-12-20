@@ -1,9 +1,6 @@
 from math import exp, sqrt
 
-if __package__:
-    from .training import chat, supervise
-else:
-    from training import chat, supervise
+from grad.training import chat, supervise
 
 
 def sketch(datum, scores, width=64):
@@ -37,7 +34,22 @@ def train(trainer, tasks, *, steps=4, target="format"):
     )
 
 
-if __name__ == "__main__":
-    from paper_runtime import run
+def main(runs=None, *, max_tokens=256):
+    from runtime import run
 
-    run(train)
+    if runs is None:
+        runs = {"less": {}}
+    return run(
+        train,
+        runs=runs,
+        name="less",
+        model="qwen/qwen3.5-2b",
+        dataset="instructions",
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -16,26 +16,3 @@ def build(tasks):
         max_turns=1,
         version="math-reasoning-v1",
     )
-
-
-def load_tasks(path):
-    import json
-
-    from grad import Task
-
-    tasks = []
-    for line, raw in enumerate(path.read_text().splitlines(), 1):
-        row = json.loads(raw)
-        if not all(
-            isinstance(row.get(k), str) and row[k].strip() for k in ("prompt", "answer")
-        ):
-            raise ValueError(f"{path}:{line} needs prompt and answer strings")
-        tasks.append(
-            Task(
-                id=str(line),
-                prompt=row["prompt"],
-                expected_output=row["answer"],
-                metadata={"hint": row.get("hint", row["answer"])},
-            )
-        )
-    return tasks

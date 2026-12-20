@@ -1,9 +1,6 @@
 import torch.nn.functional as F
 
-if __package__:
-    from .training import DEFAULT_SAMPLING, PairLoss, chat, rollouts, task_batch, update
-else:
-    from training import DEFAULT_SAMPLING, PairLoss, chat, rollouts, task_batch, update
+from grad.training import DEFAULT_SAMPLING, PairLoss, chat, rollouts, task_batch, update
 
 
 def objective(total, mean, ratios):
@@ -39,7 +36,23 @@ def train(trainer, tasks, *, steps=4, env, sampling=DEFAULT_SAMPLING):
         raise ValueError("No usable examples. Check the tasks and sampling settings.")
 
 
-if __name__ == "__main__":
-    from paper_runtime import run
+def main(runs=None, *, max_tokens=256):
+    from runtime import run
 
-    run(train)
+    if runs is None:
+        runs = {"spin": {}}
+    return run(
+        train,
+        runs=runs,
+        name="spin",
+        model="qwen/qwen3.5-2b",
+        dataset="instructions",
+        environment="instructions",
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

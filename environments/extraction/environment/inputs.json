@@ -1,0 +1,18 @@
+[
+  {
+    "prompt": "Ada works for Oak.",
+    "schema": "employee | employer"
+  },
+  {
+    "prompt": "Milo lives in Rome.",
+    "schema": "city"
+  },
+  {
+    "prompt": "Lia met Kim.",
+    "schema": "people"
+  },
+  {
+    "prompt": "The fair starts on Friday.",
+    "schema": "day"
+  }
+]

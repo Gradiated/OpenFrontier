@@ -3,19 +3,25 @@
 import grad
 from grad.validators import math_equivalence_matches
 
-if __package__:
-    from .training import DEFAULT_SAMPLING, generate, task_batch, update
-else:
-    from training import DEFAULT_SAMPLING, generate, task_batch, update
+from grad.training import (
+    DEFAULT_SAMPLING,
+    IncompleteGeneration,
+    generate,
+    task_batch,
+    update,
+)
 
 
 def train(trainer, tasks, *, env, steps=4, sampling=DEFAULT_SAMPLING):
     updates = 0
     for i in range(steps):
         batch = task_batch(tasks, i)
-        drafts = generate(
-            trainer, [t.prompt for t in batch], sampling, sampling.seed + i
-        )
+        try:
+            drafts = generate(
+                trainer, [t.prompt for t in batch], sampling, sampling.seed + i
+            )
+        except IncompleteGeneration:
+            continue
         revised = [
             grad.Task(
                 id=t.id,
@@ -55,7 +61,24 @@ def train(trainer, tasks, *, env, steps=4, sampling=DEFAULT_SAMPLING):
         raise ValueError("No usable examples. Check the tasks and sampling settings.")
 
 
-if __name__ == "__main__":
-    from paper_runtime import run
+def main(runs=None, *, max_tokens=256):
+    from runtime import run
 
-    run(train)
+    if runs is None:
+        runs = {"self-correction": {}}
+    return run(
+        train,
+        runs=runs,
+        name="self-correction",
+        model="qwen/qwen3.5-2b",
+        dataset="worked-math",
+        environment="worked-math",
+        group_size=4,
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

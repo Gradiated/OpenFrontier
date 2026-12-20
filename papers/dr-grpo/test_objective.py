@@ -34,3 +34,26 @@ class NormalizationTest(unittest.TestCase):
                     self.assertLess(short.advantages[-1], -1 / 3)
                 else:
                     self.assertAlmostEqual(short.advantages[-1], -1 / 3)
+
+    def test_tied_prompt_counts_in_the_mean_without_adding_a_gradient(self):
+        tied = [response(2, 1), response(8, 1)]
+        mixed = [response(2, 0), response(8, 1)]
+        for settings in variants.values():
+            batch, loss = objective([tied, mixed], max_tokens=16, **settings)
+            self.assertEqual(loss.scale, 1 / 4)
+            self.assertFalse(any(d.advantages[-1] for d in list(batch)[:2]))
+            self.assertEqual(objective([tied], max_tokens=16, **settings), ([], None))
+
+    def test_only_fixed_divisors_change_when_budget_doubles(self):
+        for fixed in (False, True):
+
+            def weight(budget):
+                batch, _ = objective(
+                    [[response(2, 0), response(8, 1)]],
+                    max_tokens=budget,
+                    fixed_length=fixed,
+                )
+                return list(batch)[0].weights[-1]
+
+            self.assertEqual(weight(16), 1 / (16 if fixed else 2))
+            self.assertEqual(weight(32), weight(16) / (2 if fixed else 1))

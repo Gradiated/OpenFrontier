@@ -1,9 +1,6 @@
 import grad
 
-if __package__:
-    from .training import DEFAULT_SAMPLING, answer_scores, chat, task_batch, update
-else:
-    from training import DEFAULT_SAMPLING, answer_scores, chat, task_batch, update
+from grad.training import DEFAULT_SAMPLING, answer_scores, chat, task_batch, update
 
 
 def train(trainer, tasks, *, steps=4, sampling=DEFAULT_SAMPLING):
@@ -52,7 +49,23 @@ def train(trainer, tasks, *, steps=4, sampling=DEFAULT_SAMPLING):
         update(trainer, data, grad.losses.ImportanceSampling(), "rl")
 
 
-if __name__ == "__main__":
-    from paper_runtime import run
+def main(runs=None, *, max_tokens=256):
+    from runtime import run
 
-    run(train)
+    if runs is None:
+        runs = {"quiet-star": {}}
+    return run(
+        train,
+        runs=runs,
+        name="quiet-star",
+        model="qwen/qwen3.5-2b",
+        dataset="worked-math",
+        group_size=4,
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

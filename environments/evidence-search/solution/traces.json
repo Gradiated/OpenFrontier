@@ -1,0 +1,57 @@
+[
+  {
+    "passed": true,
+    "turns": [
+      [
+        "Look up the available titles.",
+        "ls notes",
+        "Lin.txt\nNorth.txt\nOm.txt\nSouth.txt"
+      ],
+      [
+        "Find the design credit.",
+        "cat notes/North.txt",
+        "The designer was Lin."
+      ],
+      [
+        "Follow the designer to the birth record.",
+        "cat notes/Lin.txt",
+        "The birthplace was Meran."
+      ],
+      [
+        "Submit the birthplace.",
+        "echo Meran > answer.txt",
+        "(no output)"
+      ]
+    ]
+  },
+  {
+    "passed": true,
+    "turns": [
+      [
+        "Look up both records.",
+        "cat notes/*.txt",
+        "The birthplace was Meran.\nThe designer was Lin.\nThe birthplace was Roma.\nThe designer was Om."
+      ],
+      [
+        "Submit the birthplace.",
+        "echo Meran > answer.txt",
+        "(no output)"
+      ]
+    ]
+  },
+  {
+    "passed": false,
+    "turns": [
+      [
+        "Find the design credit.",
+        "cat notes/North.txt",
+        "The designer was Lin."
+      ],
+      [
+        "Submit the designer.",
+        "echo Lin > answer.txt",
+        "(no output)"
+      ]
+    ]
+  }
+]

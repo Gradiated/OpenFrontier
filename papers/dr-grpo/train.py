@@ -2,19 +2,19 @@
 
 import grad
 
-if __package__:
-    from .training import DEFAULT_SAMPLING, normalized_ppo, rollouts, update
-else:
-    from training import DEFAULT_SAMPLING, normalized_ppo, rollouts, update
+from grad.training import DEFAULT_SAMPLING, normalized_ppo, rollouts, update
 
 
 def objective(groups, *, max_tokens, standardize=False, fixed_length=True):
     estimator = (
         grad.advantages.GroupStd() if standardize else grad.advantages.GroupMean()
     )
-    batch = grad.with_advantages(groups, estimator)
+    # Tied groups contribute zero, but still count in the batch mean.
+    batch = grad.with_advantages(groups, estimator, skip_zero_var=False)
+    if not any(any(d.advantages) for d in batch):
+        return [], None
     budget = max_tokens if fixed_length else None
-    return batch, normalized_ppo(batch, budget=budget) if batch else None
+    return batch, normalized_ppo(batch, budget=budget)
 
 
 def train(
@@ -55,7 +55,25 @@ def train(
         raise ValueError("No mixed rewards. Check your tasks or increase max_tokens.")
 
 
-if __name__ == "__main__":
-    from paper_runtime import run
+def main(runs=None, *, max_tokens=256):
+    from runtime import run
+    from experiments import variants
 
-    run(train)
+    if runs is None:
+        runs = {"grpo": variants["grpo"], "dr-grpo": variants["dr-grpo"]}
+    return run(
+        train,
+        runs=runs,
+        name="dr-grpo",
+        model="qwen/qwen3.5-2b",
+        dataset="math-reasoning",
+        environment="math-reasoning",
+        group_size=4,
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

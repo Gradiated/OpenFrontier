@@ -1,25 +1,15 @@
 import torch.nn.functional as F
 
-if __package__:
-    from .training import (
-        DEFAULT_SAMPLING,
-        PairLoss,
-        answer_scores,
-        chat,
-        generate,
-        task_batch,
-        update,
-    )
-else:
-    from training import (
-        DEFAULT_SAMPLING,
-        PairLoss,
-        answer_scores,
-        chat,
-        generate,
-        task_batch,
-        update,
-    )
+from grad.training import (
+    DEFAULT_SAMPLING,
+    IncompleteGeneration,
+    PairLoss,
+    answer_scores,
+    chat,
+    generate,
+    task_batch,
+    update,
+)
 
 
 def loss(total, mean, ratios):
@@ -27,11 +17,15 @@ def loss(total, mean, ratios):
 
 
 def train(trainer, tasks, *, steps=4, sampling=DEFAULT_SAMPLING):
+    updates = 0
     for i in range(steps):
         batch = task_batch(tasks, i)
-        drafts = generate(
-            trainer, [t.prompt for t in batch], sampling, sampling.seed + i
-        )
+        try:
+            drafts = generate(
+                trainer, [t.prompt for t in batch], sampling, sampling.seed + i
+            )
+        except IncompleteGeneration:
+            continue
         pairs = []
         for t, draft in zip(batch, drafts, strict=True):
             candidates = [draft, t.expected_output]
@@ -47,10 +41,33 @@ def train(trainer, tasks, *, steps=4, sampling=DEFAULT_SAMPLING):
             if scores[0] < scores[1]:
                 candidates.reverse()
             pairs.extend(chat(t.prompt, a) for a in candidates)
+        if not pairs:
+            continue
         update(trainer, pairs, PairLoss(loss, True), "dpo")
+        updates += 1
+    if not updates:
+        raise ValueError(
+            "No complete examples. Check sampling and increase the token budget."
+        )
+
+
+def main(runs=None, *, max_tokens=256):
+    from runtime import run
+
+    if runs is None:
+        runs = {"self-rewarding": {}}
+    return run(
+        train,
+        runs=runs,
+        name="self-rewarding",
+        model="qwen/qwen3.5-2b",
+        dataset="preferences",
+        group_size=4,
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
-
-    run(train)
+    main()

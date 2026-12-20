@@ -1,0 +1,34 @@
+[
+  {
+    "prompt": "Name one primary color.",
+    "language": "en"
+  },
+  {
+    "prompt": "Nombra un color primario.",
+    "language": "es"
+  },
+  {
+    "prompt": "Nenne eine Grundfarbe.",
+    "language": "de"
+  },
+  {
+    "prompt": "Nomme une couleur primaire.",
+    "language": "fr"
+  },
+  {
+    "prompt": "What comes after Monday?",
+    "language": "en"
+  },
+  {
+    "prompt": "¿Qué día sigue al lunes?",
+    "language": "es"
+  },
+  {
+    "prompt": "Was kommt nach Montag?",
+    "language": "de"
+  },
+  {
+    "prompt": "Quel jour suit lundi ?",
+    "language": "fr"
+  }
+]

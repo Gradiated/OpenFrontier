@@ -1,0 +1,22 @@
+{
+  "questions": [
+    {
+      "prompt": "Who built the Alder bridge?"
+    },
+    {
+      "prompt": "Who designed the Pine clock?"
+    },
+    {
+      "prompt": "Who restored Maple hall?"
+    },
+    {
+      "prompt": "Who painted the Cedar mural?"
+    }
+  ],
+  "documents": [
+    "Emil designed the Pine clock in June.",
+    "Lea painted the Cedar mural in March.",
+    "Nora built the Alder bridge in May.",
+    "Otis restored Maple hall in July."
+  ]
+}
