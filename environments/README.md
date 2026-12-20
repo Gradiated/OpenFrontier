@@ -16,15 +16,25 @@ If local tasks share a Docker build, link the whole `environment/` directory so 
 
 ## Local Compose tasks
 
-Define the primary service in the top-level `services` mapping. The Harbor provider checks that service before starting Docker. You can use `include` for supporting services and `extends.file` for shared defaults. Keep both manifests inside the project. An included service can use a sibling directory such as `project_directory: ../worker` if it stays inside the task suite.
+Define the primary service in the top-level `services` mapping. Use `include` for supporting services and `extends.file` for shared defaults. Keep imported manifests inside the project that imports them. An include can set `project_directory: ../worker` within the task suite. A nested `extends.file: base.yaml` then reads `worker/base.yaml`.
 
-Compose runs on the machine that starts the task, even with a cloud trainer. For paths like `env_file: ${SETTINGS_FILE:-settings.env}`, Grad checks `[environment.env]` in `task.toml` first, then your shell, then the project’s `.env`. The plan lists the variables it used. Keep private values out of the repository.
+Compose runs on the machine that starts the task, even with a cloud trainer. Grad checks `[environment.env]` in `task.toml` first, then your shell, then the project's `.env`. An included project fills in missing values from its own `.env` or the explicit `include.env_file` list. Paths in that list are relative to the parent project. The plan lists variable names. Keep private values out of the repository.
 
-Paper forks currently pin `grad-sdk==0.7.0`. That version only passes task variables to `docker compose up`. Put required path variables in the Compose project’s `.env` or export them in your shell so container lookup and cleanup see the same values. If you also set a variable in `task.toml`, use the same value in both places.
+Paper forks currently pin `grad-sdk==0.7.0`. For a single manifest on that version, put required path variables in your shell or the project’s `.env` so container lookup and cleanup see the same values as startup.
+
+For `include` or `extends`, use the Python SDK from the Grad revision in the [quickstart](../README.md#quickstart). The CLI stops before training or evaluation if the SDK cannot validate and limit imported services. From a checkout of that Grad revision, run
+
+```sh
+uv venv --python 3.12 .venv-compose
+uv pip install --python .venv-compose/bin/python ./sdks/python
+export GRAD_PYTHON="$PWD/.venv-compose/bin/python"
+```
+
+Return to your paper or benchmark directory in the same shell. Install any extra dependencies your driver needs into this environment.
 
 - **Builds** can use a parent directory or additional local contexts inside the task suite. If `environment/` is a link, `build: ..` refers to the parent of its target. Check out remote build sources locally or use a pinned image.
 - **Ignore rules** determine which files Grad fingerprints in a Docker build context. For `Dockerfile.worker`, a sibling `Dockerfile.worker.dockerignore` takes precedence over `.dockerignore`. Exclude `.git`, `.venv` and `__pycache__` there unless the build needs them.
-- **Bind mounts** expose the whole directory. Editing `app/.venv/bin/tool` changes the fingerprint when you mount `./app:/app`. Use literal relative paths inside the Compose project. A fresh checkout can declare `./output:/output` before the directory exists. Docker creates it at launch.
+- **Bind mounts** expose the whole directory. Editing `app/.venv/bin/tool` changes the fingerprint when you mount `./app:/app`. Use literal relative paths. The Docker provider requires all host binds, including those from imported services, to stay under the root Compose directory. A fresh checkout can declare `./output:/output` before the directory exists. Docker creates it at launch.
 
 ## Verifier files
 
