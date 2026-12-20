@@ -1,4 +1,4 @@
-"""One training step on the included tasks. Uses a Grad API-key profile."""
+"""One training step on the included tasks. Uses the selected Grad profile."""
 
 from pathlib import Path
 

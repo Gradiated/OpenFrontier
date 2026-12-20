@@ -33,7 +33,7 @@ grad train --plan
 
 Open [train.py](train.py) to change the method and [paper.toml](paper.toml) to set the budget. The [worked-math dataset](../../datasets/worked-math/) starts with synthetic examples. Install [uv](https://docs.astral.sh/uv/) before training.
 
-Run `grad train` with a Grad SDK key to train in the cloud. For a local GPU use `grad local up -d`, `grad train --local --plan`, then `grad train --local`. The driver saves the plan and export references under `.grad/runs/`. Keep the terminal open.
+For Cloud, run `grad login` once, then `grad train`. For a local GPU use `grad local up -d`, `grad train --local --plan`, then `grad train --local`. The driver saves the plan and export references under `.grad/runs/`. Keep the terminal open.
 
 ## Edit the Python
 

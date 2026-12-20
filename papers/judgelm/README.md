@@ -41,7 +41,7 @@ cp -i train.jsonl datasets/preferences/train.jsonl
 grad train --plan
 ```
 
-Run `grad train` with a Grad SDK key to train in the cloud. For a local GPU use `grad local up -d`, `grad train --local --plan`, then `grad train --local`. The driver saves the plan and export references under `.grad/runs/`. Keep the terminal open.
+For Cloud, run `grad login` once, then `grad train`. For a local GPU use `grad local up -d`, `grad train --local --plan`, then `grad train --local`. The driver saves the plan and export references under `.grad/runs/`. Keep the terminal open.
 
 ## Edit the Python
 

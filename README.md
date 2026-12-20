@@ -73,7 +73,7 @@ Try changing the length divisor in [train.py](papers/dr-grpo/train.py) and run t
 
 A paper fork is a directory you own. [Grad](https://github.com/Gradiated/grad) pulls the training code, tasks, scoring logic and benchmark settings together at one Git revision. Open the files in your editor, import a function in a notebook or hand the folder to a coding agent.
 
-> The paper commands are in [Grad PR #274](https://github.com/Gradiated/grad/pull/274). If your version lacks `grad papers`, follow the [source install](#install-the-paper-cli) below. The quickstart above works independently.
+> The [paper commands](https://github.com/Gradiated/grad/pull/274) and [SDK login](https://github.com/Gradiated/grad/pull/279) are in preview. Use the [source install](#install-the-paper-cli) below. The quickstart above works independently.
 
 ```sh
 grad papers fork dr-grpo
@@ -81,7 +81,7 @@ cd dr-grpo
 grad train --experiment ablation --plan
 ```
 
-The plan shows the model, runs and total training budget. Review the code before training. Run `grad train --experiment ablation` with a Grad SDK key, or follow the [local GPU instructions](papers/README.md#train-and-compare). Cloud training and evaluation can incur charges.
+The plan shows the model, runs and total training budget. Review the code before training. For Cloud, run `grad login` once, then `grad train --experiment ablation`. If login is unavailable, set `GRADIATED_API_KEY`. You can also follow the [local GPU instructions](papers/README.md#train-and-compare). Cloud training and evaluation can incur charges.
 
 | To change… | Edit |
 | --- | --- |
@@ -117,9 +117,17 @@ When you test a claim, share the exact code revision, model, data, seeds, baseli
 With [Rust](https://rustup.rs/) and Git installed, build the revision that reads this repository.
 
 ```sh
-cargo install --locked --git https://github.com/Gradiated/grad.git --rev 01e6127d9889ffed84498cce690dc880c7bd356b grad-cli
+cargo install --locked --git https://github.com/Gradiated/grad.git --rev 8f1ab2c201236f31bbb0fb378e6d612f802048c2 grad-cli
 export PATH="$HOME/.cargo/bin:$PATH"
 grad papers list
+```
+
+The fork pins the matching Python SDK. Until it ships on PyPI, use that same version for sampler evaluations. From a Dr. GRPO fork with a completed run and MATH500 imported, run the following after reviewing the evaluation plan and budget.
+
+```sh
+uv venv --python 3.12 .eval-venv
+uv pip install --python .eval-venv/bin/python -r requirements.txt
+GRAD_PYTHON="$PWD/.eval-venv/bin/python" grad eval --latest --benchmark math500 --limit 8 --wait
 ```
 
 To fork from your own committed changes, run `grad papers fork dr-grpo --source "$PWD"` at the root of your OpenFrontier clone. Use `uv run verify.py dr-grpo` to check uncommitted edits.
