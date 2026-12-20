@@ -18,7 +18,9 @@ For local Compose tasks, Grad fingerprints the files the task uses. A build can 
 
 Grad skips `.git`, `.venv` and `__pycache__` directories when scanning a build context. Add those names to the context’s `.dockerignore` to keep Docker from copying them into your image.
 
-Grad uploads `tests/` as an archive. File links can point to files the verifier creates later inside that directory. Plans now reject nested directory links because the uploader silently skips them. If an existing task links `tests/fixtures` to another directory, copy the fixtures in or link the whole `tests/` directory instead. To exclude a stale `tests/.venv` link, add `.venv` to `tests/.dockerignore`. A trailing slash matches directories and misses a broken link.
+Grad uploads `tests/` as an archive. File links can point to files the verifier creates later inside that directory. Plans now reject nested directory links selected for upload because the uploader silently skips them. If an existing task links `tests/fixtures` to another directory, copy the fixtures in or link the whole `tests/` directory instead.
+
+After skipping default directories such as `.venv`, the uploader checks directory links before applying `.dockerignore`. Remove any link to an outside directory even if its name appears there. To exclude a broken `tests/.venv` link, add `.venv` to `tests/.dockerignore`. A trailing slash matches directories and misses a broken link.
 
 For a package others can pull or fork from Git, commit regular files with UTF-8 paths. Grad reports symlinks and submodules in the selected package and stops before writing a partial checkout.
 
