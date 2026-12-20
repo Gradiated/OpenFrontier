@@ -1,14 +1,7 @@
 """Keep the training rows and group size fixed. Allow longer answers."""
 
 from experiments import variants
-from runtime import run
-from train import train
+from train import main
 
 if __name__ == "__main__":
-    run(
-        train,
-        runs={
-            name: {**variants[name], "sampling": {"max_tokens": 1024}}
-            for name in ("grpo", "dr-grpo")
-        },
-    )
+    main({"grpo": variants["grpo"], "dr-grpo": variants["dr-grpo"]}, max_tokens=1024)

@@ -1,8 +1,6 @@
 """Exercise your edited train() with real SDK batches but synthetic model outputs."""
 
-import json
 import math
-import sys
 import unittest
 from concurrent.futures import Future
 from types import SimpleNamespace
@@ -206,7 +204,3 @@ def check(config, method=train.train, runs=None):
         "rows": len(tasks),
         "steps": steps,
     }
-
-
-if __name__ == "__main__":
-    print(json.dumps(check(json.load(sys.stdin)["paper"])))

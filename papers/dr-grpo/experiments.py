@@ -9,12 +9,10 @@ variants = {
 
 
 def group_sizes():
-    from runtime import run
-    from train import train
+    from train import main
     from grad.training import Sampling
 
-    return run(
-        train,
+    return main(
         runs={
             f"group-{size}": {"sampling": Sampling(group_size=size)}
             for size in (4, 8, 16)

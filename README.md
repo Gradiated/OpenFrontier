@@ -30,11 +30,11 @@ OpenFrontier collects **250 post-training experiments** in Python. Read the idea
 Pick a method and run its training code with synthetic responses. You need [uv](https://docs.astral.sh/uv/) and Git. No account, GPU or model download required.
 
 ```sh
-git clone -b feat/harbor-environments https://github.com/Gradiated/OpenFrontier.git
+git clone https://github.com/Gradiated/OpenFrontier.git
 cd OpenFrontier
 uv run verify.py lima                      # Learn from demonstrations
-uv run verify.py dpo --experiment beta     # Change the strength of a preference
-uv run verify.py dr-grpo --experiment ablation
+uv run verify.py dpo beta.py     # Change the strength of a preference
+uv run verify.py dr-grpo ablation.py
 ```
 
 Open [LIMA’s example selection](papers/lima/train.py), [DPO’s loss](papers/dpo/train.py) or [Dr. GRPO’s normalization](papers/dr-grpo/train.py). Change a line and run the same command. These checks exercise the method and its tests. Measuring whether your change helped takes a trained model and a held-out evaluation.
@@ -59,13 +59,14 @@ Open [LIMA’s example selection](papers/lima/train.py), [DPO’s loss](papers/d
 
 ## Fork a paper
 
-[Install the Grad CLI from source](#install-the-paper-cli) while the paper commands are in preview. From your clone, fork any [catalog entry](papers/INDEX.md) into a regular directory. Grad reads the committed files in the local repository.
+[Install Grad](#install-the-paper-cli) and choose any [paper](papers/INDEX.md). You get a directory you can open in your editor and commit to your own repository.
 
 ```sh
-grad papers fork dr-grpo --source "$PWD" --out ../dr-grpo
-cd ../dr-grpo
-grad train --plan
-uv run --with-requirements requirements.txt python ablation.py --check
+grad papers list
+grad fork openfrontier/dpo
+cd dpo
+grad run train.py --plan
+grad run beta.py --check
 ```
 
 | What you want to change | Where to start |
@@ -76,7 +77,7 @@ uv run --with-requirements requirements.txt python ablation.py --check
 | Tools and rewards | [environments/](environments/) |
 | The questions you hold out and how to score them | [benchmarks/](benchmarks/) |
 
-The CLI plan reads files without executing Python. Review the fork before running its scripts. The [training guide](papers/README.md) covers custom data, local and cloud training, and comparing checkpoints. Real runs can incur charges.
+Review the code first. `--plan` runs local Python and prints the settings without starting a model. `--check` uses synthetic responses. The [training guide](papers/README.md) covers custom data, local and cloud training, and comparing checkpoints. Real runs can incur charges.
 
 ## Run an environment with Harbor
 
@@ -98,23 +99,14 @@ When you test a claim, share the exact code revision, model, data, seeds, baseli
 
 ## Install the paper CLI
 
-With [Rust](https://rustup.rs/) and Git installed, build the revision that reads this repository.
+Install [uv](https://docs.astral.sh/uv/) and Git, then install Grad 0.8 or newer.
 
 ```sh
-cargo install --locked --git https://github.com/Gradiated/grad.git --rev de7686a25d3d74dc1d855980c2a4f98e52a184a2 grad-cli
-export PATH="$HOME/.cargo/bin:$PATH"
-grad papers list --source "$PWD"
+brew install gradiated/tap/grad
+grad papers list
 ```
 
-The fork pins the matching Python SDK. Until it ships on PyPI, use that same version for sampler evaluations. From any fork with a completed run and its default benchmark imported, run the following after reviewing the evaluation plan and budget.
-
-```sh
-uv venv --python 3.12 .eval-venv
-uv pip install --python .eval-venv/bin/python -r requirements.txt
-GRAD_PYTHON="$PWD/.eval-venv/bin/python" grad eval --latest --limit 8 --plan
-```
-
-Replace `--plan` with `--wait` to evaluate. Use `uv run verify.py NAME` in the OpenFrontier clone to check uncommitted edits.
+To build the matching CLI from source with [Rust](https://rustup.rs/), use `cargo install --locked --git https://github.com/Gradiated/grad.git --rev efa63d0aeb8ca1b18dc9a000f4451597a9154bbb grad-cli`. Each fork includes its Python dependencies in `requirements.txt`.
 
 ---
 

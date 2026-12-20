@@ -49,7 +49,24 @@ def train(trainer, tasks, *, env, steps=4, sampling=DEFAULT_SAMPLING):
         update(trainer, data, grad.losses.CrossEntropy())
 
 
-if __name__ == "__main__":
+def main(runs=None, *, max_tokens=256):
     from runtime import run
 
-    run(train)
+    if runs is None:
+        runs = {"automatic-process-supervision": {}}
+    return run(
+        train,
+        runs=runs,
+        name="automatic-process-supervision",
+        model="qwen/qwen3.5-2b",
+        dataset="worked-math",
+        environment="worked-math",
+        group_size=4,
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

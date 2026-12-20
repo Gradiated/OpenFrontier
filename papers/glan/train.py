@@ -17,7 +17,23 @@ def train(trainer, tasks, *, steps=4, sampling=DEFAULT_SAMPLING, enabled=True):
     synthesize(trainer, tasks, steps, sampling, build)
 
 
-if __name__ == "__main__":
+def main(runs=None, *, max_tokens=256):
     from runtime import run
+    from experiments import variants
 
-    run(train)
+    if runs is None:
+        runs = {"example": variants["example"], "taxonomy": variants["taxonomy"]}
+    return run(
+        train,
+        runs=runs,
+        name="glan",
+        model="qwen/qwen3.5-2b",
+        dataset="instructions",
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,8 +1,0 @@
-interaction = "harbor"
-aggregation = "mean"
-dataset = "two-hop"
-samples = 1
-temperature = 0.0
-max_tokens = 512
-harbor_max_turns = 8
-sampler_max_cost_usd = 2.0

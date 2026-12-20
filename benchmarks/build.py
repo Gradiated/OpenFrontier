@@ -8,7 +8,7 @@ import argparse
 import json
 import shutil
 import tempfile
-import tomllib
+import runpy
 from itertools import islice
 from pathlib import Path
 
@@ -18,9 +18,9 @@ from records import to_record
 
 HERE = Path(__file__).resolve().parent
 SOURCES = {
-    protocol["dataset"]: protocol["source"]
-    for path in HERE.glob("*/benchmark.toml")
-    if "source" in (protocol := tomllib.loads(path.read_text()))
+    path.parent.name: protocol["source"]
+    for path in HERE.glob("*/benchmark.py")
+    if "source" in (protocol := runpy.run_path(str(path)))
 }
 
 

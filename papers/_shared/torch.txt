@@ -1,0 +1,4 @@
+# Pin the SDK used by this version of the paper driver.
+grad-sdk @ git+https://github.com/Gradiated/grad.git@efa63d0aeb8ca1b18dc9a000f4451597a9154bbb#subdirectory=sdks/python
+numpy
+torch>=2.2

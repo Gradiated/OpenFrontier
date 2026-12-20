@@ -8,8 +8,7 @@ import json
 import os
 import random
 import re
-import shlex
-import subprocess
+import math
 import sys
 import time
 from contextlib import ExitStack
@@ -55,7 +54,7 @@ def load_inputs(config):
 def load_environment(name, path=None):
     """Use Harbor's task format. Only an explicit Python adapter bypasses the sandbox."""
     folder = Path("environments") / name
-    # Keep pre-Harbor forks usable without silently accepting damaged bundles.
+    # A paper can use one lightweight adapter without packaging a sandbox.
     if (
         not (folder / "task.toml").exists()
         and not (folder / "instruction.md").exists()
@@ -144,21 +143,8 @@ class LocalTeacher:
 
 def parameters(train, config, runs=None):
     """Bind all calls before opening a trainer. Catch misspellings before spending."""
-    if runs is None:
-        if Path("experiments.py").is_file():
-            import experiments
-
-            variants = getattr(experiments, "variants", {config["name"]: {}})
-        else:
-            variants = {config["name"]: {}}
-        missing = [name for name in config["variants"] if name not in variants]
-        if missing:
-            raise ValueError(
-                f"Define {', '.join(missing)} in experiments.py's variants"
-            )
-        runs = {name: variants[name] for name in config["variants"]}
     if not runs or list(runs) != config["variants"]:
-        raise ValueError("Define each selected run in experiments.py")
+        raise ValueError("Provide one set of arguments per run")
     signature = inspect.signature(train)
     calls = {}
     for name, options in runs.items():
@@ -193,53 +179,108 @@ def invoke(train, trainer, tasks, kwargs, env, teacher):
     return train(trainer, list(tasks), **bound)
 
 
-def run(train, *, runs=None):
-    """Entrypoint for the supervised CLI driver and for python train.py."""
-    if os.environ.pop("GRAD_PAPER_DRIVER", None) == "1":
-        return execute(train, json.load(sys.stdin), runs)
+def run(train, **options):
+    """Script flags are optional. Notebooks can call compare() directly."""
     parser = argparse.ArgumentParser()
-    parser.add_argument("--experiment")
     parser.add_argument("--local", action="store_true")
     parser.add_argument("--model")
-    parser.add_argument("--max-steps", type=int)
+    parser.add_argument("--max-steps", type=int, dest="steps")
     parser.add_argument("--max-cost-usd", type=float)
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--plan", dest="preview", action="store_true")
     action.add_argument("--check", action="store_true")
-    return compare(train, runs=runs, **vars(parser.parse_args()))
+    overrides = {k: v for k, v in vars(parser.parse_args()).items() if v is not None}
+    return compare(train, **{**options, **overrides})
+
+
+def sources(dataset, environment):
+    """Capture code and data actually available to the script, including adapter helpers."""
+    paths = [*Path(".").glob("*.py"), Path("requirements.txt"), Path("runtime")]
+    if dataset:
+        paths.append(Path("datasets") / dataset / "train.jsonl")
+    if environment:
+        paths.append(Path("environments") / environment)
+    digests = {}
+    for entry in paths:
+        for path in entry.rglob("*") if entry.is_dir() else [entry]:
+            if any(
+                part in {"__pycache__", ".git", ".venv", ".grad"} for part in path.parts
+            ):
+                continue
+            if path.is_file() and path.suffix != ".pyc":
+                with path.open("rb") as f:
+                    digests[str(path)] = hashlib.file_digest(f, "sha256").hexdigest()
+    return dict(sorted(digests.items()))
 
 
 def compare(
     train,
     *,
-    runs=None,
-    experiment=None,
-    model=None,
-    max_steps=None,
-    max_cost_usd=None,
+    name,
+    model,
+    runs,
+    dataset=None,
+    environment=None,
+    teacher=None,
+    group_size=1,
+    max_tokens=256,
+    steps=4,
+    seed=11,
+    max_cost_usd=2.0,
     local=False,
     check=False,
     preview=False,
 ):
-    """Launch Python variants with a single total cap and the same planner as the CLI."""
-    if experiment and runs is not None:
-        raise ValueError("Choose either Python runs or a named experiment")
-    cmd = ["grad", "train", "--plan", "--json"]
-    for flag, value in (
-        ("--experiment", experiment),
-        ("--model", model),
-        ("--max-steps", max_steps),
-        ("--max-cost-usd", max_cost_usd),
+    """Bind the requested calls and use Grad trainers only for a real comparison."""
+    if not runs or not model or not (dataset or environment):
+        raise ValueError(
+            "Supply a model, at least one run and a dataset or Harbor task"
+        )
+    for value in (name, dataset, environment):
+        if value is not None and not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", value):
+            raise ValueError(f"Invalid name: {value}")
+    if (
+        not math.isfinite(max_cost_usd)
+        or max_cost_usd <= 0
+        or any(type(n) is not int or n < 1 for n in (steps, group_size, max_tokens))
     ):
-        if value is not None:
-            cmd.extend([flag, str(value)])
-    if local:
-        cmd.append("--local")
-    result = subprocess.run(cmd, stdout=subprocess.PIPE, check=True)
-    plan = json.loads(result.stdout)["data"]
-    if runs is not None:
-        plan["paper"]["variants"] = list(runs)
-        plan["experiment"] = "python"
+        raise ValueError("Use positive steps, group size, token limit and budget")
+    if dataset and not (Path("datasets") / dataset / "train.jsonl").is_file():
+        raise ValueError(f"Missing datasets/{dataset}/train.jsonl")
+    if environment:
+        folder = Path("environments") / environment
+        if not folder.is_dir():
+            raise ValueError(f"Missing {folder}")
+        if dataset and (
+            folder.joinpath("task.toml").exists()
+            or not folder.joinpath("environment.py").is_file()
+        ):
+            raise ValueError(
+                "A Harbor package supplies its own tasks. Remove dataset or use a Python adapter."
+            )
+    config = dict(
+        name=name,
+        model=model,
+        teacher=teacher,
+        dataset=dataset,
+        environment=environment,
+        variants=list(runs),
+        group_size=group_size,
+        max_tokens=max_tokens,
+        steps=steps,
+        seed=seed,
+        max_cost_usd=max_cost_usd,
+    )
+    plan = dict(
+        settings=config,
+        target="local" if local else "cloud",
+        script=Path(sys.argv[0]).name,
+        input_sha256=sources(dataset, environment),
+    )
+    if local and teacher:
+        plan["local_teacher"] = {"qwen/qwen3.5-4b": "Qwen/Qwen3.5-4B"}.get(
+            teacher, teacher
+        )
     return execute(train, plan, runs, check=check, preview=preview)
 
 
@@ -262,13 +303,12 @@ def verify_sources(plan):
                 actual = hashlib.file_digest(source, "sha256").hexdigest()
         if actual != digest or (modes is not None and modes.get(path, 0) != bits):
             raise ValueError(
-                f"{path} changed while starting. Review grad train --plan and retry."
+                f"{path} changed while starting. Review the script with --plan and retry."
             )
 
 
 def execute(train, plan, runs=None, *, check=False, preview=False):
-    config = plan["paper"]
-    experiment = plan.get("experiment", "default")
+    config = plan["settings"]
     calls = parameters(train, config, runs)
     plan["parameters"] = {
         label: {
@@ -278,6 +318,8 @@ def execute(train, plan, runs=None, *, check=False, preview=False):
         }
         for label, kwargs in calls.items()
     }
+    if "env" in inspect.signature(train).parameters and not config["environment"]:
+        raise ValueError("Pass an environment to run() for this method")
     if preview:
         print(json.dumps(plan, indent=2))
         return plan
@@ -298,7 +340,7 @@ def execute(train, plan, runs=None, *, check=False, preview=False):
         return result
     env, tasks = load_inputs(config)
     if env is None and "env" in inspect.signature(train).parameters:
-        raise ValueError("This method requires an environment in paper.toml")
+        raise ValueError("Pass an environment to run() for this method")
     if (
         isinstance(env, grad.HarborEnvironment)
         and "env" not in inspect.signature(train).parameters
@@ -328,7 +370,7 @@ def execute(train, plan, runs=None, *, check=False, preview=False):
         )
         if loopback and not local:
             raise ValueError(
-                "Selected a local endpoint. Use grad train --local or choose a cloud profile."
+                "Selected a local endpoint. Use --local or choose a cloud profile."
             )
         if local and not loopback:
             raise ValueError(
@@ -371,61 +413,15 @@ def execute(train, plan, runs=None, *, check=False, preview=False):
                 print(f"Exported {artifact}", file=sys.stderr)
     # Promote only complete comparisons. A failed export leaves the last one usable.
     latest = {
-        "experiment": experiment if runs is None else "default",
-        "paper": config["name"],
+        "script": plan["script"],
         "workspace_id": workspace_id,
         "base_url": client.base_url,
         "models": [output["artifact"] for output in outputs.values()],
         "path": str(folder),
     }
-    filenames = ["latest.json"]
-    if runs is None:
-        filenames.append(f"latest-{experiment}.json")
-    for filename in filenames:
-        marker = folder / "latest.json"
-        marker.write_text(json.dumps(latest, indent=2))
-        marker.replace(Path(".grad") / filename)
-
+    marker = folder / "latest.json"
+    marker.write_text(json.dumps(latest, indent=2))
+    marker.replace(Path(".grad/latest.json"))
     result = {"runs": outputs, "path": str(folder)}
-    if config["benchmarks"]:
-        selected = "local" if local else os.environ.get("GRADIATED_PROFILE")
-        profile = ["--profile", selected] if selected else []
-        dataset = plan["protocols"][0]["dataset"]
-        if dataset in (
-            "gsm8k",
-            "mmlu",
-            "mmlu_pro",
-            "arc_challenge",
-            "arc_easy",
-            "hellaswag",
-            "winogrande",
-            "truthfulqa_mc1",
-            "boolq",
-            "openbookqa",
-            "commonsense_qa",
-            "math500",
-            "aime24",
-            "aime25",
-            "ifeval",
-        ):
-            result["import_once"] = shlex.join(
-                ["grad", *profile, "datasets", "import", "benchmark", dataset]
-            )
-        result["eval_plan"] = shlex.join(
-            [
-                "grad",
-                *profile,
-                "eval",
-                "--latest",
-                *(
-                    ["--experiment", experiment]
-                    if runs is None and config.get("experiments")
-                    else []
-                ),
-                "--limit",
-                "8",
-                "--plan",
-            ]
-        )
     print(json.dumps(result))
     return result

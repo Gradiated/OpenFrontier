@@ -29,13 +29,14 @@ From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFronti
 [Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
 
 ```sh
-grad papers fork open-reasoner-zero && cd open-reasoner-zero
-grad train --plan
+grad fork openfrontier/open-reasoner-zero && cd open-reasoner-zero
+grad run train.py --plan
+grad run train.py --check
 ```
 
 Open [train.py](train.py) to change the method. Start with the synthetic [math-reasoning tasks](../../datasets/math-reasoning/train.jsonl) and replace them before drawing conclusions. The example uses Qwen3.5-2B and a short training budget. It does not reproduce the published scores.
 
-Install [uv](https://docs.astral.sh/uv/) for the offline check. To run from Python with the fork’s dependencies, use `uv run --with-requirements requirements.txt python train.py --check`. Review the budget in [paper.toml](paper.toml). For Cloud, run `grad login` once, then `grad train`. For a local GPU use `grad local up -d`, `grad train --local --plan` and `grad train --local`.
+Install [uv](https://docs.astral.sh/uv/) for the offline check. To run from Python with the fork’s dependencies, use `grad run train.py --check`. Review the budget in [train.py](train.py). For Cloud, run `grad login` once, then `grad run train.py`. For a local GPU use `grad local up -d`, `grad run train.py --local --plan` and `grad run train.py --local`.
 
 ## Compare runs
 
@@ -43,5 +44,5 @@ Install [uv](https://docs.astral.sh/uv/) for the offline check. To run from Pyth
 
 ```sh
 grad datasets import benchmark math500
-grad eval --latest --limit 8 --plan
+grad run benchmarks/math500/benchmark.py --latest --limit 8 --plan
 ```

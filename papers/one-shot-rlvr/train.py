@@ -14,7 +14,25 @@ def train(trainer, tasks, *, env, steps=4, sampling=DEFAULT_SAMPLING, enabled=Tr
     rl(trainer, env, tasks, steps, sampling, objective)
 
 
-if __name__ == "__main__":
+def main(runs=None, *, max_tokens=256):
     from runtime import run
+    from experiments import variants
 
-    run(train)
+    if runs is None:
+        runs = {"baseline": variants["baseline"], "one-question": variants["one-question"]}
+    return run(
+        train,
+        runs=runs,
+        name="one-shot-rlvr",
+        model="qwen/qwen3.5-2b",
+        dataset="math-reasoning",
+        environment="math-reasoning",
+        group_size=4,
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

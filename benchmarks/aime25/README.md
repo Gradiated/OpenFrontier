@@ -10,8 +10,8 @@ The import needs a Grad server and trainer with this split in their registry. On
 
 ```sh
 grad datasets import benchmark aime25
-grad eval --benchmark . --models "$MODEL" --plan
-grad eval --benchmark . --models "$MODEL" --wait
+grad run benchmark.py --models "$MODEL" --plan
+grad run benchmark.py --models "$MODEL" --wait
 ```
 
 Record the imported dataset version. For a smoke test, add `--limit 2` to both eval commands. To measure a shell agent separately, build the Harbor variant with `uv run benchmarks/build.py aime25 --out .grad/aime25` in an OpenFrontier clone.

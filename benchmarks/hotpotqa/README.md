@@ -11,7 +11,7 @@ From this directory, review [prepare.py](prepare.py) and run the following. Omit
 ```sh
 uv run prepare.py --limit 2
 grad envs verify tasks --oracle --check-baseline
-grad eval --models "$MODEL" --benchmark . --limit 2 --plan
+grad run benchmark.py --models "$MODEL" --limit 2 --plan
 ```
 
 Replace `--plan` with `--wait` to start a paid evaluation. The agent runs against local Docker containers. The oracle writes the reference answer to test the verifier. It performs no retrieval.

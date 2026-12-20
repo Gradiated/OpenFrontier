@@ -45,7 +45,23 @@ def train(trainer, tasks, *, steps=4, env, sampling=DEFAULT_SAMPLING):
         raise ValueError("No usable examples. Check the tasks and sampling settings.")
 
 
-if __name__ == "__main__":
+def main(runs=None, *, max_tokens=256):
     from runtime import run
 
-    run(train)
+    if runs is None:
+        runs = {"star": {}}
+    return run(
+        train,
+        runs=runs,
+        name="star",
+        model="qwen/qwen3.5-2b",
+        dataset="math-reasoning",
+        environment="math-reasoning",
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

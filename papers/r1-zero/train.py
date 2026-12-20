@@ -19,7 +19,24 @@ def train(trainer, tasks, *, steps=4, env, sampling=DEFAULT_SAMPLING):
     rl(trainer, env, tasks, steps, sampling, objective)
 
 
-if __name__ == "__main__":
+def main(runs=None, *, max_tokens=256):
     from runtime import run
 
-    run(train)
+    if runs is None:
+        runs = {"r1-zero": {}}
+    return run(
+        train,
+        runs=runs,
+        name="r1-zero",
+        model="qwen/qwen3.5-2b",
+        dataset="math-reasoning",
+        environment="math-reasoning",
+        group_size=4,
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

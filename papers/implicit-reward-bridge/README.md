@@ -33,16 +33,16 @@ Run `uv run verify.py implicit-reward-bridge` from the repository root for an of
 [Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) and [uv](https://docs.astral.sh/uv/). Review the files and cost cap before starting paid training.
 
 ```sh
-grad papers fork implicit-reward-bridge
-cd implicit-reward-bridge
-grad train --plan
-grad train
+grad fork openfrontier/implicit-reward-bridge && cd implicit-reward-bridge
+grad run train.py --plan
+grad run train.py --check
+grad run train.py
 ```
 
 Use [ifeval](../../benchmarks/ifeval/) as a separate transfer check. Import it once per workspace and inspect the evaluation budget before running.
 
 ```sh
 grad datasets import benchmark ifeval
-grad eval --latest --limit 8 --plan
-grad eval --latest --limit 8 --wait
+grad run benchmarks/ifeval/benchmark.py --latest --limit 8 --plan
+grad run benchmarks/ifeval/benchmark.py --latest --limit 8 --wait
 ```

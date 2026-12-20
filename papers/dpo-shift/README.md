@@ -33,16 +33,16 @@ Run `uv run verify.py dpo-shift` from the repository root for an offline check w
 [Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) and [uv](https://docs.astral.sh/uv/). Review the files and cost cap before starting paid training.
 
 ```sh
-grad papers fork dpo-shift
-cd dpo-shift
-grad train --plan
-grad train
+grad fork openfrontier/dpo-shift && cd dpo-shift
+grad run train.py --plan
+grad run train.py --check
+grad run train.py
 ```
 
 Use [ifeval](../../benchmarks/ifeval/) as a separate transfer check. Import it once per workspace and inspect the evaluation budget before running.
 
 ```sh
 grad datasets import benchmark ifeval
-grad eval --latest --limit 8 --plan
-grad eval --latest --limit 8 --wait
+grad run benchmarks/ifeval/benchmark.py --latest --limit 8 --plan
+grad run benchmarks/ifeval/benchmark.py --latest --limit 8 --wait
 ```

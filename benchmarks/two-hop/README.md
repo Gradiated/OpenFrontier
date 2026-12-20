@@ -4,4 +4,4 @@ Which file should the agent read second? In two fictional archives a building po
 
 Score one point per correct answer file, ignoring case and surrounding whitespace. Average across questions. The verifier checks the result, so a correct guess also counts. Read the trajectory to distinguish a guess from a lookup.
 
-Run `grad envs verify tasks --oracle --check-baseline` with Docker. From this directory use `grad eval --models "$MODEL" --benchmark . --plan`. Replace `--plan` with `--wait` to run a paid evaluation with up to eight bash-agent turns per attempt. These two examples check the pipeline. Use the HotpotQA package for a larger study.
+Run `grad envs verify tasks --oracle --check-baseline` with Docker. From this directory use `grad run benchmark.py --models "$MODEL" --plan`. Replace `--plan` with `--wait` to run a paid evaluation with up to eight bash-agent turns per attempt. These two examples check the pipeline. Use the HotpotQA package for a larger study.

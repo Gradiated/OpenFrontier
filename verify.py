@@ -1,86 +1,48 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["tomli==2.4.0"]
+# dependencies = []
 # ///
 """Exercise a paper's local edits and tests with synthetic model outputs."""
 
 import argparse
-import json
 import re
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
-import tomli
 
 ROOT = Path(__file__).resolve().parent
 PAPERS = ROOT / "papers"
-SHARED = PAPERS / "_shared"
 
 
-def verify(folder, experiment):
-    paper = tomli.loads((folder / "paper.toml").read_text())
-    if paper["name"] != folder.name:
-        raise ValueError(f"{folder.name} does not match the name in paper.toml")
-    experiments = paper.pop("experiments", {})
-    if experiment and experiment != "default" and experiment not in experiments:
-        raise ValueError(f"Unknown experiment. Choose from {['default', *experiments]}")
-    names = [experiment] if experiment else ["default", *experiments]
-    cmd = [
-        "uv",
-        "run",
-        "--no-project",
-        "--python",
-        sys.executable,
-        "--with-requirements",
-        str(SHARED / "requirements.txt"),
-    ]
-    if paper.get("torch"):
-        cmd += ["--with", "numpy", "--with", "torch>=2.2"]
-    for name in names:
-        config = {"teacher": None, **paper, **experiments.get(name, {})}
-        print(
-            f"\n{folder.name} / {name}  ·  {', '.join(config['variants'])}", flush=True
+def verify(folder, script=None):
+    """Run the same editable scripts that a fork contains."""
+    scripts = ["train.py"] + sorted(
+        p.name
+        for p in folder.glob("*.py")
+        if p.name not in {"train.py", "experiments.py"}
+        and not p.name.startswith(("test_", "prepare_"))
+    )
+    if script is not None and script not in scripts:
+        raise ValueError(f"Unknown script. Choose from {scripts}")
+    for name in [script] if script else scripts:
+        print(f"{folder.name} / {name}", flush=True)
+        subprocess.run(
+            [
+                "uv",
+                "run",
+                "--no-project",
+                "--python",
+                sys.executable,
+                "--with-requirements",
+                "requirements.txt",
+                "python",
+                name,
+                "--check",
+            ],
+            cwd=folder,
+            check=True,
         )
-        for benchmark in config["benchmarks"]:
-            path = ROOT / "benchmarks" / benchmark / "benchmark.toml"
-            tomli.loads(path.read_text())
-        # Match the layout of a fork without requiring Git or a Grad installation.
-        with tempfile.TemporaryDirectory() as tmp:
-            shutil.copytree(
-                SHARED / "runtime",
-                Path(tmp) / "runtime",
-                ignore=shutil.ignore_patterns("__pycache__"),
-            )
-            for path in folder.glob("*.py"):
-                shutil.copy(path, tmp)
-            for key in ("dataset", "environment"):
-                if config.get(key):
-                    folder_path = Path(key + "s") / config[key]
-                    src = ROOT / folder_path
-                    dest = Path(tmp) / folder_path
-                    if key == "environment" and config.get("dataset"):
-                        manifest = src / "task.toml"
-                        if manifest.is_file():
-                            task = tomli.loads(manifest.read_text())
-                            spec = task.get("metadata", {}).get("openfrontier", {})
-                            if (
-                                spec.get("runtime") == "python"
-                                and spec.get("adapter") == "environment.py"
-                            ):
-                                dest.mkdir(parents=True)
-                                shutil.copy(src / "environment.py", dest)
-                                continue
-                    shutil.copytree(src, dest)
-            subprocess.run(
-                [*cmd, "python", "-m", "runtime.check"],
-                input=json.dumps({"paper": config}),
-                text=True,
-                cwd=tmp,
-                check=True,
-            )
 
 
 def check_catalog(folders):
@@ -91,6 +53,9 @@ def check_catalog(folders):
         raise ValueError("List every paper exactly once in papers/INDEX.md")
     citations = {}
     for folder in folders:
+        for entry in folder.rglob("*"):
+            if entry.is_symlink() and not entry.exists():
+                raise ValueError(f"Broken dependency: {entry}")
         readme = (folder / "README.md").read_text()
         match = re.search(r"arxiv\.org/abs/(\d{4}\.\d+)", readme)
         if match:
@@ -111,9 +76,9 @@ def check_catalog(folders):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper", help="folder under papers/ or 'all'")
-    parser.add_argument("--experiment", help="check only one named comparison")
+    parser.add_argument("script", nargs="?", help="check only one Python script")
     args = parser.parse_args()
-    folders = sorted(path.parent for path in PAPERS.glob("*/paper.toml"))
+    folders = sorted(path.parent for path in PAPERS.glob("*/train.py"))
     if args.paper == "all":
         check_catalog(folders)
     else:
@@ -122,7 +87,7 @@ def main():
         parser.error("Unknown paper. See papers/INDEX.md for the available names.")
     for folder in folders:
         try:
-            verify(folder, args.experiment)
+            verify(folder, args.script)
         except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as error:
             parser.exit(1, f"{folder.name} failed: {error}\n")
     noun = "paper" if len(folders) == 1 else "papers"

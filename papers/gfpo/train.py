@@ -45,7 +45,25 @@ def train(trainer, tasks, *, env, steps=4, sampling=DEFAULT_SAMPLING, enabled=Tr
         )
 
 
-if __name__ == "__main__":
+def main(runs=None, *, max_tokens=256):
     from runtime import run
+    from experiments import variants
 
-    run(train)
+    if runs is None:
+        runs = {"fixed": variants["fixed"], "shortlist": variants["shortlist"]}
+    return run(
+        train,
+        runs=runs,
+        name="gfpo",
+        model="qwen/qwen3.5-2b",
+        dataset="math-reasoning",
+        environment="math-reasoning",
+        group_size=4,
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

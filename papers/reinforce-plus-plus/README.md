@@ -19,7 +19,7 @@ GRPO divides each number by the spread of rewards for its own question. Now the 
 
 In [the objective](train.py), `with-baseline` subtracts each question’s mean and scales the residuals across the batch. Even groups with four identical rewards contribute to that scale. The `grpo` run uses a separate scale for each question.
 
-**Try a third run.** `grad train --experiment ablation --plan` adds `reinforce-plus-plus`, which standardizes rewards across the batch without first centering each question. It can still learn from a batch where every attempt at one question succeeds and every attempt at another fails.
+**Try a third run.** `grad run ablation.py --plan` adds `reinforce-plus-plus`, which standardizes rewards across the batch without first centering each question. It can still learn from a batch where every attempt at one question succeeds and every attempt at another fails.
 
 ## Quickstart
 
@@ -30,18 +30,18 @@ Run `uv run verify.py reinforce-plus-plus` in an OpenFrontier clone to check bot
 [Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) and [uv](https://docs.astral.sh/uv/). Review [train.py](train.py) and [experiments.py](experiments.py) before running them. To try the version in a local OpenFrontier clone, run the fork command at its root with `--source .`.
 
 ```sh
-grad papers fork reinforce-plus-plus
-cd reinforce-plus-plus
-grad train --plan
-grad train
+grad fork openfrontier/reinforce-plus-plus && cd reinforce-plus-plus
+grad run train.py --plan
+grad run train.py --check
+grad run train.py
 ```
 
 The last command starts paid training. Import the held-out split once in the same workspace. Training and evaluation have separate spending caps.
 
 ```sh
 grad datasets import benchmark math500
-grad eval --latest --limit 2 --plan
-grad eval --latest --limit 2 --wait
+grad run benchmarks/math500/benchmark.py --latest --limit 2 --plan
+grad run benchmarks/math500/benchmark.py --latest --limit 2 --wait
 ```
 
 [Training environment](../../environments/math-reasoning/) · [math500](../../benchmarks/math500/) · [aime24](../../benchmarks/aime24/)

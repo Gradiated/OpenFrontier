@@ -44,7 +44,25 @@ def train(trainer, tasks, *, env, steps=6, sampling=DEFAULT_SAMPLING, stages=(1,
         raise ValueError("No mixed rewards. Check the problems or raise max_tokens.")
 
 
-if __name__ == "__main__":
+def main(runs=None, *, max_tokens=384):
     from runtime import run
+    from experiments import variants
 
-    run(train)
+    if runs is None:
+        runs = {"fixed": variants["fixed"], "progressive": variants["progressive"]}
+    return run(
+        train,
+        runs=runs,
+        name="deepscaler",
+        model="qwen/qwen3.5-2b",
+        dataset="math-reasoning",
+        environment="math-reasoning",
+        group_size=4,
+        steps=6,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["grad-sdk @ git+https://github.com/Gradiated/grad.git@de7686a25d3d74dc1d855980c2a4f98e52a184a2#subdirectory=sdks/python", "harbor==0.30.0", "tomli==2.4.0"]
+# dependencies = ["grad-sdk @ git+https://github.com/Gradiated/grad.git@efa63d0aeb8ca1b18dc9a000f4451597a9154bbb#subdirectory=sdks/python", "harbor==0.30.0", "tomli==2.4.0"]
 # ///
 """Check task portability and keep the laptop path independent of Docker."""
 
@@ -14,7 +14,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import grad
-import tomli
+import runpy
 from harbor.models.dataset.manifest import DatasetManifest
 from harbor.models.task.task import Task
 from harbor.publisher.packager import Packager
@@ -76,7 +76,9 @@ class HarborTests(unittest.TestCase):
                 load_environment(folder)
             (folder / "tests/.dockerignore").unlink()
             (folder / "environment/.dockerignore").write_text("bad[z-a].txt")
-            with self.assertRaisesRegex(ValueError, "Cannot parse .*environment/.dockerignore"):
+            with self.assertRaisesRegex(
+                ValueError, "Cannot parse .*environment/.dockerignore"
+            ):
                 load_environment(folder)
             # Compose builds ./worker. Its parent is never packed by the local SDK.
             worker = folder / "environment/worker"
@@ -174,19 +176,43 @@ class HarborTests(unittest.TestCase):
 
 class BenchmarkTests(unittest.TestCase):
     def test_catalog(self):
-        presets = (ROOT / "benchmarks").glob("*/benchmark.toml")
+        presets = sorted((ROOT / "benchmarks").glob("*/benchmark.py"))
+        self.assertEqual(len(presets), 19)
         self.assertEqual(
-            {
-                tomli.loads(p.read_text())["dataset"]
-                for p in presets
-                if "harbor_max_turns" not in p.read_text()
-            },
+            {p.parent.name for p in presets if "source" in runpy.run_path(str(p))},
             set(SOURCES),
         )
         self.assertEqual(set(SOURCES), set(TRANSFORMS))
         for source in SOURCES.values():
             self.assertRegex(source["revision"], "^[a-f0-9]{40}$")
             self.assertIn(source["validator"], GRADERS)
+
+    def test_python_benchmarks(self):
+        for name in ("gsm8k", "two-hop"):
+            folder = ROOT / "benchmarks" / name
+            with patch.object(sys, "path", [str(folder), *sys.path]):
+                module = runpy.run_path(str(folder / "benchmark.py"))
+                measurement = module["benchmark"]()
+                self.assertEqual(measurement.name, name)
+                if name == "gsm8k":
+                    self.assertEqual(measurement.dataset_version, 1)
+                    from types import SimpleNamespace
+
+                    answer = SimpleNamespace(text="So 1,021.", expected_output="1021")
+                    self.assertEqual(module["score"](answer), 1.0)
+                    answer.text = "1022"
+                    self.assertEqual(module["score"](answer), 0.0)
+                else:
+                    try:
+                        self.assertEqual(len(measurement.tasks), 2)
+                        for task in measurement.tasks:
+                            self.assertFalse(task.metadata)
+                            self.assertIsNone(task.expected_output)
+                            self.assertEqual(
+                                measurement.env._resolve_harbor_task(task).name, task.id
+                            )
+                    finally:
+                        measurement.env.provider.close()
 
     def test_harbor_dataset(self):
         rows = [

@@ -27,33 +27,34 @@ From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFronti
 [Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) to get a standalone training folder.
 
 ```sh
-grad papers fork openassistant && cd openassistant
-grad train --plan
+grad fork openfrontier/openassistant && cd openassistant
+grad run train.py --plan
+grad run train.py --check
 ```
 
-Open [train.py](train.py) to change the method and [paper.toml](paper.toml) to set the budget. The [instructions dataset](../../datasets/instructions/) starts with synthetic examples. Install [uv](https://docs.astral.sh/uv/) before training.
+Open [train.py](train.py) to change the method and the budget. The [instructions dataset](../../datasets/instructions/) starts with synthetic examples. Install [uv](https://docs.astral.sh/uv/) before training.
 
 To try real training data, inspect [the pinned OpenAssistant/oasst1 split](https://huggingface.co/datasets/OpenAssistant/oasst1/tree/fdf72ae0827c1cda404aff25b6603abec9e3399b) and its terms. Prepare a small sample from `train`. Review `train.jsonl` before replacing [train.jsonl](../../datasets/instructions/train.jsonl).
 
 ```sh
 uv run runtime/prepare.py oasst --limit 128
 cp -i train.jsonl datasets/instructions/train.jsonl
-grad train --plan
+grad run train.py --plan
 ```
 
-For Cloud, run `grad login` once, then `grad train`. For a local GPU use `grad local up -d`, `grad train --local --plan`, then `grad train --local`. The driver saves the plan and export references under `.grad/runs/`. Keep the terminal open.
+For Cloud, run `grad login` once, then `grad run train.py`. For a local GPU use `grad local up -d`, `grad run train.py --local --plan`, then `grad run train.py --local`. The driver saves the plan and export references under `.grad/runs/`. Keep the terminal open.
 
 ## Compare runs
 
 [ifeval](../../benchmarks/ifeval/), [truthfulqa_mc1](../../benchmarks/truthfulqa_mc1/), [mmlu](../../benchmarks/mmlu/)
 
-These are small-model transfer checks. They use Grad’s decoding settings and graders. They cannot establish the paper’s reported scores. Import the benchmark once per workspace, then preview the same questions for every export. Replace `--plan` with `--wait` to run the evaluation.
+These are small-model transfer checks. Each benchmark declares its decoding settings and grader in `benchmark.py`. They cannot establish the paper’s reported scores. Import the benchmark once per workspace, then preview the same questions for every export. Replace `--plan` with `--wait` to run the evaluation.
 
 ```sh
 grad datasets import benchmark ifeval
-grad eval --latest --limit 8 --plan
+grad run benchmarks/ifeval/benchmark.py --latest --limit 8 --plan
 ```
 
 ## Edit the Python
 
-Import `train` from [train.py](train.py) to use your own trainer and tasks. To exercise your edits with synthetic responses inside the fork, run `uv run --with-requirements requirements.txt python train.py --check`.
+Import `train` from [train.py](train.py) to use your own trainer and tasks. To exercise your edits with synthetic responses inside the fork, run `grad run train.py --check`.

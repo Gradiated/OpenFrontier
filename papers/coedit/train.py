@@ -21,7 +21,23 @@ def train(trainer, tasks, *, steps=4, enabled=True):
     supervise(trainer, tasks, steps, lambda t: examples(t, enabled))
 
 
-if __name__ == "__main__":
+def main(runs=None, *, max_tokens=256):
     from runtime import run
+    from experiments import variants
 
-    run(train)
+    if runs is None:
+        runs = {"summarize": variants["summarize"], "revise": variants["revise"]}
+    return run(
+        train,
+        runs=runs,
+        name="coedit",
+        model="qwen/qwen3.5-2b",
+        dataset="summaries",
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

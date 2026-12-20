@@ -31,7 +31,23 @@ def train(trainer, tasks, *, steps=4, explain=True, last_only=False):
         update(trainer, task_batch(examples, step), grad.losses.CrossEntropy())
 
 
-if __name__ == "__main__":
+def main(runs=None, *, max_tokens=512):
     from runtime import run
+    from experiments import variants
 
-    run(train)
+    if runs is None:
+        runs = {"actions": variants["actions"], "react": variants["react"]}
+    return run(
+        train,
+        runs=runs,
+        name="react",
+        model="qwen/qwen3.5-2b",
+        dataset="evidence-search-traces",
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

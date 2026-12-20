@@ -9,7 +9,7 @@ Run from this directory. The first command downloads the task files. Read the Do
 ```sh
 uv run prepare.py
 grad envs verify tasks
-grad eval --models "$MODEL" --benchmark . --limit 1 --plan
+grad run benchmark.py --models "$MODEL" --limit 1 --plan
 ```
 
 Replace `--plan` with `--wait` to run the Grad bash agent. The sampler cap excludes local compute and image storage. The default 30 turns and $2 sampler cap are for trying a small subset. Review both before attempting the full set.

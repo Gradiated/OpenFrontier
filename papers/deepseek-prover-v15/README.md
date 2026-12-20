@@ -33,16 +33,16 @@ Run `uv run verify.py deepseek-prover-v15` from the repository root for an offli
 [Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) and [uv](https://docs.astral.sh/uv/). Review the files and cost cap before starting paid training.
 
 ```sh
-grad papers fork deepseek-prover-v15
-cd deepseek-prover-v15
-grad train --plan
-grad train
+grad fork openfrontier/deepseek-prover-v15 && cd deepseek-prover-v15
+grad run train.py --plan
+grad run train.py --check
+grad run train.py
 ```
 
 Use [math500](../../benchmarks/math500/) as a separate transfer check. Import it once per workspace and inspect the evaluation budget before running.
 
 ```sh
 grad datasets import benchmark math500
-grad eval --latest --limit 8 --plan
-grad eval --latest --limit 8 --wait
+grad run benchmarks/math500/benchmark.py --latest --limit 8 --plan
+grad run benchmarks/math500/benchmark.py --latest --limit 8 --wait
 ```

@@ -28,23 +28,23 @@ Run `uv run verify.py swe-gym` in an OpenFrontier clone to check both the defaul
 [Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) and [uv](https://docs.astral.sh/uv/). Review [train.py](train.py) and [experiments.py](experiments.py) before running them. To try the version in a local OpenFrontier clone, run the fork command at its root with `--source .`.
 
 ```sh
-grad papers fork swe-gym
-cd swe-gym
-grad train --plan
-grad train
+grad fork openfrontier/swe-gym && cd swe-gym
+grad run train.py --plan
+grad run train.py --check
+grad run train.py
 ```
 
 The last command starts paid training. Review the task files before running. The agent uses local Docker and a Grad sampler. Task instructions and evaluation outputs go to your workspace.
 
 ```sh
-grad eval --latest --limit 2 --plan
-grad eval --latest --limit 2 --wait
+grad run benchmarks/repair-suite/benchmark.py --latest --limit 2 --plan
+grad run benchmarks/repair-suite/benchmark.py --latest --limit 2 --wait
 ```
 
 [Training data](../../datasets/repo-repair-traces/) · [repair-suite](../../benchmarks/repair-suite/)
 
 ## Move beyond the starter repository
 
-Run `uv run prepare_traces.py --limit 4` inside the fork to get [the released OpenHands conversations](https://huggingface.co/datasets/SWE-Gym/OpenHands-SFT-Trajectories). Review the file, then use it in place of `datasets/repo-repair-traces/train.jsonl`. These examples all passed. Choose `grad train --experiment imitation --plan` to compare all assistant turns with the final turn. Check the context limit first. The original OpenHands tool syntax differs from Grad’s bash interface. Use a matching agent harness for a faithful comparison.
+Run `uv run prepare_traces.py --limit 4` inside the fork to get [the released OpenHands conversations](https://huggingface.co/datasets/SWE-Gym/OpenHands-SFT-Trajectories). Review the file, then use it in place of `datasets/repo-repair-traces/train.jsonl`. These examples all passed. Choose `grad run imitation.py --plan` to compare all assistant turns with the final turn. Check the context limit first. The original OpenHands tool syntax differs from Grad’s bash interface. Use a matching agent harness for a faithful comparison.
 
-For [SWE-bench Verified](../../benchmarks/swe-bench-verified/), run `uv run benchmarks/swe-bench-verified/prepare.py` and review the tasks. Use `grad eval --latest --benchmark swe-bench-verified --limit 1 --plan` to inspect one attempt per model. The default agent has bash and a short turn limit. Record that distinction when reporting results.
+For [SWE-bench Verified](../../benchmarks/swe-bench-verified/), run `uv run benchmarks/swe-bench-verified/prepare.py` and review the tasks. Use `grad run benchmarks/swe-bench-verified/benchmark.py --latest --limit 1 --plan` to inspect one attempt per model. The default agent has bash and a short turn limit. Record that distinction when reporting results.

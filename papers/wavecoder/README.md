@@ -33,16 +33,16 @@ Run `uv run verify.py wavecoder` from the repository root for an offline check w
 [Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) and [uv](https://docs.astral.sh/uv/). Review the files and cost cap before starting paid training.
 
 ```sh
-grad papers fork wavecoder
-cd wavecoder
-grad train --plan
-grad train
+grad fork openfrontier/wavecoder && cd wavecoder
+grad run train.py --plan
+grad run train.py --check
+grad run train.py
 ```
 
 Use [repair-suite](../../benchmarks/repair-suite/) as a transfer check. Review the Dockerfiles and tests before running. The agent uses local Docker and a separately billed sampler. Task instructions and evaluation outputs go to your workspace.
 
 ~~~sh
 grad envs verify benchmarks/repair-suite/tasks
-grad eval --latest --limit 2 --plan
-grad eval --latest --limit 2 --wait
+grad run benchmarks/repair-suite/benchmark.py --latest --limit 2 --plan
+grad run benchmarks/repair-suite/benchmark.py --latest --limit 2 --wait
 ~~~

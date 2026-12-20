@@ -25,7 +25,25 @@ def train(trainer, tasks, *, steps=4, env, sampling=DEFAULT_SAMPLING, supervised
         rl(trainer, env, tasks, steps, sampling, objective)
 
 
-if __name__ == "__main__":
+def main(runs=None, *, max_tokens=256):
     from runtime import run
+    from experiments import variants
 
-    run(train)
+    if runs is None:
+        runs = {"sft": variants["sft"], "grpo": variants["grpo"]}
+    return run(
+        train,
+        runs=runs,
+        name="sft-vs-rl",
+        model="qwen/qwen3.5-2b",
+        dataset="worked-math",
+        environment="worked-math",
+        group_size=4,
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()

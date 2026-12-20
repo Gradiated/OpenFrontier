@@ -33,16 +33,16 @@ Run `uv run verify.py spurious-clipping` from the repository root for an offline
 [Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) and [uv](https://docs.astral.sh/uv/). Review the files and cost cap before starting paid training.
 
 ```sh
-grad papers fork spurious-clipping
-cd spurious-clipping
-grad train --plan
-grad train
+grad fork openfrontier/spurious-clipping && cd spurious-clipping
+grad run train.py --plan
+grad run train.py --check
+grad run train.py
 ```
 
 Use [gsm8k](../../benchmarks/gsm8k/) as a separate transfer check. Import it once per workspace and inspect the evaluation budget before running.
 
 ```sh
 grad datasets import benchmark gsm8k
-grad eval --latest --limit 8 --plan
-grad eval --latest --limit 8 --wait
+grad run benchmarks/gsm8k/benchmark.py --latest --limit 8 --plan
+grad run benchmarks/gsm8k/benchmark.py --latest --limit 8 --wait
 ```

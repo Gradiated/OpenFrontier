@@ -1,2 +1,2 @@
 # Pin the SDK used by this version of the paper driver.
-grad-sdk @ git+https://github.com/Gradiated/grad.git@de7686a25d3d74dc1d855980c2a4f98e52a184a2#subdirectory=sdks/python
+grad-sdk @ git+https://github.com/Gradiated/grad.git@efa63d0aeb8ca1b18dc9a000f4451597a9154bbb#subdirectory=sdks/python

@@ -22,7 +22,7 @@ The original training run increased the context limit from 8K to 16K and then 24
 | Reverse | 384 | 256 | 128 |
 | Long | 384 | 384 | 384 |
 
-The first three rows allow the same total number of tokens. A model can finish early, so compare actual sampled tokens too. `grad train --experiment ablation --plan` adds the last two rows. The [training loop](train.py) keeps the same model and optimizer through all three stages.
+The first three rows allow the same total number of tokens. A model can finish early, so compare actual sampled tokens too. `grad run ablation.py --plan` adds the last two rows. The [training loop](train.py) keeps the same model and optimizer through all three stages.
 
 This tests a short rollout schedule with equal stage lengths, group-normalized PPO, Grad’s answer check and no KL penalty. Six batches of arithmetic are useful for checking the loop. They cannot establish a gain on competition math.
 
@@ -35,18 +35,18 @@ Run `uv run verify.py deepscaler` in an OpenFrontier clone to check both the def
 [Install the paper CLI](https://github.com/Gradiated/OpenFrontier#install-the-paper-cli) and [uv](https://docs.astral.sh/uv/). Review [train.py](train.py) and [experiments.py](experiments.py) before running them. To try the version in a local OpenFrontier clone, run the fork command at its root with `--source .`.
 
 ```sh
-grad papers fork deepscaler
-cd deepscaler
-grad train --plan
-grad train
+grad fork openfrontier/deepscaler && cd deepscaler
+grad run train.py --plan
+grad run train.py --check
+grad run train.py
 ```
 
 The last command starts paid training. Import the held-out split once in the same workspace. Training and evaluation have separate spending caps.
 
 ```sh
 grad datasets import benchmark math500
-grad eval --latest --limit 2 --plan
-grad eval --latest --limit 2 --wait
+grad run benchmarks/math500/benchmark.py --latest --limit 2 --plan
+grad run benchmarks/math500/benchmark.py --latest --limit 2 --wait
 ```
 
 [Training environment](../../environments/math-reasoning/) · [math500](../../benchmarks/math500/) · [aime24](../../benchmarks/aime24/) · [aime25](../../benchmarks/aime25/)

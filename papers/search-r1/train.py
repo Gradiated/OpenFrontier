@@ -12,7 +12,24 @@ def train(trainer, tasks, *, env, steps=4, sampling=DEFAULT_SAMPLING):
     rl(trainer, env, tasks, steps, sampling, objective)
 
 
-if __name__ == "__main__":
+def main(runs=None, *, max_tokens=256):
     from runtime import run
 
-    run(train)
+    if runs is None:
+        runs = {"search-r1": {}}
+    return run(
+        train,
+        runs=runs,
+        name="search-r1",
+        model="qwen/qwen3.5-2b",
+        dataset="search",
+        environment="search",
+        group_size=4,
+        steps=4,
+        max_cost_usd=2.0,
+        max_tokens=max_tokens,
+    )
+
+
+if __name__ == "__main__":
+    main()
