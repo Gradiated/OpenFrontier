@@ -89,14 +89,15 @@ def load_environment(name, path=None):
 
     for task in tasks:
         roots = [task.tests_dir]
-        if task.spec.dockerfile:
-            roots.append(Path(task.spec.dockerfile).resolve().parent)
+        manifest = task.spec.compose_file or task.spec.dockerfile
+        if manifest:
+            roots.append(Path(manifest).resolve().parent)
         for directory in roots:
             try:
                 DockerIgnore.from_file(directory / ".dockerignore")
             except re.error as exc:
                 raise ValueError(
-                    f"Cannot parse {directory}/.dockerignore. Update grad-sdk or simplify the pattern."
+                    f"Cannot parse {directory}/.dockerignore. Check the pattern and SDK compatibility."
                 ) from exc
     env = grad.HarborEnvironment(tasks)
     return env, list(env.tasks)

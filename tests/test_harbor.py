@@ -71,6 +71,13 @@ class HarborTests(unittest.TestCase):
             (folder / "tests/.dockerignore").write_text("bad[z-a].txt")
             with self.assertRaisesRegex(ValueError, "Cannot parse .*dockerignore"):
                 load_environment(folder)
+            (folder / "tests/.dockerignore").unlink()
+            (folder / "environment/compose.yaml").write_text(
+                "services:\n  main:\n    image: python:3.12-slim\n"
+            )
+            (folder / "environment/.dockerignore").write_text("bad[z-a].txt")
+            with self.assertRaisesRegex(ValueError, "Cannot parse .*environment/.dockerignore"):
+                load_environment(folder)
             (folder / "tests/test.sh").unlink()
             with self.assertRaisesRegex(ValueError, "tests/test.sh"):
                 load_environment(folder)
