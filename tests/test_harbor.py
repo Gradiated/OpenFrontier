@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["grad-sdk @ git+https://github.com/Gradiated/grad.git@4392b6fa2dc4c8c47304b1e47aadccf5db576d1e#subdirectory=sdks/python", "harbor==0.30.0", "tomli==2.4.0"]
+# dependencies = ["grad-sdk @ git+https://github.com/Gradiated/grad.git@3cb3759957336be8839d487facb73c9c14d865b3#subdirectory=sdks/python", "harbor==0.30.0", "tomli==2.4.0"]
 # ///
 """Check task portability and keep the laptop path independent of Docker."""
 
@@ -202,10 +202,13 @@ class BenchmarkTests(unittest.TestCase):
             (loaded,) = grad.load_harbor(out / "dataset.toml")
             self.assertEqual(loaded.path, out / ref.short_name)
             shutil.copytree(loaded.path, out / "unlisted")
-            self.assertEqual(len(grad.load_harbor(out)), 1)
+            (pinned,) = grad.load_harbor(out / "dataset.toml")
+            self.assertEqual(pinned.path, loaded.path)
+            self.assertEqual(len(grad.load_harbor(out)), 2)
             instruction = loaded.path / "instruction.md"
             saved = instruction.read_bytes()
             instruction.write_text("changed")
+            self.assertEqual(grad.load_harbor(loaded.path)[0].instruction, "changed")
             with self.assertRaisesRegex(Exception, "digest mismatch"):
                 grad.load_harbor(out / "dataset.toml")
             instruction.write_bytes(saved)

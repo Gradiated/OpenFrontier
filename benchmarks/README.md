@@ -4,9 +4,11 @@ A benchmark answers a question about a model or agent. Can it solve held-out mat
 
 A single task can belong to multiple [datasets](https://docs.harborframework.com/datasets/create-a-dataset). For example, a fast check on every commit might use ten tasks from a longer nightly suite. Both can point to the same tasks. A paper can train on [math reasoning](../environments/math-reasoning/) and evaluate on both [MATH500](math500/) and [GSM8K](gsm8k/). Keep held-out examples out of training.
 
-Direct benchmarks keep the source repository, configuration, commit, split, score name and validator in the same file as sampling settings. The sampler checks imported source metadata before allocating a model. Choose a supported validator in that file. [Read the grading code](https://github.com/Gradiated/grad/blob/4392b6fa2dc4c8c47304b1e47aadccf5db576d1e/cli/src/commands/benchmark.py) or edit [score.py](score.py) for the Harbor export. Grad never imports a downloaded Python grader during planning.
+Direct benchmarks keep the source repository, configuration, commit, split, score name and validator in the same file as sampling settings. Choose a supported validator in that file. [Read the grading code](https://github.com/Gradiated/grad/blob/3cb3759957336be8839d487facb73c9c14d865b3/cli/src/commands/benchmark.py) or edit [score.py](score.py) for the Harbor export. Grad never imports a downloaded Python grader during planning.
 
-Keep IFEval and AIME held out even though their publishers call the split `train`. Use a dedicated evaluation dataset, pin its Grad version and check for overlap when bringing your own training data. A source pin cannot detect questions manually copied between datasets.
+Import the full benchmark once into a fresh Grad dataset. The sampler checks the import job for version 1 against the pinned source. Later versions may include extra rows. If you appended data, select the original import with `--dataset-version 1`. For a quick comparison, put `--limit 8` on `grad eval` and leave the import complete.
+
+Keep IFEval and AIME held out even though their publishers call the split `train`. Check for overlap when bringing your own training data. A source pin cannot detect questions manually copied between datasets.
 
 ## Try MATH500
 
@@ -21,7 +23,7 @@ uvx --from harbor==0.30.0 harbor run -p .grad/math-sample -a nop
 
 Open `.grad/math-sample/math500-000001/instruction.md`. Each question gets a fresh workspace. The agent writes its response to `/workspace/answer.txt`. The verifier reads the answer key from `tests/` after the attempt. Anyone with the generated files can read the key. Keep them outside the agent's checkout.
 
-Replace `nop` with your agent. Omit `--limit` and choose a new output directory for the full split. The generated `dataset.toml` pins each task by content digest. Use the directory for local runs. No Hub publication or Grad account is required. Check the dataset's license before redistributing any files.
+Replace `nop` with your agent. Omit `--limit` and choose a new output directory for the full split. The generated `dataset.toml` pins each task by content digest. Use `grad.load_harbor(".grad/math-sample/dataset.toml")` to verify those pins and load only listed tasks. Passing the directory instead discovers all local tasks, including edits and unlisted tasks. No Hub publication or Grad account is required. Check the dataset's license before redistributing any files.
 
 Report the two protocols separately. A shell agent can use Python to solve a problem. Grad's direct-answer token limit and temperature do not apply to a Harbor agent.
 

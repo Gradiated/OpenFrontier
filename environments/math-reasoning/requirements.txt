@@ -1,1 +1,1 @@
-grad-sdk @ git+https://github.com/Gradiated/grad.git@4392b6fa2dc4c8c47304b1e47aadccf5db576d1e#subdirectory=sdks/python
+grad-sdk @ git+https://github.com/Gradiated/grad.git@3cb3759957336be8839d487facb73c9c14d865b3#subdirectory=sdks/python
