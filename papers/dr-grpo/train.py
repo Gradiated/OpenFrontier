@@ -9,9 +9,12 @@ def objective(groups, *, max_tokens, standardize=False, fixed_length=True):
     estimator = (
         grad.advantages.GroupStd() if standardize else grad.advantages.GroupMean()
     )
-    batch = grad.with_advantages(groups, estimator)
+    # Tied groups contribute zero, but still count in the batch mean.
+    batch = grad.with_advantages(groups, estimator, skip_zero_var=False)
+    if not any(any(d.advantages) for d in batch):
+        return [], None
     budget = max_tokens if fixed_length else None
-    return batch, normalized_ppo(batch, budget=budget) if batch else None
+    return batch, normalized_ppo(batch, budget=budget)
 
 
 def train(

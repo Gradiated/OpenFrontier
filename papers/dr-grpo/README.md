@@ -41,6 +41,8 @@ The default comparison trains two models from the same starting weights. The fou
 | `center-only` | No | Yes |
 | `dr-grpo` | No | No |
 
+A question where every response gets the same reward contributes zero gradient. Its responses still count in the average. A whole batch of ties skips the optimizer step.
+
 Inside the fork, run `grad run ablation.py --plan` to preview all four. Remove `--plan` to train. Later, `grad run benchmarks/math500/benchmark.py --latest --limit 8 --plan` selects the most recent complete comparison. Run it before training another variant.
 
 For a second question, try `grad run long_answers.py --plan`. Does length bias get worse when the model has 1,024 tokens to spend?

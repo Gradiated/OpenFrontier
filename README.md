@@ -106,7 +106,7 @@ brew install gradiated/tap/grad
 grad papers list
 ```
 
-To build the matching CLI from source with [Rust](https://rustup.rs/), use `cargo install --locked --git https://github.com/Gradiated/grad.git --rev efa63d0aeb8ca1b18dc9a000f4451597a9154bbb grad-cli`. Each fork includes its Python dependencies in `requirements.txt`.
+To build the matching CLI from source with [Rust](https://rustup.rs/), use `cargo install --locked --git https://github.com/Gradiated/grad.git --rev 4b5e5f2eacf77d2416870581a65c03f96a1c14c4 grad-cli`. Each fork includes its Python dependencies in `requirements.txt`.
 
 ---
 
