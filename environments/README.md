@@ -1,6 +1,12 @@
 # Environments
 
-[Harbor](https://docs.harborframework.com/tasks/overview) is the default package format. Each directory is a complete Harbor task. You can hand one to a Harbor agent, use it in Grad or fork it independently of a paper.
+In a paper fork, the dataset supplies the work and the environment defines what happens during an attempt. You can change either independently.
+
+- **Training on examples** such as demonstrations or preference pairs needs only a [dataset](../datasets/).
+- **Trying a task** needs a way to act and score the result. In Dr. GRPO, [one row](../datasets/math-reasoning/train.jsonl) supplies the question and reference answer. [The Python environment](math-reasoning/environment.py) asks for a boxed answer and scores it. In [Line World](line-world/environment.py), each attempt also has a position that changes after each move.
+- **Working in a sandbox** starts from a [Harbor task](https://docs.harborframework.com/tasks/overview). It already contains the instruction, workspace definition and verifier. Pass it directly to Grad without a second set of rows.
+
+Every directory here also works as a standalone Harbor package. A paper fork that uses Python with a separate dataset pulls only the adapter from that package. You can edit the training rows without rebuilding anything.
 
 ## Try one
 
@@ -30,7 +36,7 @@ export GRAD_PYTHON="$PWD/.venv-compose/bin/python"
 
 Return to your paper or benchmark directory in the same shell. Install any extra dependencies your driver needs into this environment.
 
-- **Builds** can use a parent directory or additional local contexts inside the task suite. If `environment/` is a link, `build: ..` refers to the parent of its target. Check out remote build sources locally or use a pinned image. If a variable switches a named context from one service to another, `grad train --plan` lists the manifest in `changed_files`. The lock stores a separate digest of the mapping so you can still verify the file bytes.
+- **Builds** can use a parent directory or additional local contexts inside the task suite. If `environment/` is a link, `build: ..` refers to the parent of its target. Check out remote build sources locally or use a pinned image. If a variable switches a named context from one service to another, `grad train --plan --json` records the resolved mapping in `compose_context_sha256` separately from the file hashes.
 - **Ignore rules** determine which files Grad fingerprints in a Docker build context. For `Dockerfile.worker`, a sibling `Dockerfile.worker.dockerignore` takes precedence over `.dockerignore`. Exclude `.git`, `.venv` and `__pycache__` there unless the build needs them.
 - **Bind mounts** expose the whole directory. Editing `app/.venv/bin/tool` changes the fingerprint when you mount `./app:/app`. Use literal relative paths. The Docker provider requires all host binds, including those from imported services, to stay under the root Compose directory. A fresh checkout can declare `./output:/output` before the directory exists. Docker creates it at launch.
 
