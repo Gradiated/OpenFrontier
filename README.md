@@ -117,7 +117,7 @@ When you test a claim, share the exact code revision, model, data, seeds, baseli
 With [Rust](https://rustup.rs/) and Git installed, build the revision that reads this repository.
 
 ```sh
-cargo install --locked --git https://github.com/Gradiated/grad.git --rev 8f1ab2c201236f31bbb0fb378e6d612f802048c2 grad-cli
+cargo install --locked --git https://github.com/Gradiated/grad.git --rev f43ea5a46b41b403cb21693f23ff04074216b0aa grad-cli
 export PATH="$HOME/.cargo/bin:$PATH"
 grad papers list
 ```

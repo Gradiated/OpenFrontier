@@ -114,7 +114,7 @@ The short examples disable extended thinking so the student can finish an answer
 
 - **Grad Cloud.** Run `grad login` once. The SDK asks the CLI to renew your session during training and evaluation. If login is unavailable, set `GRADIATED_API_KEY`. Run `grad train` after reviewing the total trainer cap. Keep the driver running in your terminal.
 - **Your machine** uses `grad local up -d`, `grad train --local --plan` and `grad train --local`. GKD and MiniLLM load a teacher on CPU. Allow enough RAM for the teacher's weights.
-- **Share your work** by committing the folder to Git after checking it for private data. Keep `grad.lock` with the original Git revision and file hashes. Each run writes its input hashes, settings and exported artifact references under `.grad/runs/`. Share the exact references and dataset version with collaborators who have workspace access.
+- **Share your work.** Review the folder for private data, then commit your edits to Git. If you use a uv project, commit its `uv.lock` too. Grad saves the settings, input hashes and exported artifact references for each run under `.grad/runs/`. Share the Git commit, dataset version and exact artifact references with collaborators who have workspace access.
 
 ## Continue from a result
 
