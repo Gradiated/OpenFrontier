@@ -2,111 +2,136 @@
   <img src="docs/assets/openfrontier.svg" alt="OpenFrontier" width="100%">
 </p>
 
-<h3 align="center">Post-training papers you can run, inspect and change.</h3>
+<h3 align="center">Fork a post-training paper and run it on a small model.</h3>
 
 <p align="center">
   <a href="papers/INDEX.md"><img alt="250 paper examples" src="https://img.shields.io/badge/papers-250-e76c39"></a>
   <a href="datasets/"><img alt="18 datasets" src="https://img.shields.io/badge/datasets-18-397475"></a>
   <a href="environments/"><img alt="17 environments" src="https://img.shields.io/badge/environments-17-397475"></a>
   <a href="benchmarks/"><img alt="19 benchmarks" src="https://img.shields.io/badge/benchmarks-19-417495"></a>
-  <a href="https://github.com/Gradiated/OpenFrontier/actions/workflows/check.yml"><img alt="Paper checks" src="https://github.com/Gradiated/OpenFrontier/actions/workflows/check.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-263842"></a>
 </p>
 
 <p align="center">
   <a href="#quickstart"><b>Quickstart</b></a> ·
-  <a href="papers/INDEX.md"><b>Browse papers</b></a> ·
-  <a href="#fork-a-paper"><b>Fork a paper</b></a> ·
+  <a href="#papers"><b>Papers</b></a> ·
+  <a href="papers/INDEX.md"><b>All 250 papers</b></a> ·
   <a href="papers/README.md"><b>Training guide</b></a> ·
-  <a href="CONTRIBUTING.md"><b>Contribute</b></a>
+  <a href="#contributing"><b>Contributing</b></a>
 </p>
 
-What would you change if you had the authors’ training loop open in your editor?
-
-OpenFrontier collects **250 post-training experiments** in Python. Read the idea, find the line that implements it, then try your own version on a small model. Each example explains what it leaves out of the original study.
+OpenFrontier brings **250 post-training papers** into your editor. Fork one with [Grad](https://github.com/Gradiated/grad) and you get a Python project with the training loop, starter data and evaluation code. Change the loss, swap in your own examples or run the authors’ idea on a smaller model.
 
 ## Quickstart
 
-Pick a method and run its training code with synthetic responses. You need [uv](https://docs.astral.sh/uv/) and Git. No account, GPU or model download required.
+<a name="install-the-paper-cli"></a>
 
-```sh
-git clone https://github.com/Gradiated/OpenFrontier.git
-cd OpenFrontier
-uv run verify.py lima                      # Learn from demonstrations
-uv run verify.py dpo beta.py     # Change the strength of a preference
-uv run verify.py dr-grpo ablation.py
+### 1. Fork a paper
+
+Start with [Dr. GRPO](papers/dr-grpo/). Imagine a model makes the same mistake in 50 tokens and in 200. GRPO divides the penalty by the length of the answer, so each token in the longer mistake gets a quarter of the penalty. Dr. GRPO uses a fixed divisor. You’ll compare the two on the same math problems.
+
+You’ll need Git, [uv](https://docs.astral.sh/uv/) and [Grad](https://github.com/Gradiated/grad#quickstart) 0.8 or newer. Grad uses uv to install the fork’s Python dependencies.
+
+```bash
+grad fork openfrontier/dr-grpo
+cd dr-grpo
 ```
 
-Open [LIMA’s example selection](papers/lima/train.py), [DPO’s loss](papers/dpo/train.py) or [Dr. GRPO’s normalization](papers/dr-grpo/train.py). Change a line and run the same command. These checks exercise the method and its tests. Measuring whether your change helped takes a trained model and a held-out evaluation.
+<details>
+<summary>Need Grad, or getting “unrecognized subcommand 'fork'”?</summary>
 
-## Pick a question
+Check `grad --version`. If Homebrew offers 0.8 or newer, run `brew install gradiated/tap/grad` or `brew upgrade gradiated/tap/grad`. Otherwise, build the matching CLI with [Rust](https://rustup.rs/).
 
-| | Paper | Open the implementation |
-| --- | --- | --- |
-| Why do wrong answers get longer? | [Dr. GRPO](papers/dr-grpo/) | [Loss](papers/dr-grpo/train.py) · [Ablations](papers/dr-grpo/ablation.py) |
-| When should you give a model more room to think? | [DeepScaleR](papers/deepscaler/) | [Rollout schedules](papers/deepscaler/train.py) · [AIME](benchmarks/aime24/) |
-| Should a lucky answer count more on a hard problem? | [REINFORCE++](papers/reinforce-plus-plus/) | [Reward normalization](papers/reinforce-plus-plus/train.py) |
-| Does explaining a search help with the next lookup? | [ReAct](papers/react/) | [Demonstrations](datasets/evidence-search-traces/train.jsonl) · [HotpotQA](benchmarks/hotpotqa/) |
-| What can a coding agent learn from a failed patch? | [SWE-Gym](papers/swe-gym/) | [Trace selection](papers/swe-gym/train.py) · [Repair tasks](benchmarks/repair-suite/) |
-| What if every answer gets the same reward? | [DAPO](papers/dapo/) | [Sampler and clipping](papers/dapo/train.py) |
-| How strongly should one preference change a model? | [DPO](papers/dpo/) | [Objective](papers/dpo/train.py) · [β sweep](papers/dpo/experiments.py) |
-| Can a model learn from a problem it got wrong? | [STaR](papers/star/) | [Retry with a hint](papers/star/train.py) |
-| Who should write the training answers? | [GKD](papers/gkd/) | [Student rollouts](papers/gkd/train.py) |
-| Can a correct answer teach a model what to search for? | [Search-R1](papers/search-r1/) | [Training loop](papers/search-r1/train.py) · [Search environment](environments/search/) |
-| When is it worth calling a calculator? | [ReTool](papers/retool/) | [Training loop](papers/retool/train.py) · [Tool](environments/arithmetic-tool/) |
+```bash
+cargo install --locked --git https://github.com/Gradiated/grad.git --rev 4501c582758c9786bbb811dd61371dc082a50b5c grad-cli
+```
 
-**[Browse all 250 examples by topic →](papers/INDEX.md)**
+Make sure `grad --version` picks up the new binary, then repeat the fork command.
 
-## Fork a paper
+</details>
 
-[Install Grad](#install-the-paper-cli) and choose any [paper](papers/INDEX.md). You get a directory you can open in your editor and commit to your own repository.
+### 2. Try the comparison for free
 
-```sh
-grad papers list
-grad fork openfrontier/dpo
-cd dpo
+Open [train.py](papers/dr-grpo/train.py) and find `objective()`. The two switches control how the model compares answers and how much weight each token gets. Run the tests and take one training step with synthetic responses.
+
+```bash
+grad run train.py --check
+```
+
+Look for `"checked": ["grpo", "dr-grpo"]` and `"synthetic": true`. This checks the training loop locally. You don’t need a login, a GPU or a model download.
+
+### 3. Change the experiment
+
+At the bottom of `train.py`, double the number of answers the model tries per question.
+
+```diff
+-        group_size=4,
++        group_size=8,
+```
+
+```bash
+grad run train.py --check
+grad run ablation.py --check
+```
+
+Both commands should now print `"group_size": 8`. [ablation.py](papers/dr-grpo/ablation.py) tries all four combinations of the two switches, so you can isolate the effect of each change. To try your own questions, edit [datasets/math-reasoning/train.jsonl](datasets/math-reasoning/train.jsonl) and rerun the check.
+
+### 4. Train both models
+
+Preview the comparison first. The plan runs local Python and prints the model, settings and spending cap without starting a model.
+
+```bash
 grad run train.py --plan
-grad run beta.py --check
 ```
 
-| What you want to change | Where to start |
-| --- | --- |
-| The loss or update rule | [train.py](papers/dpo/train.py) |
-| The comparison | [ablation.py](papers/dr-grpo/ablation.py) |
-| Training questions or preference pairs | [datasets/](datasets/) |
-| Tools and rewards | [environments/](environments/) |
-| The questions you hold out and how to score them | [benchmarks/](benchmarks/) |
+The next step starts **paid training on Grad Cloud**. Both runs start from Qwen3.5-2B and use the same 16 questions. The default $2 cap is split evenly between them. Keep the terminal open while they train.
 
-Review the code first. `--plan` runs local Python and prints the settings without starting a model. `--check` uses synthetic responses. The [training guide](papers/README.md) covers custom data, local and cloud training, and comparing checkpoints. Real runs can incur charges.
-
-## Run an environment with Harbor
-
-Each [environment](environments/) is a standalone [Harbor task](https://docs.harborframework.com/tasks/overview). Try the math task’s reference solution with Docker.
-
-```sh
-uvx --from harbor==0.30.0 harbor run -p environments/math-reasoning -a oracle
+```bash
+grad login
+grad run train.py
 ```
 
-The portable check scores a batch of answers. During training, the included Python adapters handle individual examples and tool calls without starting a container per rollout. [How the two paths work →](environments/README.md#training-and-evaluation)
+Prefer to use your own GPU? Follow the [local training guide](papers/README.md).
 
-## What has been reproduced?
+### 5. Compare the checkpoints
 
-**These are implementations and experiments.** A passing check means the code ran on synthetic examples. It tells you nothing about benchmark accuracy.
+Import [MATH500](benchmarks/math500/) once per workspace. Use `--latest` to test both checkpoints from the last completed comparison on the same eight held-out questions. Evaluation has its own spending cap.
 
-The [citation index](papers/CITATIONS.md) explains how we selected 100 papers and identifies 45 reduced studies. For instance, [InstructGPT](papers/instructgpt/) focuses on ranking preferences, and [Search-R1](papers/search-r1/) searches four local documents. Another 150 studies were selected by topic, including methods for coding, reasoning and preference learning. Find them in the [full catalog](papers/INDEX.md).
-
-When you test a claim, share the exact code revision, model, data, seeds, baseline and evaluation settings. A well-documented result that disagrees with a paper is especially useful. [Contributions are welcome.](CONTRIBUTING.md)
-
-## Install the paper CLI
-
-Install [uv](https://docs.astral.sh/uv/) and Git, then install Grad 0.8 or newer.
-
-```sh
-brew install gradiated/tap/grad
-grad papers list
+```bash
+grad datasets import benchmark math500
+grad run benchmarks/math500/benchmark.py --latest --limit 8 --wait
 ```
 
-To build the matching CLI from source with [Rust](https://rustup.rs/), use `cargo install --locked --git https://github.com/Gradiated/grad.git --rev 4b5e5f2eacf77d2416870581a65c03f96a1c14c4 grad-cli`. Each fork includes its Python dependencies in `requirements.txt`.
+Compare the scores alongside `incorrect_tokens` in the training logs. Did mistakes get shorter? Did accuracy change? Eight questions are enough to check the workflow. Remove `--limit 8` to score all 500.
+
+## Papers
+
+These are some of the most cited papers in our [citation index](papers/CITATIONS.md), in citation order. Open a paper to see which part of the original study the small-model experiment covers.
+
+| Paper | Key insight | Fork |
+| --- | --- | --- |
+| [InstructGPT](papers/instructgpt/) | People can rank two answers to the same prompt. A reward model can learn from the gap between their scores. | `grad fork openfrontier/instructgpt` |
+| [DeepSeek-R1-Zero](papers/r1-zero/) | A program can check the final answer and its format while leaving the model free to find its own solution. | `grad fork openfrontier/r1-zero` |
+| [DeepSeekMath · GRPO](papers/grpo/) | Sample several answers to one question and use their average reward as the baseline. This removes the need for a separate critic. | `grad fork openfrontier/grpo` |
+| [Direct Preference Optimization](papers/dpo/) | Train directly on chosen and rejected answers by measuring how their relative odds change from the starting model. | `grad fork openfrontier/dpo` |
+| [Toolformer](papers/toolformer/) | Keep a tool call as a training example when its result makes the next words easier to predict. | `grad fork openfrontier/toolformer` |
+| [Constitutional AI](papers/constitutional-ai/) | Give a model a written principle, ask it to critique its draft, then train on the revision. | `grad fork openfrontier/constitutional-ai` |
+| [Helpful and Harmless RLHF](papers/hh-rlhf/) | The answer people find most helpful can also be the one they judge least safe. Collect both judgments. | `grad fork openfrontier/hh-rlhf` |
+| [FLAN](papers/flan/) | Describing many tasks in ordinary language helps a model follow instructions for tasks it has never seen. | `grad fork openfrontier/flan` |
+| [Scaling Instruction-Finetuned Language Models](papers/flan-t5/) | Mix worked solutions with short answers so the model learns when to explain and when to stop. | `grad fork openfrontier/flan-t5` |
+| [DAPO](papers/dapo/) | Groups where every answer earns the same reward give no signal about which answer to prefer. Sample another question. | `grad fork openfrontier/dapo` |
+| [Self-Instruct](papers/self-instruct/) | Start with a few human-written tasks and use the model to generate and filter new instruction examples. | `grad fork openfrontier/self-instruct` |
+| [Let’s Verify Step by Step](papers/process-supervision/) | Grading each step can pinpoint the first mistake even when the final answer happens to be right. | `grad fork openfrontier/process-supervision` |
+| [LIMA](papers/lima/) | A small set of carefully chosen demonstrations can teach a pretrained model how to use what it already knows. | `grad fork openfrontier/lima` |
+| [Dr. GRPO](papers/dr-grpo/) | A fixed token budget gives long and short mistakes the same penalty per token for the same advantage. | `grad fork openfrontier/dr-grpo` |
+
+**[Browse all 250 papers by topic →](papers/INDEX.md)**
+
+## Contributing
+
+Found a bug in a loss function, a grader that rejects a correct answer, or a paper we’re missing? [Open an issue](https://github.com/Gradiated/OpenFrontier/issues) or send a pull request. A tiny example that demonstrates the difference makes a great test.
+
+If you’ve run a comparison, share the baseline, your change and the held-out results. A result that disagrees with the paper is useful too. See the [contributing guide](CONTRIBUTING.md) for what to include.
 
 ---
 
