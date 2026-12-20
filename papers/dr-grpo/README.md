@@ -61,6 +61,12 @@ grad papers fork dr-grpo && cd dr-grpo && grad train --plan
 
 Read [train.py](train.py) and [paper.toml](paper.toml) before training. The [math environment](../../environments/math-reasoning/) includes 16 example questions. Replace its [tasks.jsonl](../../environments/math-reasoning/tasks.jsonl) with your own training data for a meaningful comparison.
 
+After changing a variant in [experiments.py](experiments.py), preview the arguments each run will pass to `train()`. This runs your local Python code and catches missing names or invalid arguments before you spend anything.
+
+```sh
+uv run --with-requirements requirements.txt python train.py --experiment ablation --plan
+```
+
 **Grad Cloud.** Configure an SDK API key in `GRADIATED_API_KEY` or an API-key profile. Browser login alone only authenticates the CLI. Review the budget and run `grad train`. Keep your terminal open while the driver runs.
 
 **Local GPU.** Run `grad local up -d`, then `grad train --local --plan` and `grad train --local`. Both targets use the interactive Trainer. The driver writes run IDs and exported artifact references to `.grad/runs/`.
