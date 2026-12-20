@@ -14,7 +14,9 @@ To inspect the same package through Grad, use `grad envs verify environments/mat
 
 If local tasks share a Docker build, link the whole `environment/` directory so Grad can track the build context. You can also share `instruction.md` and `task.toml` through file links.
 
-For local Compose tasks, Grad fingerprints the files the task uses. A build can use the task root (`build: ..`) or a shared context inside the suite. Edits to those inputs, file-backed settings or mounted data change the fingerprint. Keep bind mounts under the Compose project directory. The sandbox rejects parent paths in mounts.
+For local Compose tasks, Grad follows local `extends.file` and `include` references inside the project. A build can use the task root (`build: ..`) or a shared context inside the suite. Grad tracks the Dockerfile even when `.dockerignore` keeps it out of `COPY`.
+
+You can set a file path with a variable such as `env_file: ${SETTINGS_FILE:-settings.env}`. For bind mounts, use literal relative paths inside the Compose project. A fresh checkout can declare `./output:/output` before the directory exists. Docker creates it at launch. Planning leaves your checkout untouched.
 
 Grad skips `.git`, `.venv` and `__pycache__` directories when scanning a build context. Add those names to the context’s `.dockerignore` to keep Docker from copying them into your image.
 
