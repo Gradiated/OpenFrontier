@@ -72,12 +72,19 @@ class HarborTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Cannot parse .*dockerignore"):
                 load_environment(folder)
             (folder / "tests/.dockerignore").unlink()
-            (folder / "environment/compose.yaml").write_text(
-                "services:\n  main:\n    image: python:3.12-slim\n"
-            )
             (folder / "environment/.dockerignore").write_text("bad[z-a].txt")
             with self.assertRaisesRegex(ValueError, "Cannot parse .*environment/.dockerignore"):
                 load_environment(folder)
+            # Compose builds ./worker. Its parent is never packed by the local SDK.
+            worker = folder / "environment/worker"
+            worker.mkdir()
+            (worker / "Dockerfile").write_text("FROM python:3.12-slim\n")
+            (folder / "environment/compose.yaml").write_text(
+                "services:\n  main:\n    build: ./worker\n"
+            )
+            compose, _ = load_environment(folder)
+            self.addCleanup(compose.provider.close)
+            self.assertIsInstance(compose, grad.HarborEnvironment)
             (folder / "tests/test.sh").unlink()
             with self.assertRaisesRegex(ValueError, "tests/test.sh"):
                 load_environment(folder)
