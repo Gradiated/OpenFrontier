@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["grad-sdk==0.7.0", "harbor==0.30.0"]
+# dependencies = ["grad-sdk==0.7.0", "harbor==0.30.0", "tomli==2.4.0"]
 # ///
 """Check task portability and keep the laptop path independent of Docker."""
 
@@ -9,12 +9,12 @@ import os
 import shutil
 import sys
 import tempfile
-import tomllib
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 import grad
+import tomli
 from harbor.models.dataset.manifest import DatasetManifest
 from harbor.models.task.task import Task
 from harbor.publisher.packager import Packager
@@ -174,7 +174,7 @@ class BenchmarkTests(unittest.TestCase):
         presets = (ROOT / "benchmarks").glob("*/benchmark.toml")
         self.assertEqual(
             {
-                tomllib.loads(p.read_text())["dataset"]
+                tomli.loads(p.read_text())["dataset"]
                 for p in presets
                 if "harbor_max_turns" not in p.read_text()
             },
