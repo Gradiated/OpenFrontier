@@ -36,7 +36,7 @@ Open [train.py](train.py) to change the method and [paper.toml](paper.toml) to s
 To try real training data, inspect [the pinned Anthropic/hh-rlhf split](https://huggingface.co/datasets/Anthropic/hh-rlhf/tree/09be8c5bbc57cb3887f3a9732ad6aa7ec602a1fa) and its terms. Prepare a small sample from `train`. Review `train.jsonl` before replacing [train.jsonl](../../datasets/preferences/train.jsonl).
 
 ```sh
-uv run prepare.py hh-helpful --limit 128
+uv run runtime/prepare.py hh-helpful --limit 128
 cp -i train.jsonl datasets/preferences/train.jsonl
 grad train --plan
 ```

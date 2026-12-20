@@ -1,25 +1,6 @@
 """Stateful tasks for the Grad Python SDK."""
 
-import json
-
-from grad import Environment, Observation, Task
-
-
-def load_tasks(path):
-    tasks = []
-    for line, raw in enumerate(path.read_text().splitlines(), 1):
-        row = json.loads(raw)
-        for key in ("prompt", "answer"):
-            if not isinstance(row.get(key), str) or not row[key].strip():
-                raise ValueError(f"{path}:{line} needs a non-empty {key}")
-        prompt = row.pop("prompt")
-        answer = row.pop("answer")
-        if row.get("rejected") == answer:
-            raise ValueError(f"{path}:{line} has identical answers")
-        tasks.append(
-            Task(id=str(line), prompt=prompt, expected_output=answer, metadata=row)
-        )
-    return tasks
+from grad import Environment, Observation
 
 
 class Search(Environment):
@@ -27,7 +8,7 @@ class Search(Environment):
     system_prompt = "First write SEARCH followed by keywords. After reading the result, reply with the name alone."
 
     def setup(self, task, rollout_id):
-        return {"task": task, "searched": False}
+        return {"searched": False}
 
     def step(self, handle, action):
         if handle["searched"]:
@@ -45,7 +26,7 @@ class Search(Environment):
 
     def evaluate(self, handle, trajectory):
         return float(
-            handle["task"].expected_output.casefold()
+            trajectory.expected_output.casefold()
             == trajectory.text.strip().rstrip(".").casefold()
         )
 

@@ -1,12 +1,15 @@
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 
-from paper_runtime import load_environment
+from runtime.driver import load_environment
 
 
 class WorldTests(unittest.TestCase):
     def test_independent_episodes(self):
-        env, tasks = load_environment("line-world")
+        env, tasks = load_environment(
+            "line-world", Path("datasets/line-world/train.jsonl")
+        )
         a = env.setup(tasks[0], "first")
         b = env.setup(tasks[0], "second")
         self.assertTrue(env.step(a, SimpleNamespace(text="right")).done)

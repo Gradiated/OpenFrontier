@@ -1,7 +1,7 @@
 """Can a demonstration and a comparison share one update?"""
 
 import torch.nn.functional as F
-from training import PairLoss, chat, task_batch, update
+from grad.training import PairLoss, chat, task_batch, update
 
 
 def objective(total, mean, ratios):
@@ -32,6 +32,6 @@ def train(trainer, tasks, *, steps=4, enabled=True):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

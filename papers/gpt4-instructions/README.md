@@ -36,7 +36,7 @@ Open [train.py](train.py) to change the method and [paper.toml](paper.toml) to s
 To try real training data, inspect [the pinned vicgalle/alpaca-gpt4 split](https://huggingface.co/datasets/vicgalle/alpaca-gpt4/tree/f7e3ded725cb81e8e564e32feb12860f376f2b51) and its terms. Prepare a small sample from `train`. Review `train.jsonl` before replacing [train.jsonl](../../datasets/instructions/train.jsonl).
 
 ```sh
-uv run prepare.py gpt4 --limit 128
+uv run runtime/prepare.py gpt4 --limit 128
 cp -i train.jsonl datasets/instructions/train.jsonl
 grad train --plan
 ```

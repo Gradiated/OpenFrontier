@@ -49,15 +49,33 @@ def verify(folder, experiment):
             tomli.loads(path.read_text())
         # Match the layout of a fork without requiring Git or a Grad installation.
         with tempfile.TemporaryDirectory() as tmp:
-            for src in (SHARED, folder):
-                for path in src.glob("*.py"):
-                    shutil.copy(path, tmp)
+            shutil.copytree(
+                SHARED / "runtime",
+                Path(tmp) / "runtime",
+                ignore=shutil.ignore_patterns("__pycache__"),
+            )
+            for path in folder.glob("*.py"):
+                shutil.copy(path, tmp)
             for key in ("dataset", "environment"):
                 if config.get(key):
                     folder_path = Path(key + "s") / config[key]
-                    shutil.copytree(ROOT / folder_path, Path(tmp) / folder_path)
+                    src = ROOT / folder_path
+                    dest = Path(tmp) / folder_path
+                    if key == "environment" and config.get("dataset"):
+                        manifest = src / "task.toml"
+                        if manifest.is_file():
+                            task = tomli.loads(manifest.read_text())
+                            spec = task.get("metadata", {}).get("openfrontier", {})
+                            if (
+                                spec.get("runtime") == "python"
+                                and spec.get("adapter") == "environment.py"
+                            ):
+                                dest.mkdir(parents=True)
+                                shutil.copy(src / "environment.py", dest)
+                                continue
+                    shutil.copytree(src, dest)
             subprocess.run(
-                [*cmd, "python", "check.py"],
+                [*cmd, "python", "-m", "runtime.check"],
                 input=json.dumps({"paper": config}),
                 text=True,
                 cwd=tmp,

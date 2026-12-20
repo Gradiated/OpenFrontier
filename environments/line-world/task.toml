@@ -5,6 +5,7 @@ name = "gradiated/line-world"
 
 [metadata.openfrontier]
 runtime = "python"
+adapter = "environment.py"
 inputs = ["prompt"]
 moves = true
 

@@ -1,5 +1,6 @@
 name = "sft-vs-rl"
 model = "qwen/qwen3.5-2b"
+dataset = "worked-math"
 environment = "worked-math"
 benchmarks = ["gsm8k", "math500"]
 variants = ["sft", "grpo"]

@@ -1,7 +1,4 @@
-if __package__:
-    from .training import preferences
-else:
-    from training import preferences
+from grad.training import preferences
 
 
 def objective(total, mean, ratios):
@@ -16,6 +13,6 @@ def train(trainer, tasks, *, steps=4):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

@@ -5,6 +5,7 @@ name = "gradiated/memory"
 
 [metadata.openfrontier]
 runtime = "python"
+adapter = "environment.py"
 inputs = ["prompt", "question"]
 
 [environment]

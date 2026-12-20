@@ -12,6 +12,6 @@ Supply tasks with a prompt and expected output. A correct answer earns one point
 
 ## Train on your own questions
 
-Edit [tasks.jsonl](tasks.jsonl). Each JSON line needs a string prompt and answer, with an optional teacher hint. The 16 included arithmetic tasks are synthetic fixtures. Replace them with a representative training split before comparing methods.
+In a paper fork, edit only `datasets/math-reasoning/train.jsonl`. This standalone Harbor export includes a generated [snapshot](tasks.jsonl). In an independent environment pull you can change that snapshot and run `python3 pack_harbor.py .` to refresh its verifier and oracle. Each JSON line needs a string prompt and answer, with an optional teacher hint. The 16 included arithmetic tasks are synthetic fixtures. Replace them with a representative training split before comparing methods.
 
 [train.py](train.py) runs one update with a $1 trainer cap. For Cloud, run `grad login` once, then `uv run --no-project --with-requirements requirements.txt train.py`. For the local stack, start `grad local up -d` and set `GRADIATED_PROFILE=local`.

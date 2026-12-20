@@ -1,7 +1,4 @@
-if __package__:
-    from .training import answer_scores, chat, supervise
-else:
-    from training import answer_scores, chat, supervise
+from grad.training import answer_scores, chat, supervise
 
 
 def train(trainer, tasks, *, steps=4, criteria=("accuracy", "brevity", "format")):
@@ -20,6 +17,6 @@ def train(trainer, tasks, *, steps=4, criteria=("accuracy", "brevity", "format")
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

@@ -1,9 +1,6 @@
 from math import exp, sqrt
 
-if __package__:
-    from .training import chat, supervise
-else:
-    from training import chat, supervise
+from grad.training import chat, supervise
 
 
 def sketch(datum, scores, width=64):
@@ -38,6 +35,6 @@ def train(trainer, tasks, *, steps=4, target="format"):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

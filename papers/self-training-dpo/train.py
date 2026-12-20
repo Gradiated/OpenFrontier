@@ -2,7 +2,7 @@
 
 import grad
 import torch.nn.functional as F
-from training import DEFAULT_SAMPLING, PairLoss, chat, rollouts, task_batch, update
+from grad.training import DEFAULT_SAMPLING, PairLoss, chat, rollouts, task_batch, update
 
 
 def objective(total, mean, ratios):
@@ -32,6 +32,6 @@ def train(trainer, tasks, *, env, steps=4, sampling=DEFAULT_SAMPLING, enabled=Tr
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

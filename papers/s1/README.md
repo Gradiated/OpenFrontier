@@ -36,7 +36,7 @@ Open [train.py](train.py) to change the method and [paper.toml](paper.toml) to s
 To try real training data, inspect [the pinned simplescaling/s1K split](https://huggingface.co/datasets/simplescaling/s1K/tree/278d72baaa2b887a7e76a70a0ae254a5a45536e4) and its terms. Prepare a small sample from `train`. Review `train.jsonl` before replacing [train.jsonl](../../datasets/worked-math/train.jsonl).
 
 ```sh
-uv run prepare.py s1k --limit 128
+uv run runtime/prepare.py s1k --limit 128
 cp -i train.jsonl datasets/worked-math/train.jsonl
 grad train --plan
 ```

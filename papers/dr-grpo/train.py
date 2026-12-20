@@ -2,10 +2,7 @@
 
 import grad
 
-if __package__:
-    from .training import DEFAULT_SAMPLING, normalized_ppo, rollouts, update
-else:
-    from training import DEFAULT_SAMPLING, normalized_ppo, rollouts, update
+from grad.training import DEFAULT_SAMPLING, normalized_ppo, rollouts, update
 
 
 def objective(groups, *, max_tokens, standardize=False, fixed_length=True):
@@ -56,6 +53,6 @@ def train(
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

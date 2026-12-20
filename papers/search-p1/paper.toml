@@ -1,5 +1,6 @@
 name = "search-p1"
 model = "qwen/qwen3.5-2b"
+dataset = "search"
 environment = "search"
 benchmarks = ["two-hop"]
 variants = ["centered", "path"]

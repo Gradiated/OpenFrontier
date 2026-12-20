@@ -34,3 +34,17 @@ class NormalizationTest(unittest.TestCase):
                     self.assertLess(short.advantages[-1], -1 / 3)
                 else:
                     self.assertAlmostEqual(short.advantages[-1], -1 / 3)
+
+    def test_only_fixed_divisors_change_when_budget_doubles(self):
+        for fixed in (False, True):
+
+            def weight(budget):
+                batch, _ = objective(
+                    [[response(2, 0), response(8, 1)]],
+                    max_tokens=budget,
+                    fixed_length=fixed,
+                )
+                return list(batch)[0].weights[-1]
+
+            self.assertEqual(weight(16), 1 / (16 if fixed else 2))
+            self.assertEqual(weight(32), weight(16) / (2 if fixed else 1))

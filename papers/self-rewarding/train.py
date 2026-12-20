@@ -1,27 +1,15 @@
 import torch.nn.functional as F
 
-if __package__:
-    from .training import (
-        DEFAULT_SAMPLING,
-        IncompleteGeneration,
-        PairLoss,
-        answer_scores,
-        chat,
-        generate,
-        task_batch,
-        update,
-    )
-else:
-    from training import (
-        DEFAULT_SAMPLING,
-        IncompleteGeneration,
-        PairLoss,
-        answer_scores,
-        chat,
-        generate,
-        task_batch,
-        update,
-    )
+from grad.training import (
+    DEFAULT_SAMPLING,
+    IncompleteGeneration,
+    PairLoss,
+    answer_scores,
+    chat,
+    generate,
+    task_batch,
+    update,
+)
 
 
 def loss(total, mean, ratios):
@@ -64,6 +52,6 @@ def train(trainer, tasks, *, steps=4, sampling=DEFAULT_SAMPLING):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

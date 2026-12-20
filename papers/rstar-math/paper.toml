@@ -1,5 +1,6 @@
 name = "rstar-math"
 model = "qwen/qwen3.5-2b"
+dataset = "worked-math"
 environment = "worked-math"
 benchmarks = []
 variants = ["rstar-math"]

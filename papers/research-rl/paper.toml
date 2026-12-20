@@ -1,5 +1,6 @@
 name = "research-rl"
 model = "qwen/qwen3.5-2b"
+dataset = "search"
 environment = "search"
 benchmarks = []
 variants = ["research-rl"]

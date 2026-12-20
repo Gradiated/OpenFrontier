@@ -5,10 +5,7 @@ from hashlib import blake2b
 
 import grad
 
-if __package__:
-    from .training import DEFAULT_SAMPLING, rl
-else:
-    from training import DEFAULT_SAMPLING, rl
+from grad.training import DEFAULT_SAMPLING, rl
 
 
 def objective(groups, values):
@@ -61,6 +58,6 @@ def train(trainer, tasks, *, steps=4, env, sampling=DEFAULT_SAMPLING):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

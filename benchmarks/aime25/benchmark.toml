@@ -1,5 +1,15 @@
+interaction = "direct"
+aggregation = "mean"
 dataset = "aime25"
 samples = 1
 temperature = 0.0
 max_tokens = 4096
 sampler_max_cost_usd = 2.0
+
+[source]
+repo = "MathArena/aime_2025"
+config = "default"
+split = "train"
+revision = "c94da77eb22bbd6439e62a323bec18493a421302"
+score = "aime25_answer"
+validator = "math_equivalence"

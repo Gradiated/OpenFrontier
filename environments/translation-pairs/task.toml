@@ -5,6 +5,7 @@ name = "gradiated/translation-pairs"
 
 [metadata.openfrontier]
 runtime = "python"
+adapter = "environment.py"
 inputs = ["prompt"]
 
 [environment]

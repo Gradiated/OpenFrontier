@@ -18,33 +18,25 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import grad
-from training import Sampling
+from grad.training import Sampling
 
 
 def records(path):
-    """Stream standalone training records. Keep extra fields available to the method."""
-    with path.open() as source:
-        for index, line in enumerate(source, 1):
-            row = json.loads(line)
-            if not isinstance(row, dict):
-                raise ValueError(f"{path}:{index} needs a JSON object")
-            if "messages" in row:
-                if type(row.get("passed")) is not bool or not any(
-                    m.get("role") == "assistant" for m in row["messages"]
-                ):
-                    raise ValueError(f"{path}:{index} needs a labeled conversation")
-                yield grad.Task(
-                    id=str(index), messages=row.pop("messages"), metadata=row
-                )
-                continue
-            prompt, answer = row.pop("prompt", None), row.pop("answer", None)
-            if not all(isinstance(s, str) and s.strip() for s in (prompt, answer)):
-                raise ValueError(f"{path}:{index} needs prompt and answer strings")
-            if row.get("rejected") == answer:
-                raise ValueError(f"{path}:{index} has identical preference answers")
-            yield grad.Task(
-                id=str(index), prompt=prompt, expected_output=answer, metadata=row
-            )
+    """Keep labels and other grading columns out of the model prompt."""
+    for line, task in enumerate(grad.load_tasks(path), 1):
+        if task.messages:
+            if type(task.metadata.get("passed")) is not bool or not any(
+                m.get("role") == "assistant" for m in task.messages
+            ):
+                raise ValueError(f"{path}:{line} needs a labeled conversation")
+        elif (
+            not isinstance(task.expected_output, str)
+            or not task.expected_output.strip()
+        ):
+            raise ValueError(f"{path}:{line} needs an answer string")
+        elif task.metadata.get("rejected") == task.expected_output:
+            raise ValueError(f"{path}:{line} has identical preference answers")
+        yield task
 
 
 def load_inputs(config):
@@ -108,9 +100,14 @@ def python_environment(folder, path=None):
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    tasks = module.load_tasks(path or folder / "tasks.jsonl")
+    path = path or folder / "tasks.jsonl"
+    tasks = (
+        module.load_tasks(path)
+        if hasattr(module, "load_tasks")
+        else list(records(path))
+    )
     if not tasks:
-        raise ValueError(f"{folder}/tasks.jsonl needs at least one task")
+        raise ValueError(f"{path} needs at least one task")
     return module.build(tasks), tasks
 
 
@@ -175,10 +172,10 @@ def parameters(train, config, runs=None):
         if "steps" in signature.parameters:
             kwargs["steps"] = config["steps"]
         if "sampling" in signature.parameters:
-            kwargs.setdefault(
-                "sampling",
-                Sampling(config["group_size"], config["max_tokens"], config["seed"]),
-            )
+            sampling = kwargs.get("sampling", {})
+            if isinstance(sampling, dict):
+                defaults = {k: config[k] for k in ("group_size", "max_tokens", "seed")}
+                kwargs["sampling"] = Sampling(**{**defaults, **sampling})
         for key in ("env", "teacher"):
             if key in signature.parameters:
                 kwargs[key] = None
@@ -285,9 +282,18 @@ def execute(train, plan, runs=None, *, check=False, preview=False):
         print(json.dumps(plan, indent=2))
         return plan
     if check:
-        from check import check as verify
+        from runtime.check import check as verify
 
         result = verify(config, train, runs)
+        result["parameters"] = plan["parameters"]
+        for args in result["parameters"].values():
+            if "steps" in args:
+                args["steps"] = result["steps"]
+        result["inputs"] = {
+            k: v
+            for k, v in plan["input_sha256"].items()
+            if k.startswith(("datasets/", "environments/"))
+        }
         print(json.dumps(result))
         return result
     env, tasks = load_inputs(config)

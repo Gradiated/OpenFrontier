@@ -1,5 +1,6 @@
 name = "absolute-zero"
 model = "qwen/qwen3.5-2b"
+dataset = "arithmetic-tool"
 environment = "arithmetic-tool"
 benchmarks = ["gsm8k"]
 variants = ["absolute-zero"]

@@ -1,5 +1,6 @@
 name = "spin"
 model = "qwen/qwen3.5-2b"
+dataset = "instructions"
 environment = "instructions"
 benchmarks = ["ifeval", "truthfulqa_mc1", "mmlu"]
 variants = ["spin"]

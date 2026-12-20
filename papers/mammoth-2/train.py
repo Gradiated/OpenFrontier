@@ -1,6 +1,6 @@
 """How much cleanup does an extracted question need?"""
 
-from training import DEFAULT_SAMPLING, synthesize
+from grad.training import DEFAULT_SAMPLING, synthesize
 
 
 def train(trainer, tasks, *, steps=4, sampling=DEFAULT_SAMPLING, enabled=True):
@@ -24,6 +24,6 @@ def train(trainer, tasks, *, steps=4, sampling=DEFAULT_SAMPLING, enabled=True):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

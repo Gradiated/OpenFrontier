@@ -1,7 +1,7 @@
 """How small can a useful group be?"""
 
 import grad
-from training import DEFAULT_SAMPLING, normalized_ppo, rl
+from grad.training import DEFAULT_SAMPLING, normalized_ppo, rl
 
 
 def train(trainer, tasks, *, env, steps=4, sampling=DEFAULT_SAMPLING, enabled=True):
@@ -17,6 +17,6 @@ def train(trainer, tasks, *, env, steps=4, sampling=DEFAULT_SAMPLING, enabled=Tr
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

@@ -1,6 +1,6 @@
 """How many translated instructions does a student need?"""
 
-from training import supervise
+from grad.training import supervise
 
 
 def select(tasks, enabled):
@@ -20,6 +20,6 @@ def train(trainer, tasks, *, steps=4, enabled=True):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

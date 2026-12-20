@@ -1,6 +1,6 @@
 """If two answers are already correct, how much is a third worth?"""
 
-from training import DEFAULT_SAMPLING, centered, group_ppo, rl
+from grad.training import DEFAULT_SAMPLING, centered, group_ppo, rl
 
 
 def credit(group, budget):
@@ -19,6 +19,6 @@ def train(trainer, tasks, *, env, steps=4, sampling=DEFAULT_SAMPLING, enabled=Tr
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

@@ -20,7 +20,7 @@ from grad.trainers import (
     SampledPrompt,
     SampleResult,
 )
-from paper_runtime import invoke, load_inputs, parameters
+from runtime.driver import invoke, load_inputs, parameters
 
 
 def resolved(value):
@@ -194,13 +194,18 @@ def check(config, method=train.train, runs=None):
     ):
         raise SystemExit(1)
     steps = getattr(train, "CHECK_STEPS", 1)
-    config.update(steps=steps, max_tokens=64, seed=42)
+    config = {**config, "steps": steps}
     for kwargs in parameters(method, config, runs).values():
         trainer = Fixture(tasks)
         teacher = grad.TrainerTeacher(trainer) if config["teacher"] else None
         invoke(method, trainer, tasks, kwargs, env, teacher)
         assert trainer.updates == steps, f"Expected {steps} optimizer updates"
-    return {"checked": config["variants"], "synthetic": True}
+    return {
+        "checked": config["variants"],
+        "synthetic": True,
+        "rows": len(tasks),
+        "steps": steps,
+    }
 
 
 if __name__ == "__main__":

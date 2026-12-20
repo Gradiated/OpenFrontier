@@ -1,7 +1,7 @@
 """Can a follow-up teach the model to use an earlier answer?"""
 
 import grad
-from training import task_batch, update
+from grad.training import task_batch, update
 
 
 def conversation(t, enabled):
@@ -24,6 +24,6 @@ def train(trainer, tasks, *, steps=4, enabled=True):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

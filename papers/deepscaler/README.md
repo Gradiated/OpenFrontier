@@ -53,4 +53,4 @@ grad eval --latest --limit 2 --wait
 
 ## Use real training problems
 
-Inside the fork, run `uv run prepare.py deepscaler --limit 128 --out train.jsonl`. Read a few examples, then replace `environments/math-reasoning/tasks.jsonl` with that file and run `uv run pack_harbor.py environments/math-reasoning`. Keep AIME held out and check for overlap. For longer runs raise the generation limit, step count and budget together. The AIME presets use one greedy answer per problem, so compare variants under that protocol separately from the original report.
+Inside the fork, run `uv run runtime/prepare.py deepscaler --limit 128 --out train.jsonl`. Read a few examples, then replace `datasets/math-reasoning/train.jsonl` with that file. Keep AIME held out and check for overlap. For longer runs raise the generation limit, step count and budget together. The AIME presets use one greedy answer per problem, so compare variants under that protocol separately from the original report.

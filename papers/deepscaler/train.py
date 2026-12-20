@@ -4,7 +4,7 @@ import sys
 from dataclasses import replace
 
 import grad
-from training import DEFAULT_SAMPLING, normalized_ppo, rollouts, update
+from grad.training import DEFAULT_SAMPLING, normalized_ppo, rollouts, update
 
 
 def budget(step, steps, ceiling, stages):
@@ -45,6 +45,6 @@ def train(trainer, tasks, *, env, steps=6, sampling=DEFAULT_SAMPLING, stages=(1,
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

@@ -17,7 +17,7 @@ Open [TTRL](ttrl/train.py) and [MC-GRPO](mc-grpo/train.py) side by side to chang
 
 ## Work in Python
 
-A fork gives you an editable `train.py`. Import its functions in a notebook or plug them into a loop you already own. The Grad CLI copies [the shared training functions](_shared/training.py) from the same commit into the fork as `training.py`, so changing a helper never changes another fork. Use a Python 3.11+ environment with the fork's requirements installed. For a method marked `torch = true`, also install NumPy and PyTorch.
+A fork gives you an editable `train.py`. Import its functions in a notebook or plug them into a loop you already own. The scripts import [grad.training](https://github.com/Gradiated/grad/blob/feat/forkable-papers/sdks/python/grad/training.py). You can replace a helper with your own function. Use a Python 3.11+ environment with the fork's requirements installed. For a method marked `torch = true`, also install NumPy and PyTorch.
 
 In a Dr. GRPO fork, try these commands after inspecting the source.
 
@@ -32,9 +32,9 @@ The Python entrypoints call the Grad CLI for a static plan and add the keyword a
 To write a comparison in the same directory, call the method directly with an open trainer and tasks, or let `compare` open one trainer per run. This example uses synthetic responses.
 
 ```python
-from paper_runtime import compare
+from runtime import compare
 from train import train
-from training import Sampling
+from grad.training import Sampling
 
 compare(
     train,
@@ -50,7 +50,7 @@ To combine methods, choose importable directory names with `grad papers fork dr-
 ```python
 from functools import partial
 from dr_grpo.train import objective
-from dapo.training import Sampling, rl
+from grad.training import Sampling, rl
 
 
 def hybrid(trainer, env, tasks):
@@ -86,7 +86,7 @@ seed = 42
 
 ## Bring real data
 
-Each fork includes `uv run prepare.py --help` for public training splits pinned to a revision. The paper README recommends a compatible source where available. Review its terms, inspect the converted rows, then replace the matching training records. Grad hashes the exact training file at plan time. Use a held-out evaluation split and record the dataset version, decoding settings, input hashes, seeds and checkpoints.
+Each fork includes `uv run runtime/prepare.py --help` for public training splits pinned to a revision. The paper README recommends a compatible source where available. Review its terms, inspect the converted rows, then replace the matching training records. Grad hashes the exact training file at plan time. Use a held-out evaluation split and record the dataset version, decoding settings, input hashes, seeds and checkpoints.
 
 ## Pick an experiment
 
@@ -120,14 +120,18 @@ The short examples disable extended thinking so the student can finish an answer
 
 Set `model` in `paper.toml` to an exported `name@version` in the same workspace to start from those weights with a fresh optimizer. To compare against the original baseline, keep the same base model and change only the variant. Run `grad eval --latest --limit 8 --plan` inside the fork. Grad reads the last complete set of exports in `.grad/latest.json`, checks your workspace, and previews the first benchmark in `paper.toml`. Add `--benchmark gsm8k` to switch benchmarks, or replace `--plan` with `--wait` to run. Remove the limit for the full benchmark.
 
+## Updating an existing fork
+
+Existing forks keep their own pinned helper code. For the new layout, fork into a fresh directory, copy any edited training rows from `environments/NAME/tasks.jsonl` into `datasets/NAME/train.jsonl`, and reapply your changes to the method and scorer. The new scripts import `grad.training` and the local `runtime` package. Keep the whole directory for native Harbor tasks.
+
 ## Swap one component
 
-The fork puts the paper's method in `train.py` and settings in `paper.toml`. It copies the [shared driver](_shared/paper_runtime.py) and the selected [datasets](../datasets/), [environments](../environments/) and [benchmarks](../benchmarks/) from the same commit.
+The fork puts the paper's method in `train.py` and settings in `paper.toml`. It copies the [shared driver](_shared/runtime/driver.py) and the selected [datasets](../datasets/), [environments](../environments/) and [benchmarks](../benchmarks/) from the same commit.
 
 - **Dataset** — Select a folder with `dataset = "preferences"`. Its `train.jsonl` supplies records. Offline methods can train without an environment. A Python environment can read compatible rows from a separate dataset. Sandbox tasks supply their own inputs.
-- **Training environment** — Choose a [Harbor package](../environments/) by folder name in `paper.toml`. The included adapters read `tasks.jsonl` and define the per-example reward in `environment.py`. Refresh the portable task after changing the data with `uv run pack_harbor.py environments/math-reasoning` inside a fork. A plain Harbor task uses the sandbox runner.
-- **Benchmark** — Edit the dataset and decoding defaults in `benchmark.toml`. The dataset import supplies the grader. An eval measures named models using that protocol. Command-line settings override the defaults. Pin the version with `--dataset-version` for repeated comparisons.
-- **Agent workflow** — Use `--json` on list, fork, check, plan and train. Use `--source /path/to/OpenFrontier` on list, fork and pull to read a local Git checkout's HEAD. Set `GRAD_PYTHON` to an interpreter with the SDK installed to skip uv.
+- **Training environment** — A row-based paper reads `datasets/NAME/train.jsonl` and uses `environments/NAME/environment.py` for behavior. Change `dataset` independently in `paper.toml`. Offline methods only need the records. For a native Harbor task or suite, remove `dataset` and select the package under `environments/`. See the [isolation and export notes](../environments/README.md#training-and-evaluation).
+- **Benchmark** — A direct protocol pins the source split, revision and validator. Harbor tasks supply their own tests. Use `--dataset-version` for repeated direct comparisons. Use `--json` to save the resolved protocol with the eval.
+- **Agent workflow** — Use `--json` on list, fork, plan and train. Use `--source /path/to/OpenFrontier` on list, fork and pull to read a local Git checkout's HEAD. Set `GRAD_PYTHON` to an interpreter with the SDK installed to skip uv.
 
 You can also pull just the pieces you need from any directory.
 

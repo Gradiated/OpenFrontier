@@ -1,5 +1,15 @@
+interaction = "direct"
+aggregation = "mean"
 dataset = "hellaswag"
 samples = 1
 temperature = 0.0
 max_tokens = 64
 sampler_max_cost_usd = 2.0
+
+[source]
+repo = "Rowan/hellaswag"
+config = "default"
+split = "validation"
+revision = "218ec52e09a7e7462a5400043bb9a69a41d06b76"
+score = "hellaswag_answer"
+validator = "choice"

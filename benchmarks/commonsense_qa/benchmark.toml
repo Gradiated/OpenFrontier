@@ -1,5 +1,15 @@
+interaction = "direct"
+aggregation = "mean"
 dataset = "commonsense_qa"
 samples = 1
 temperature = 0.0
 max_tokens = 64
 sampler_max_cost_usd = 2.0
+
+[source]
+repo = "tau/commonsense_qa"
+config = "default"
+split = "validation"
+revision = "94630fe30dad47192a8546eb75f094926d47e155"
+score = "commonsense_qa_answer"
+validator = "choice"

@@ -1,5 +1,15 @@
+interaction = "direct"
+aggregation = "mean"
 dataset = "ifeval"
 samples = 1
 temperature = 0.0
 max_tokens = 512
 sampler_max_cost_usd = 2.0
+
+[source]
+repo = "google/IFEval"
+config = "default"
+split = "train"
+revision = "966cd89545d6b6acfd7638bc708b98261ca58e84"
+score = "ifeval_instructions"
+validator = "ifeval"

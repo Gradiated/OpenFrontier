@@ -1,10 +1,7 @@
 from math import exp, log1p
 from random import Random
 
-if __package__:
-    from .training import answer_scores, chat, supervise
-else:
-    from training import answer_scores, chat, supervise
+from grad.training import answer_scores, chat, supervise
 
 
 def perturb(weights, scale, seed):
@@ -51,6 +48,6 @@ def train(trainer, tasks, *, steps=4):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

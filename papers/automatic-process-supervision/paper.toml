@@ -1,5 +1,6 @@
 name = "automatic-process-supervision"
 model = "qwen/qwen3.5-2b"
+dataset = "worked-math"
 environment = "worked-math"
 benchmarks = []
 variants = ["automatic-process-supervision"]

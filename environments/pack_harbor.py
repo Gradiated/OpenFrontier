@@ -36,6 +36,21 @@ def artifacts(folder):
 
 
 def pack(folder, check=False):
+    # Only the repository exporter owns snapshots. A standalone pull has
+    # its own editable tasks.jsonl and never reads a neighbouring project.
+    here = Path(__file__).resolve().parent
+    if (
+        here.name == "environments"
+        and folder.resolve().parent == here
+        and (here.parent / "datasets" / folder.name).is_dir()
+    ):
+        source = here.parent / "datasets" / folder.name / "train.jsonl"
+        snapshot = folder / "tasks.jsonl"
+        if check:
+            if not snapshot.is_file() or snapshot.read_bytes() != source.read_bytes():
+                raise ValueError(f"Stale Harbor snapshot: {snapshot}")
+        else:
+            snapshot.write_bytes(source.read_bytes())
     for name, value in artifacts(folder).items():
         path = folder / name
         text = json.dumps(value, ensure_ascii=False, indent=2) + "\n"

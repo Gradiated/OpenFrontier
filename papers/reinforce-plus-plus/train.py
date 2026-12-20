@@ -4,7 +4,7 @@ from functools import partial
 from statistics import fmean, pstdev
 
 import grad
-from training import DEFAULT_SAMPLING, normalized_ppo, rl
+from grad.training import DEFAULT_SAMPLING, normalized_ppo, rl
 
 
 def objective(groups, *, normalization):
@@ -51,6 +51,6 @@ def train(
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

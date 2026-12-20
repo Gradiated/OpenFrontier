@@ -1,7 +1,4 @@
-if __package__:
-    from .training import DEFAULT_SAMPLING, self_train
-else:
-    from training import DEFAULT_SAMPLING, self_train
+from grad.training import DEFAULT_SAMPLING, self_train
 
 
 def select(group):
@@ -17,6 +14,6 @@ def train(trainer, tasks, *, steps=4, env, sampling=DEFAULT_SAMPLING):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

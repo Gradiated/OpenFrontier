@@ -3,10 +3,10 @@
 from pathlib import Path
 
 import grad
-from environment import build, load_tasks
+from environment import build
 
 if __name__ == "__main__":
-    env = build(load_tasks(Path(__file__).with_name("tasks.jsonl")))
+    env = build(grad.load_tasks(Path(__file__).with_name("tasks.jsonl")))
     with (
         grad.Grad() as client,
         client.trainers.create(

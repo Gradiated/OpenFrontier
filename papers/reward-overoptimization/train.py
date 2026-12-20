@@ -1,9 +1,6 @@
 import grad
 
-if __package__:
-    from .training import DEFAULT_SAMPLING, rollouts, update
-else:
-    from training import DEFAULT_SAMPLING, rollouts, update
+from grad.training import DEFAULT_SAMPLING, rollouts, update
 
 
 def proxy(t):
@@ -31,6 +28,6 @@ def train(trainer, tasks, *, env, steps=4, sampling=DEFAULT_SAMPLING, n=4):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

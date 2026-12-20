@@ -1,7 +1,7 @@
 """Imitate complete repair trajectories or restrict training to accepted fixes."""
 
 import grad
-from training import task_batch, update
+from grad.training import task_batch, update
 
 
 def select(tasks, *, successful_only, last_only):
@@ -25,6 +25,6 @@ def train(trainer, tasks, *, steps=4, successful_only=True, last_only=False):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

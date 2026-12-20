@@ -1,6 +1,6 @@
 import unittest
 
-from prepare import SOURCES, convert
+from runtime.prepare import SOURCES, convert
 
 
 class SourceTests(unittest.TestCase):

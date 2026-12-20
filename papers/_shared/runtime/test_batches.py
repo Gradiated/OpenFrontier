@@ -2,7 +2,7 @@
 
 import unittest
 
-from training import task_batch
+from grad.training import task_batch
 
 
 class BatchTest(unittest.TestCase):

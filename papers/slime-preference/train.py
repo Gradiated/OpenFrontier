@@ -1,7 +1,7 @@
 """Should the rejected answer be allowed to disappear?"""
 
 import torch.nn.functional as F
-from training import PairLoss, chat, task_batch, update
+from grad.training import PairLoss, chat, task_batch, update
 
 
 def train(trainer, tasks, *, steps=4, enabled=True, beta=0.1):
@@ -27,6 +27,6 @@ def train(trainer, tasks, *, steps=4, enabled=True, beta=0.1):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

@@ -20,8 +20,6 @@ Define the primary service in the top-level `services` mapping. Use `include` fo
 
 Compose runs on the machine that starts the task, even with a cloud trainer. Grad checks `[environment.env]` in `task.toml` first, then your shell, then the project's `.env`. An included project fills in missing values from its own `.env` or the explicit `include.env_file` list. Paths in that list are relative to the parent project. When you supply multiple files, later ones can read variables from earlier ones. The plan lists variable names. Keep private values out of the repository.
 
-Paper forks currently pin `grad-sdk==0.7.0`. For a single manifest on that version, put required path variables in your shell or the project’s `.env` so container lookup and cleanup see the same values as startup.
-
 For `include`, `extends` or escaped closing brackets in verifier ignore rules, use the Python SDK from the Grad revision in the [quickstart](../README.md#quickstart). Grad checks that the installed SDK can read your ignore rules and apply resource limits to imported services before starting a run. From a checkout of that Grad revision, run
 
 ```sh
@@ -48,9 +46,29 @@ For a package others can pull or fork from Git, commit regular files with UTF-8 
 
 The portable task asks an agent to solve the starter set as one batch. The agent gets the public inputs in `/workspace/inputs.json` and writes `/workspace/answers.json`. The verifier scores the fraction matching the references. For example, the line world task accepts move sequences. The math task expects final values as strings. These are small, deterministic integration checks. Exact wording is a poor metric for an open-ended task like summarization.
 
-A paper often needs individual records, token log probabilities or live tool interactions. The 15 row-based tasks opt in to an in-process Python adapter under `[metadata.openfrontier]` in `task.toml`. Grad reads the Harbor package and calls `environment.py` on individual rows of `tasks.jsonl`. This preserves the paper’s training behavior and keeps `uv run verify.py dr-grpo` usable without Docker. A search rollout, for example, has two turns. The standalone Harbor check supplies a document collection and grades final answers. Scores from the two paths are not interchangeable.
+For training on rows, a fork gets just the Python behavior from this directory. The 15 adapters declare `adapter = "environment.py"` in their Harbor metadata. The JSONL records come from [datasets](../datasets/). Change a record and rerun. No Harbor export is involved. SFT and preference training can read records directly.
 
-A standard Harbor directory or suite without the adapter uses `grad.HarborEnvironment` and Grad’s sandbox provider. Pick an agent training loop that accepts `env` and provides enough turns and generation budget to use tools. For sandbox tasks with an oracle, use `grad envs verify PATH --oracle --check-baseline` with Docker and the Grad Python SDK. Synthetic responses cannot check a real shell interaction.
+For a native task, point the SDK at the directory or suite. For a local Harbor manifest install `harbor==0.30.0` alongside the pinned SDK. Task directories must be siblings of the manifest or under `tasks/`, with names and content digests matching the manifest. Grad reads only listed tasks. Remote registry resolution is outside this loader.
+
+```python
+import grad
+
+env = grad.HarborEnvironment.from_source("benchmarks/repair-suite/tasks/median")
+try:
+    results = env.verify_oracle(check_baseline=True)  # local Docker
+finally:
+    env.provider.close()
+```
+
+With a policy, both paths use `env.rollout_groups(policy, env.tasks, group_size=8)`. For sandbox training, select a task directory or suite in a fork's `environment` field and remove `dataset`. Use a training loop that supports tool turns. Run `grad envs verify PATH` for structure and add `--oracle --check-baseline` for execution.
+
+### What the agent sees
+
+The policy sees prompts, messages and tool observations. The verifier gets the reference answer and private metadata. The synthetic policy used by `--check` deliberately reads references to manufacture correct and incorrect answers. Never use its reward to judge a model.
+
+For stateful tasks, put a fixture ID or immutable snapshot reference in `seed`. Trusted setup restores it to a new workspace for every attempt. Keep the handle across turns. Grade before teardown and clean up partial setup failures. See [the notebook](memory/environment.py) and [the database task](../benchmarks/repair-suite/tasks/analytics/). Sharing an image is fine. Sharing a writable volume, host checkout or database breaks isolation.
+
+Arbitrary local Python can read your files. Review code and Docker contexts before execution. Use only public inputs in the agent image. Keep the checkout, tests, solutions, reference data and credentials off agent mounts. Harbor uploads tests after the last turn. In-container grading assumes the agent has stopped and code under test is trusted. Use an isolated external verifier for adversarial workloads.
 
 ## Using your own codebase
 
@@ -68,30 +86,20 @@ uvx --from harbor==0.30.0 harbor run -p benchmarks/repair-suite/tasks/analytics 
 
 Both rewards should be one. The fixture uses disposable databases on an internal Docker network with no published ports. Use only synthetic data. This tests workspace isolation and grading with a known patch. To measure a coding agent, run the same tasks with that agent and keep its traces.
 
-## Start with your own answers
+## Export a portable task
 
-In a paper fork, make a new folder containing just a JSONL file. Each row needs a prompt and an answer string. The scaffold shares one editable Python scorer between Grad training and the Harbor verifier.
-
-```sh
-mkdir -p environments/colours
-echo '{"prompt":"What colour is a ripe lemon?","answer":"yellow"}' > environments/colours/tasks.jsonl
-uv run pack_harbor.py --init environments/colours
-grad envs verify environments/colours --oracle --check-baseline
-```
-
-In an OpenFrontier clone use `papers/_shared/pack_harbor.py`. Edit `tests/score.py` to change the answer check. Point a compatible paper’s `environment` at `"colours"` and run `grad train --plan`. One question is enough to check the package. Training with relative rewards needs questions the model sometimes gets right.
-
-## Change the data
-
-Edit `tasks.jsonl` for training. Before sharing an updated Harbor package, regenerate its public inputs, hidden answer key and reference submission. Review the files for private data. Anyone with the repository can read the keys.
+In this repository, edit [the math dataset](../datasets/math-reasoning/train.jsonl). To publish a new **standalone Harbor sample**, regenerate the snapshot. CI checks the snapshot for drift.
 
 ```sh
-uv run papers/_shared/pack_harbor.py environments/math-reasoning
-uv run papers/_shared/pack_harbor.py --check environments/math-reasoning
-uv run tests/test_harbor.py
+python3 environments/pack_harbor.py environments/math-reasoning
+python3 environments/pack_harbor.py --check environments/math-reasoning
 ```
 
-Inside a paper fork the helper is `pack_harbor.py`. Inside a standalone environment pull run `uv run pack_harbor.py .`. Keep the list of public fields in `task.toml` small. Edit the instruction and verifier when the answer format changes. Only the files under `environment/` go into the agent image. Check the oracle again after editing the task.
+The generated files are `tasks.jsonl`, `environment/inputs.json`, `tests/expected.json` and `solution/answers.json`. Only fields explicitly listed in `task.toml` enter the build context. These files are readable by anyone with the repository. Never export private data here.
+
+The math adapter scores a free-form answer with math equivalence, including boxed numbers. The standalone verifier expects an ordered JSON array of final strings and checks trimmed equality. For example, `391` is correct on both paths, while `\boxed{391}` only works in Python. Report the two protocols separately.
+
+An independent environment pull takes its snapshot with it. To change that standalone copy, edit its `tasks.jsonl` and run `python3 pack_harbor.py .` there. For a new task, create a directory containing only `tasks.jsonl` and use `python3 environments/pack_harbor.py --init PATH` from the clone. The scaffold shares an editable exact-match scorer between Python and Harbor.
 
 ## Catalog
 

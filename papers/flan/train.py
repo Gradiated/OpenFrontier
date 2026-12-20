@@ -1,7 +1,4 @@
-if __package__:
-    from .training import supervise
-else:
-    from training import supervise
+from grad.training import supervise
 
 
 def examples(t):
@@ -14,6 +11,6 @@ def train(trainer, tasks, *, steps=4):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

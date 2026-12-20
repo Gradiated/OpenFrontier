@@ -4,6 +4,10 @@ A benchmark answers a question about a model or agent. Can it solve held-out mat
 
 A single task can belong to multiple [datasets](https://docs.harborframework.com/datasets/create-a-dataset). For example, a fast check on every commit might use ten tasks from a longer nightly suite. Both can point to the same tasks. A paper can train on [math reasoning](../environments/math-reasoning/) and evaluate on both [MATH500](math500/) and [GSM8K](gsm8k/). Keep held-out examples out of training.
 
+Direct benchmarks keep the source repository, configuration, commit, split, score name and validator in the same file as sampling settings. The sampler checks imported source metadata before allocating a model. Choose a supported validator in that file. [Read the grading code](https://github.com/Gradiated/grad/blob/4392b6fa2dc4c8c47304b1e47aadccf5db576d1e/cli/src/commands/benchmark.py) or edit [score.py](score.py) for the Harbor export. Grad never imports a downloaded Python grader during planning.
+
+Keep IFEval and AIME held out even though their publishers call the split `train`. Use a dedicated evaluation dataset, pin its Grad version and check for overlap when bringing your own training data. A source pin cannot detect questions manually copied between datasets.
+
 ## Try MATH500
 
 **For a paper comparison**, follow the [direct-answer protocol](math500/). Grad sends one prompt per question with no shell access. Each folder's `benchmark.toml` sets the sampling parameters for `grad eval`.
@@ -23,7 +27,7 @@ Report the two protocols separately. A shell agent can use Python to solve a pro
 
 ## What to pin
 
-- **Examples.** [sources.json](sources.json) identifies the upstream repository, revision, configuration, split and validator. [records.py](records.py) formats questions and references using the [Grad import rules](https://github.com/Gradiated/grad/blob/726c109015eeff7443e5994217ec1781bbe3e7c2/server/trainer/grad_trainer/benchmarks.py).
+- **Examples.** Each [benchmark.toml](gsm8k/benchmark.toml) identifies the upstream repository, revision, configuration, split and validator. [records.py](records.py) formats questions and references using the [Grad import rules](https://github.com/Gradiated/grad/blob/726c109015eeff7443e5994217ec1781bbe3e7c2/server/trainer/grad_trainer/benchmarks.py).
 - **Scoring.** [score.py](score.py) grades one answer. A missing or empty submission earns zero. Harbor [averages rewards](https://docs.harborframework.com/datasets/metrics) across tasks. For IFEval we first compute the fraction of constraints met per prompt. Report that separately from strict accuracy.
 - **Run settings.** When sharing a result, include the manifest, agent and model revisions, tool access, sampling settings, attempts, limits and failure count. Mark any subset as a sample. Save the per-task outputs so someone else can check the score.
 
@@ -47,7 +51,7 @@ Report the two protocols separately. A shell agent can use Python to solve a pro
 
 ## Agent benchmarks
 
-For an agent, each benchmark supplies a `tasks/` directory of Harbor tasks. The `harbor_max_turns` field in `benchmark.toml` selects Grad’s bash agent. `grad eval --benchmark NAME --models "$MODEL" --plan` inspects the local files without starting a model or Docker. Review the build contexts and tests first. `--wait` runs the workspaces locally and sends prompts, trajectories and scores to the selected Grad workspace. The sampler budget covers model use only.
+For an agent, each benchmark supplies a `tasks/` directory of Harbor tasks. The protocol declares `interaction = "harbor"`, a turn limit and mean aggregation. Grad defaults to bash tools. `grad eval --benchmark NAME --models "$MODEL" --plan` inspects the local files without starting a model or Docker. Review the build contexts and tests first. `--wait` runs the workspaces locally and sends prompts, trajectories and scores to the selected Grad workspace. The sampler budget covers model use only.
 
 - [Two-hop lookup](two-hop/) and [repository repairs](repair-suite/) include two held-out tasks each.
 - [HotpotQA](hotpotqa/) and [SWE-bench Verified](swe-bench-verified/) download the pinned data when you run their `prepare.py` files.

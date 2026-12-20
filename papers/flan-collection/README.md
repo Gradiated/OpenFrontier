@@ -36,7 +36,7 @@ Open [train.py](train.py) to change the method and [paper.toml](paper.toml) to s
 To try real training data, inspect [the pinned databricks/databricks-dolly-15k split](https://huggingface.co/datasets/databricks/databricks-dolly-15k/tree/bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a) and its terms. Prepare a small sample from `train`. Review `train.jsonl` before replacing [train.jsonl](../../datasets/instructions/train.jsonl).
 
 ```sh
-uv run prepare.py dolly --limit 128
+uv run runtime/prepare.py dolly --limit 128
 cp -i train.jsonl datasets/instructions/train.jsonl
 grad train --plan
 ```

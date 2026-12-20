@@ -1,5 +1,6 @@
 name = "swe-rl"
 model = "qwen/qwen3.5-2b"
+dataset = "code-edits"
 environment = "code-edits"
 benchmarks = ["ifeval"]
 variants = ["exact", "similarity"]

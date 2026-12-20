@@ -1,5 +1,6 @@
 name = "ragen"
 model = "qwen/qwen3.5-2b"
+dataset = "line-world"
 environment = "line-world"
 benchmarks = []
 variants = ["ragen"]

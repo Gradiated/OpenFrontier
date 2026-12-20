@@ -6,8 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from paper_runtime import invoke, parameters, records, verify_sources
-from training import Sampling
+from runtime.driver import invoke, parameters, records, verify_sources
+from grad.training import Sampling
 
 
 class CompositionTests(unittest.TestCase):

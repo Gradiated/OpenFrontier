@@ -33,6 +33,6 @@ grad papers fork memory-r1 && cd memory-r1
 grad train --plan
 ```
 
-Open [train.py](train.py) to change the method. Start with the synthetic [memory tasks](../../environments/memory/tasks.jsonl) and replace them before drawing conclusions. The example uses Qwen3.5-2B and a short training budget. It does not reproduce the published scores.
+Open [train.py](train.py) to change the method. Start with the synthetic [memory tasks](../../datasets/memory/train.jsonl) and replace them before drawing conclusions. The example uses Qwen3.5-2B and a short training budget. It does not reproduce the published scores.
 
 Install [uv](https://docs.astral.sh/uv/) for the offline check. To run from Python with the fork’s dependencies, use `uv run --with-requirements requirements.txt python train.py --check`. Review the budget in [paper.toml](paper.toml). For Cloud, run `grad login` once, then `grad train`. For a local GPU use `grad local up -d`, `grad train --local --plan` and `grad train --local`.

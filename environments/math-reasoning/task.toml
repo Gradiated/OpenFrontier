@@ -5,6 +5,7 @@ name = "gradiated/math-reasoning"
 
 [metadata.openfrontier]
 runtime = "python"
+adapter = "environment.py"
 inputs = ["prompt"]
 
 [environment]

@@ -1,7 +1,4 @@
-if __package__:
-    from .training import answer_scores, chat, supervise
-else:
-    from training import answer_scores, chat, supervise
+from grad.training import answer_scores, chat, supervise
 
 
 def gain(trainer, env, t):
@@ -27,6 +24,6 @@ def train(trainer, tasks, *, env, steps=4, threshold=0.0):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

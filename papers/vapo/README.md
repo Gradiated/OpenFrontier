@@ -32,7 +32,7 @@ Install [uv](https://docs.astral.sh/uv/) for the isolated Python driver. Forking
 grad papers fork vapo && cd vapo && grad train --plan
 ```
 
-Read [train.py](train.py) and [paper.toml](paper.toml) before training. The [math environment](../../environments/math-reasoning/) includes 16 example questions. Replace its [tasks.jsonl](../../environments/math-reasoning/tasks.jsonl) with your own training data for a meaningful comparison.
+Read [train.py](train.py) and [paper.toml](paper.toml) before training. Edit the 16 example questions in [train.jsonl](../../datasets/math-reasoning/train.jsonl). The [math scorer](../../environments/math-reasoning/environment.py) works with any file of prompt and answer pairs.
 
 **Grad Cloud.** Run `grad login` once. Training and evaluation share that login. Review the budget and run `grad train`. Keep your terminal open while the driver runs.
 

@@ -1,7 +1,7 @@
 """What does preference tuning add after instruction tuning?"""
 
 import torch.nn.functional as F
-from training import preferences, supervise
+from grad.training import preferences, supervise
 
 CHECK_STEPS = 2
 
@@ -24,6 +24,6 @@ def train(trainer, tasks, *, steps=4, enabled=True):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

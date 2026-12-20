@@ -59,13 +59,23 @@ Install [uv](https://docs.astral.sh/uv/) for the isolated Python driver. Forking
 grad papers fork dr-grpo && cd dr-grpo && grad train --plan
 ```
 
-Read [train.py](train.py) and [paper.toml](paper.toml) before training. The [math environment](../../environments/math-reasoning/) includes 16 example questions. Replace its [tasks.jsonl](../../environments/math-reasoning/tasks.jsonl) with your own training data for a meaningful comparison.
+Read [train.py](train.py) and [paper.toml](paper.toml) before training. Edit the 16 example questions in [train.jsonl](../../datasets/math-reasoning/train.jsonl). The [math scorer](../../environments/math-reasoning/environment.py) works with any file of prompt and answer pairs.
 
-After changing a variant in [experiments.py](experiments.py), preview the arguments each run will pass to `train()`. This runs your local Python code and catches missing names or invalid arguments before you spend anything.
+### Try a change for free
+
+These scripts use synthetic responses with `--check`. The two-run comparison checks the endpoints. The four-run ablation also isolates each change. The last script gives both methods 1,024 tokens.
 
 ```sh
-uv run --with-requirements requirements.txt python train.py --experiment ablation --plan
+uv run --with-requirements requirements.txt python train.py --check
+uv run --with-requirements requirements.txt python ablation.py --check
+uv run --with-requirements requirements.txt python long_answers.py --check
 ```
+
+Change one row in `datasets/math-reasoning/train.jsonl` to `{"prompt":"What is 19 times 6?","answer":"114"}`. Set `group_size = 8` in `paper.toml` and rerun the first command. Compare the dataset hash and the sampling settings printed at the end. The synthetic policy knows the references. Its rewards test the wiring and tell you nothing about model quality.
+
+To compare another training split, put it in `datasets/mine/train.jsonl` and set `dataset = "mine"`. Keep the math environment unchanged. No export or Docker build is involved.
+
+Read [ablation.py](ablation.py) or [long_answers.py](long_answers.py) to write a new comparison. Pass a dictionary of labels and keyword arguments to `run(train, runs=...)`. No registration step is needed. A Python `--plan` executes local imports and binds arguments. Only `grad train --plan` is a static preview.
 
 **Grad Cloud.** Run `grad login` once. Training and evaluation share that login. Review the budget and run `grad train`. Keep your terminal open while the driver runs.
 

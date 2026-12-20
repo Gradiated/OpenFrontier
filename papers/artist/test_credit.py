@@ -4,7 +4,7 @@ import unittest
 
 import grad
 from train import last_turn
-from training import group_ppo
+from grad.training import group_ppo
 
 
 def segment(*turns):

@@ -1,9 +1,6 @@
 import grad
 
-if __package__:
-    from .training import DEFAULT_SAMPLING, distill
-else:
-    from training import DEFAULT_SAMPLING, distill
+from grad.training import DEFAULT_SAMPLING, distill
 
 
 def train(trainer, tasks, *, steps=4, sampling=DEFAULT_SAMPLING):
@@ -16,6 +13,6 @@ def train(trainer, tasks, *, steps=4, sampling=DEFAULT_SAMPLING):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

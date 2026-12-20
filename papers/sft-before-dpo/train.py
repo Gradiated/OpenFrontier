@@ -1,7 +1,7 @@
 """Is the first supervised step worth its budget?"""
 
 import torch.nn.functional as F
-from training import PairLoss, chat, task_batch, update
+from grad.training import PairLoss, chat, task_batch, update
 
 CHECK_STEPS = 2
 
@@ -31,6 +31,6 @@ def train(trainer, tasks, *, steps=4, enabled=True):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

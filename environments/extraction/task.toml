@@ -5,6 +5,7 @@ name = "gradiated/extraction"
 
 [metadata.openfrontier]
 runtime = "python"
+adapter = "environment.py"
 inputs = ["prompt", "schema"]
 
 [environment]

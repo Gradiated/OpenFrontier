@@ -1,5 +1,6 @@
 name = "dr-grpo"
 model = "qwen/qwen3.5-2b"
+dataset = "math-reasoning"
 environment = "math-reasoning"
 benchmarks = ["math500", "gsm8k"]
 variants = ["grpo", "dr-grpo"]  # Also available: fixed-length, center-only

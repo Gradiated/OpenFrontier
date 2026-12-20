@@ -1,9 +1,6 @@
 import grad
 
-if __package__:
-    from .training import DEFAULT_SAMPLING, chat, task_batch, update
-else:
-    from training import DEFAULT_SAMPLING, chat, task_batch, update
+from grad.training import DEFAULT_SAMPLING, chat, task_batch, update
 
 
 def value(trainer, env, t, prefix, sampling, seed):
@@ -53,6 +50,6 @@ def train(trainer, tasks, *, env, steps=4, sampling=DEFAULT_SAMPLING):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

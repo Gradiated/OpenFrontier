@@ -1,5 +1,6 @@
 name = "rlhf-diversity"
 model = "qwen/qwen3.5-2b"
+dataset = "preferences"
 environment = "preferences"
 benchmarks = ["ifeval"]
 variants = ["sft", "dpo"]

@@ -1,5 +1,6 @@
 name = "drpo-length"
 model = "qwen/qwen3.5-2b"
+dataset = "math-reasoning"
 environment = "math-reasoning"
 benchmarks = ["gsm8k", "math500"]
 variants = ["centered", "decoupled"]

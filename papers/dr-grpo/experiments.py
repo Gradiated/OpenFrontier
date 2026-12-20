@@ -9,9 +9,9 @@ variants = {
 
 
 def group_sizes():
-    from paper_runtime import run
+    from runtime import run
     from train import train
-    from training import Sampling
+    from grad.training import Sampling
 
     return run(
         train,

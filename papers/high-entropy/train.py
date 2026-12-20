@@ -3,10 +3,7 @@ from math import ceil, log
 
 import grad
 
-if __package__:
-    from .training import DEFAULT_SAMPLING, rl
-else:
-    from training import DEFAULT_SAMPLING, rl
+from grad.training import DEFAULT_SAMPLING, rl
 
 
 def objective(groups):
@@ -36,6 +33,6 @@ def train(trainer, tasks, *, env, steps=4, sampling=DEFAULT_SAMPLING):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

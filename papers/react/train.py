@@ -1,7 +1,7 @@
 """Fit the same successful tool calls, with or without their explanations."""
 
 import grad
-from training import task_batch, update
+from grad.training import task_batch, update
 
 
 def example(task, *, explain, last_only):
@@ -32,6 +32,6 @@ def train(trainer, tasks, *, steps=4, explain=True, last_only=False):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

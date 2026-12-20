@@ -2,7 +2,7 @@
 
 from dataclasses import replace
 
-from training import answer_scores, chat, supervise
+from grad.training import answer_scores, chat, supervise
 
 
 def train(trainer, tasks, *, steps=4, enabled=True):
@@ -36,6 +36,6 @@ def train(trainer, tasks, *, steps=4, enabled=True):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

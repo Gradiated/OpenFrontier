@@ -36,7 +36,7 @@ Open [train.py](train.py) to change the method and [paper.toml](paper.toml) to s
 To try real training data, inspect [the pinned HuggingFaceH4/ultrafeedback_binarized split](https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized/tree/3949bf5f8c17c394422ccfab0c31ea9c20bdeb85) and its terms. Prepare a small sample from `train_prefs`. Review `train.jsonl` before replacing [train.jsonl](../../datasets/preferences/train.jsonl).
 
 ```sh
-uv run prepare.py ultrafeedback --limit 128
+uv run runtime/prepare.py ultrafeedback --limit 128
 cp -i train.jsonl datasets/preferences/train.jsonl
 grad train --plan
 ```

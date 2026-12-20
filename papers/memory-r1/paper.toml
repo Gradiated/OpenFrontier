@@ -1,5 +1,6 @@
 name = "memory-r1"
 model = "qwen/qwen3.5-2b"
+dataset = "memory"
 environment = "memory"
 benchmarks = []
 variants = ["memory-r1"]

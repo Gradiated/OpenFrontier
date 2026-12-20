@@ -2,10 +2,7 @@ import grad
 import torch
 import torch.nn.functional as F
 
-if __package__:
-    from .training import chat, task_batch, update
-else:
-    from training import chat, task_batch, update
+from grad.training import chat, task_batch, update
 
 
 class Gate(grad.losses.CustomLoss):
@@ -42,6 +39,6 @@ def train(trainer, tasks, *, steps=4):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

@@ -1,5 +1,15 @@
+interaction = "direct"
+aggregation = "mean"
 dataset = "openbookqa"
 samples = 1
 temperature = 0.0
 max_tokens = 64
 sampler_max_cost_usd = 2.0
+
+[source]
+repo = "allenai/openbookqa"
+config = "main"
+split = "test"
+revision = "388097ea7776314e93a529163e0fea805b8a6454"
+score = "openbookqa_answer"
+validator = "choice"

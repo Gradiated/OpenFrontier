@@ -1,5 +1,6 @@
 name = "deepscaler"
 model = "qwen/qwen3.5-2b"
+dataset = "math-reasoning"
 environment = "math-reasoning"
 benchmarks = ["math500", "aime24", "aime25"]
 variants = ["fixed", "progressive"]

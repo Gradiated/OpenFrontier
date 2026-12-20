@@ -1,9 +1,6 @@
 import grad
 
-if __package__:
-    from .training import DEFAULT_SAMPLING, normalized_ppo, rl, supervise
-else:
-    from training import DEFAULT_SAMPLING, normalized_ppo, rl, supervise
+from grad.training import DEFAULT_SAMPLING, normalized_ppo, rl, supervise
 
 
 def objective(groups):
@@ -29,6 +26,6 @@ def train(trainer, tasks, *, steps=4, env, sampling=DEFAULT_SAMPLING, supervised
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)

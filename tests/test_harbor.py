@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["grad-sdk==0.7.0", "harbor==0.30.0", "tomli==2.4.0"]
+# dependencies = ["grad-sdk @ git+https://github.com/Gradiated/grad.git@4392b6fa2dc4c8c47304b1e47aadccf5db576d1e#subdirectory=sdks/python", "harbor==0.30.0", "tomli==2.4.0"]
 # ///
 """Check task portability and keep the laptop path independent of Docker."""
 
@@ -22,10 +22,11 @@ from harbor.publisher.packager import Packager
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "papers" / "_shared"))
 sys.path.insert(0, str(ROOT / "benchmarks"))
+sys.path.insert(0, str(ROOT / "environments"))
 
 from build import SOURCES, build
 from pack_harbor import initialize, pack
-from paper_runtime import load_environment
+from runtime.driver import load_environment
 from records import TRANSFORMS
 from score import GRADERS, score
 
@@ -67,6 +68,8 @@ class HarborTests(unittest.TestCase):
             )
             env, rows = load_environment(folder)
             self.assertIsInstance(env, grad.HarborEnvironment)
+            with self.assertRaisesRegex(ValueError, "supply their own"):
+                load_environment(folder, Path("datasets/math-reasoning/train.jsonl"))
             self.assertEqual(rows[0].prompt, (folder / "instruction.md").read_text())
             (folder / "tests/.dockerignore").write_text("bad[z-a].txt")
             with self.assertRaisesRegex(ValueError, "Cannot parse .*dockerignore"):
@@ -196,6 +199,16 @@ class BenchmarkTests(unittest.TestCase):
             manifest = DatasetManifest.from_toml_file(out / "dataset.toml")
             self.assertIn("sample-1", manifest.dataset.name)
             (ref,) = manifest.tasks
+            (loaded,) = grad.load_harbor(out / "dataset.toml")
+            self.assertEqual(loaded.path, out / ref.short_name)
+            shutil.copytree(loaded.path, out / "unlisted")
+            self.assertEqual(len(grad.load_harbor(out)), 1)
+            instruction = loaded.path / "instruction.md"
+            saved = instruction.read_bytes()
+            instruction.write_text("changed")
+            with self.assertRaisesRegex(Exception, "digest mismatch"):
+                grad.load_harbor(out / "dataset.toml")
+            instruction.write_bytes(saved)
             folder = out / ref.short_name
             task = Task(folder)
             self.assertEqual(task.name, ref.name)

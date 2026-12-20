@@ -1,9 +1,6 @@
 import torch
 
-if __package__:
-    from .training import PairLoss, chat, task_batch, update
-else:
-    from training import PairLoss, chat, task_batch, update
+from grad.training import PairLoss, chat, task_batch, update
 
 
 class ConstrainedLoss(PairLoss):
@@ -37,6 +34,6 @@ def train(trainer, tasks, *, steps=4, limit=0.2):
 
 
 if __name__ == "__main__":
-    from paper_runtime import run
+    from runtime import run
 
     run(train)
