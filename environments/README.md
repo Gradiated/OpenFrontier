@@ -16,7 +16,7 @@ If local tasks share a Docker build, link the whole `environment/` directory so 
 
 ## Local Compose tasks
 
-Define the primary service in the top-level `services` mapping. The Harbor provider checks that service before starting Docker. You can use `include` for supporting services and `extends.file` for shared defaults. Both files need to live inside the project.
+Define the primary service in the top-level `services` mapping. The Harbor provider checks that service before starting Docker. You can use `include` for supporting services and `extends.file` for shared defaults. Keep both manifests inside the project. An included service can use a sibling directory such as `project_directory: ../worker` if it stays inside the task suite.
 
 Compose runs on the machine that starts the task, even with a cloud trainer. For paths like `env_file: ${SETTINGS_FILE:-settings.env}`, Grad checks `[environment.env]` in `task.toml` first, then your shell, then the project’s `.env`. The plan lists the variables it used. Keep private values out of the repository.
 
