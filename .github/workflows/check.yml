@@ -18,9 +18,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - run: python3 -m pip install uv==0.11.28
-      - run: uv run verify.py all
-      - name: Validate Harbor packages, empty workspaces and reference solutions
+      - run: python3 -m unittest discover -s tests -p test_ci_checks.py
+      - name: Verify catalog and affected papers
         env:
-          CHECK_DOCKER: "1"
-        run: uv run tests/test_harbor.py
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 ci_checks.py
