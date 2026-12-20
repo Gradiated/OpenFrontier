@@ -11,7 +11,7 @@ import re
 import math
 import sys
 import time
-from contextlib import ExitStack
+from contextlib import ExitStack, nullcontext
 from dataclasses import asdict, is_dataclass
 from pathlib import Path
 from urllib.parse import urlparse
@@ -184,6 +184,7 @@ def run(train, **options):
     parser = argparse.ArgumentParser()
     parser.add_argument("--local", action="store_true")
     parser.add_argument("--model")
+    parser.add_argument("--from", dest="from_run", metavar="RUN@STEP")
     parser.add_argument("--max-steps", type=int, dest="steps")
     parser.add_argument("--max-cost-usd", type=float)
     action = parser.add_mutually_exclusive_group()
@@ -230,6 +231,7 @@ def compare(
     local=False,
     check=False,
     preview=False,
+    from_run=None,
 ):
     """Bind the requested calls and use Grad trainers only for a real comparison."""
     if not runs or not model or not (dataset or environment):
@@ -271,17 +273,42 @@ def compare(
         seed=seed,
         max_cost_usd=max_cost_usd,
     )
+    from runtime.launch import branch, select
+
+    parent = branch()
+    if from_run:
+        if parent:
+            raise ValueError(
+                "This checkout already specifies a checkpoint. Start from a base checkout."
+            )
+        from grad.project import checkpoint
+
+        parent = checkpoint(from_run)
+    if parent:
+        runs = select(runs, config, parent)
     plan = dict(
         settings=config,
         target="local" if local else "cloud",
         script=Path(sys.argv[0]).name,
         input_sha256=sources(dataset, environment),
     )
+    if name == "dr-grpo":
+        row_digest = plan["input_sha256"][f"datasets/{dataset}/train.jsonl"]
+        if parent and parent["settings"].get("rows_sha256", row_digest) != row_digest:
+            raise ValueError(
+                "Changed training rows. Start a base fork to change the data order."
+            )
+        config["rows_sha256"] = row_digest
+    if parent:
+        plan["parent"] = {
+            k: parent[k] for k in ("parent_id", "step", "cursor", "checkpoint_id")
+        }
+        plan["remaining_steps"] = config["steps"] - parent["step"]
     if local and teacher:
         plan["local_teacher"] = {"qwen/qwen3.5-4b": "Qwen/Qwen3.5-4B"}.get(
             teacher, teacher
         )
-    return execute(train, plan, runs, check=check, preview=preview)
+    return execute(train, plan, runs, check=check, preview=preview, parent=parent)
 
 
 def verify_sources(plan):
@@ -307,7 +334,7 @@ def verify_sources(plan):
             )
 
 
-def execute(train, plan, runs=None, *, check=False, preview=False):
+def execute(train, plan, runs=None, *, check=False, preview=False, parent=None):
     config = plan["settings"]
     calls = parameters(train, config, runs)
     plan["parameters"] = {
@@ -356,6 +383,8 @@ def execute(train, plan, runs=None, *, check=False, preview=False):
     sessions = len(config["variants"]) + int(bool(config["teacher"]) and not local)
     cap = config["max_cost_usd"] / sessions
     outputs = {}
+    if Path(".grad").is_symlink() or Path(".grad/runs").is_symlink():
+        raise ValueError("Expected local Grad state")
     folder = Path(".grad/runs") / f"{config['name']}-{time.time_ns()}"
     folder.mkdir(parents=True)
     (folder / "plan.json").write_text(json.dumps(plan, indent=2))
@@ -377,6 +406,10 @@ def execute(train, plan, runs=None, *, check=False, preview=False):
                 "Local training needs a loopback profile. Run grad local up -d first."
             )
         workspace_id = client.whoami().workspace_id
+        from runtime.launch import prepare
+
+        project, launch, grant = prepare(client, plan, parent, workspace_id)
+        verify_sources(plan)
         teacher = None
         if local and config["teacher"]:
             teacher = LocalTeacher(plan["local_teacher"])
@@ -391,8 +424,15 @@ def execute(train, plan, runs=None, *, check=False, preview=False):
             name = (
                 variant if config["name"] == variant else f"{config['name']}-{variant}"
             )
-            with client.trainers.create(
-                model=config["model"],
+            open_session = client.trainers.resume if parent else client.trainers.create
+            with open_session(
+                grant["checkpoint_id"] if parent else config["model"],
+                project_id=project,
+                launch={
+                    **launch,
+                    "variant": variant,
+                    "parameters": plan["parameters"][variant],
+                },
                 name=name,
                 total_steps=config["steps"],
                 max_cost_usd=cap,
@@ -402,7 +442,23 @@ def execute(train, plan, runs=None, *, check=False, preview=False):
                     print(trainer.console_url, file=sys.stderr)
                 trainer.wait_ready(timeout_s=600)
                 print("Trainer ready. Sampling answers…", file=sys.stderr)
-                invoke(train, trainer, tasks, calls[variant], env, teacher)
+                if parent:
+                    if (
+                        trainer.step != parent["step"]
+                        or trainer.model != config["model"]
+                    ):
+                        raise ValueError("Restored step or model mismatch")
+                    calls[variant]["cursor"] = parent["cursor"]
+                    calls[variant]["start"] = parent["step"]
+                view = (
+                    grad.training.branch_curve(
+                        parent["metrics"], step=parent["step"], total=config["steps"]
+                    )
+                    if parent
+                    else nullcontext()
+                )
+                with view:
+                    invoke(train, trainer, tasks, calls[variant], env, teacher)
                 artifact = trainer.export(name=name).result().ref
                 outputs[variant] = {
                     "trainer": trainer.id,
@@ -411,12 +467,27 @@ def execute(train, plan, runs=None, *, check=False, preview=False):
                 }
                 (folder / "results.json").write_text(json.dumps(outputs, indent=2))
                 print(f"Exported {artifact}", file=sys.stderr)
+        if parent:
+            child_id = outputs[parent["variant"]]["trainer"]
+            [record] = client.projects.runs(project, run_id=child_id)
+            if (
+                record["parent_id"] != parent["parent_id"]
+                or record["parent_step"] != parent["step"]
+            ):
+                raise ValueError(
+                    "Parent lineage does not match the selected checkpoint"
+                )
+            grant["final_artifact"] = record.get("parent_artifact")
     # Promote only complete comparisons. A failed export leaves the last one usable.
     latest = {
         "script": plan["script"],
         "workspace_id": workspace_id,
         "base_url": client.base_url,
         "models": [output["artifact"] for output in outputs.values()],
+        "project_id": project,
+        "child": outputs[parent["variant"]]["trainer"] if parent else None,
+        "parent": parent["parent_id"] if parent else None,
+        "parent_artifact": grant.get("final_artifact"),
         "path": str(folder),
     }
     marker = folder / "latest.json"

@@ -85,6 +85,26 @@ Read [ablation.py](ablation.py) or [long_answers.py](long_answers.py) to write a
 
 **Local GPU.** Run `grad local up -d`, then `grad run train.py --local --plan` and `grad run train.py --local`. Both targets use the interactive Trainer. The driver writes run IDs and exported artifact references to `.grad/runs/`.
 
+## Branch from an update
+
+The default is four updates. For a longer run, inspect the configuration with
+`grad run train.py --max-steps 100 --plan`. Remove `--plan` only when ready
+to pay for training. The cap still applies and can stop a run early.
+The driver saves completed updates 2, 32 and the final step when reached.
+Skipped tied batches advance the data cursor without advancing the optimizer.
+
+Use `grad runs list` to find the trainer ID. In a different directory,
+`grad fork PROJECT --run TRAINER_ID --step 32` prepares a new checkout.
+Only the selected variant runs. Change `group_size=4` to `group_size=8`
+and inspect `grad run train.py --plan`. A target of 100 leaves 68 updates.
+The driver keeps the model, task order, seed and token budget of the parent.
+For different training rows start from base weights.
+
+With a trusted portable record, use `grad run train.py --from baseline@32 --local`
+against a compatible local backend. For a parent comparison the original
+final adapter must be available as well. A synthetic check exercises one
+update with fixture answers and never restores model state.
+
 ## Benchmarks
 
 Import [MATH500](../../benchmarks/math500/) once per workspace. Preview the exact checkpoints from your last successful training run, then compare them on the same eight questions.

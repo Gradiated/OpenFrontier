@@ -23,13 +23,18 @@ def train(
     *,
     env,
     steps=4,
+    start=0,
+    cursor=0,
     sampling=DEFAULT_SAMPLING,
     standardize=False,
     fixed_length=True,
 ):
-    updates = 0
-    for step in range(steps):
-        groups = rollouts(trainer, env, tasks, sampling, step)
+    from runtime.launch import checkpoint
+
+    # A tied batch advances the task cursor without consuming an optimizer step.
+    updates = start
+    for index in range(cursor, cursor + 4 * (steps - start)):
+        groups = rollouts(trainer, env, tasks, sampling, index)
         lengths = {}
         for reward, label in [(1, "correct_tokens"), (0, "incorrect_tokens")]:
             sizes = [
@@ -51,8 +56,13 @@ def train(
                 trainer, batch, loss, "rl", reward=grad.mean_reward(groups), **lengths
             )
             updates += 1
-    if not updates:
-        raise ValueError("No mixed rewards. Check your tasks or increase max_tokens.")
+            checkpoint(trainer, index + 1, steps)
+            if updates == steps:
+                return
+    if updates < steps:
+        raise ValueError(
+            "Too few mixed rewards. Check your tasks or increase max_tokens."
+        )
 
 
 def main(runs=None, *, max_tokens=256):

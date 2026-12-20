@@ -97,6 +97,11 @@ def run(build, *, source, max_cost_usd):
         action="store_true",
         help="Use the last complete comparison in this directory",
     )
+    parser.add_argument(
+        "--compare-parent",
+        action="store_true",
+        help="Include the original final export with the latest child",
+    )
     parser.add_argument("--limit", type=int)
     parser.add_argument("--local", action="store_true")
     parser.add_argument("--max-cost-usd", type=float, default=max_cost_usd)
@@ -110,6 +115,8 @@ def run(build, *, source, max_cost_usd):
         parser.error("Use a limit between 1 and 100000")
     if not math.isfinite(args.max_cost_usd) or args.max_cost_usd <= 0:
         parser.error("Use a positive finite sampler budget")
+    if args.compare_parent and not args.latest:
+        parser.error("--compare-parent requires --latest")
     latest = None
     if args.latest:
         marker = Path(".grad/latest.json")
@@ -119,6 +126,12 @@ def run(build, *, source, max_cost_usd):
             )
         latest = json.loads(marker.read_text())
         refs = latest["models"]
+        if args.compare_parent:
+            if len(refs) != 1 or not all(
+                latest.get(k) for k in ("parent", "parent_artifact", "child")
+            ):
+                parser.error("No authorized final parent artifact for this launch")
+            refs = [latest["parent_artifact"], refs[0]]
     else:
         refs = [ref.strip() for ref in args.models.split(",")]
     if not refs or not all(refs) or len(set(refs)) != len(refs):
@@ -163,6 +176,16 @@ def run(build, *, source, max_cost_usd):
             or client.whoami().workspace_id != latest["workspace_id"]
         ):
             parser.error("This comparison belongs to another workspace or server")
+        if args.compare_parent:
+            rows = client.projects.runs(latest["project_id"], run_id=latest["child"])
+            if (
+                len(rows) != 1
+                or rows[0]["parent_id"] != latest["parent"]
+                or rows[0].get("final_artifact") != refs[1]
+                or rows[0].get("parent_artifact") != refs[0]
+            ):
+                parser.error("Parent lineage does not match the latest child")
+        print(json.dumps(plan), file=sys.stderr)
         if source:
             verify_import(client, test.dataset, test.dataset_version, source)
         models = [resolve_model(client, ref) for ref in refs]

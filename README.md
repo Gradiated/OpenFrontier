@@ -23,7 +23,7 @@
   <a href="https://gradiated.com/papers/dr-grpo/"><img src="docs/assets/demo.gif" width="75%" alt="Fork Dr. GRPO at step 32, double the group size in Python and watch the new reward curve branch from the original."></a>
 </p>
 
-OpenFrontier is a collection of **250 post-training papers** you can run and edit. [Explore the training runs](https://gradiated.com/papers/), pick a checkpoint and take the experiment in a different direction. Watch your reward curve grow alongside the original.
+OpenFrontier contains **250 editable research projects**. [Find a paper](https://gradiated.com/papers/), open its Python training loop and try a change. The demo above illustrates the workflow with simulated curves. A paper can have runnable code before anyone publishes a result.
 
 ## Quickstart
 
@@ -33,13 +33,23 @@ OpenFrontier is a collection of **250 post-training papers** you can run and edi
 
 ### 1. Pick a checkpoint
 
-Use [Grad](https://github.com/Gradiated/grad#quickstart) to see the published runs and their reward curves.
+Use a [project-aware Grad build](https://github.com/Gradiated/grad/pull/280) and [uv](https://docs.astral.sh/uv/). Start from base weights for free, even if nobody has published a checkpoint.
+
+```bash
+grad fork openfrontier/dr-grpo
+cd dr-grpo
+grad run train.py --check
+```
+
+This runs trusted Python on synthetic responses. Review downloaded code before running it.
+
+**Already have a published run?** From the directory where you want a new fork, list the available checkpoints instead.
 
 ```bash
 grad runs list openfrontier/dr-grpo
 ```
 
-Fork the Dr. GRPO run at step 32. You’ll start from the same model weights and skip the first 32 steps of training.
+For a published 100-step run named `dr-grpo` with step 32 available, the command below prepares a child with 68 updates remaining. Use an empty destination and substitute an available name and step.
 
 ```bash
 grad fork openfrontier/dr-grpo --run dr-grpo --step 32
@@ -59,17 +69,17 @@ Open [train.py](papers/dr-grpo/train.py) and double the number of answers per qu
 
 ### 3. Train your fork
 
-Sign in once with `grad login`. Running the script starts paid training in your Grad Cloud workspace.
+Sign in once with `grad login`. Running the script starts paid training in your Grad Cloud workspace. Keep your terminal open. The Python driver runs on your machine.
 
 ```bash
 grad run train.py
 ```
 
-The solid line shows the training history you share up to step 32. From there, the dotted line follows the original run while your fork trains live. Open the console link in your terminal to compare settings, inspect checkpoints or share the run.
+A base fork compares GRPO and Dr. GRPO for four updates each. A checkpoint fork continues just the selected variant. On a compatible terminal the dotted series follows the original beyond the fork. Run `grad runs compare` inside the checkpoint fork to compare the new child with its parent.
 
 ### 4. Test on unseen problems
 
-Does a higher training reward translate into more correct answers? Evaluate both final checkpoints on the same [MATH500](benchmarks/math500/) questions. Start with eight to check the workflow, then remove `--limit 8` for all 500. Evaluation is billed separately.
+For checkpoint forks, the publisher must also share the original final adapter. For a base comparison, omit `--compare-parent`. Evaluate both final checkpoints on the same [MATH500](benchmarks/math500/) questions. Start with eight to check the workflow, then remove `--limit 8` for all 500. Evaluation is billed separately.
 
 ```bash
 grad datasets import benchmark math500
@@ -78,7 +88,9 @@ grad run benchmarks/math500/benchmark.py --latest --compare-parent --limit 8 --w
 
 ## Share your experiment
 
-Open the run in the console and choose **Share**. Anyone with the link can watch the curves update and see the evaluation results. Publish the code and checkpoints to let someone else fork your run from the step they find interesting.
+In the console, open **Projects**, select runs and choose **Share**. A view link shows live curves. To offer a checkpoint, review the captured source, dataset and redistribution rights before granting access. Revocation blocks new copies. It cannot recall existing ones.
+
+For Git, use `grad runs export RUN_ID` and inspect the files in `runs/` before committing. Keep `.grad/` local. In a clone of this repository, `grad projects list` discovers every paper offline.
 
 ## Papers
 
