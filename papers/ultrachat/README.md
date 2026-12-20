@@ -36,7 +36,6 @@ Run `uv run verify.py ultrachat` from the repository root for an offline check w
 grad papers fork ultrachat
 cd ultrachat
 grad train --plan
-grad papers check
 grad train
 ```
 

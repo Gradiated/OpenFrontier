@@ -31,7 +31,7 @@ grad papers fork gpt4-instructions && cd gpt4-instructions
 grad train --plan
 ```
 
-Open [train.py](train.py) to change the method and [paper.toml](paper.toml) to set the budget. The [instructions dataset](../../datasets/instructions/) starts with synthetic examples. Install [uv](https://docs.astral.sh/uv/) and run `grad papers check` to test an update without a GPU.
+Open [train.py](train.py) to change the method and [paper.toml](paper.toml) to set the budget. The [instructions dataset](../../datasets/instructions/) starts with synthetic examples. Install [uv](https://docs.astral.sh/uv/) before training.
 
 To try real training data, inspect [the pinned vicgalle/alpaca-gpt4 split](https://huggingface.co/datasets/vicgalle/alpaca-gpt4/tree/f7e3ded725cb81e8e564e32feb12860f376f2b51) and its terms. Prepare a small sample from `train`. Review `train.jsonl` before replacing [train.jsonl](../../datasets/instructions/train.jsonl).
 

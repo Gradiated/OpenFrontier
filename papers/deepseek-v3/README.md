@@ -36,7 +36,6 @@ Run `uv run verify.py deepseek-v3` from the repository root for an offline check
 grad papers fork deepseek-v3
 cd deepseek-v3
 grad train --plan
-grad papers check
 grad train
 ```
 

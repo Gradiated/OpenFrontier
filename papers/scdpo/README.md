@@ -36,7 +36,6 @@ Run `uv run verify.py scdpo` from the repository root for an offline check with 
 grad papers fork scdpo
 cd scdpo
 grad train --plan
-grad papers check
 grad train
 ```
 

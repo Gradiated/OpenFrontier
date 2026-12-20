@@ -36,7 +36,6 @@ Run `uv run verify.py dsir` from the repository root for an offline check with s
 grad papers fork dsir
 cd dsir
 grad train --plan
-grad papers check
 grad train
 ```
 

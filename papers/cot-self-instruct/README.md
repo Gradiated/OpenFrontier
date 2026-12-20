@@ -36,7 +36,6 @@ Run `uv run verify.py cot-self-instruct` from the repository root for an offline
 grad papers fork cot-self-instruct
 cd cot-self-instruct
 grad train --plan
-grad papers check
 grad train
 ```
 

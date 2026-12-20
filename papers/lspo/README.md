@@ -36,7 +36,6 @@ Run `uv run verify.py lspo` from the repository root for an offline check with s
 grad papers fork lspo
 cd lspo
 grad train --plan
-grad papers check
 grad train
 ```
 

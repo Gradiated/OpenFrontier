@@ -36,7 +36,6 @@ Run `uv run verify.py rso` from the repository root for an offline check with sy
 grad papers fork rso
 cd rso
 grad train --plan
-grad papers check
 grad train
 ```
 

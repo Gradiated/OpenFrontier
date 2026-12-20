@@ -36,7 +36,6 @@ Run `uv run verify.py cal-dpo` from the repository root for an offline check wit
 grad papers fork cal-dpo
 cd cal-dpo
 grad train --plan
-grad papers check
 grad train
 ```
 

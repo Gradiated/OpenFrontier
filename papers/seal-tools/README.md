@@ -36,7 +36,6 @@ Run `uv run verify.py seal-tools` from the repository root for an offline check 
 grad papers fork seal-tools
 cd seal-tools
 grad train --plan
-grad papers check
 grad train
 ```
 

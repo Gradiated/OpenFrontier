@@ -36,7 +36,6 @@ Run `uv run verify.py critique-finetuning` from the repository root for an offli
 grad papers fork critique-finetuning
 cd critique-finetuning
 grad train --plan
-grad papers check
 grad train
 ```
 

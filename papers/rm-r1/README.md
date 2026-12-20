@@ -36,7 +36,6 @@ Run `uv run verify.py rm-r1` from the repository root for an offline check with 
 grad papers fork rm-r1
 cd rm-r1
 grad train --plan
-grad papers check
 grad train
 ```
 

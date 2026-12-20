@@ -36,7 +36,6 @@ Run `uv run verify.py tpo` from the repository root for an offline check with sy
 grad papers fork tpo
 cd tpo
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -36,7 +36,6 @@ Run `uv run verify.py limr` from the repository root for an offline check with s
 grad papers fork limr
 cd limr
 grad train --plan
-grad papers check
 grad train
 ```
 

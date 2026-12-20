@@ -36,7 +36,6 @@ Run `uv run verify.py light-r1` from the repository root for an offline check wi
 grad papers fork light-r1
 cd light-r1
 grad train --plan
-grad papers check
 grad train
 ```
 

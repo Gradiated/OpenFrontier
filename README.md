@@ -79,10 +79,9 @@ A paper fork is a directory you own. [Grad](https://github.com/Gradiated/grad) p
 grad papers fork dr-grpo
 cd dr-grpo
 grad train --experiment ablation --plan
-grad papers check --experiment ablation
 ```
 
-The plan shows the model, runs and total training budget. Review the code before running a check. When you're ready to train, run `grad train --experiment ablation` with a Grad SDK key, or follow the [local GPU instructions](papers/README.md#train-and-compare). Cloud training and evaluation can incur charges.
+The plan shows the model, runs and total training budget. Review the code before training. Run `grad train --experiment ablation` with a Grad SDK key, or follow the [local GPU instructions](papers/README.md#train-and-compare). Cloud training and evaluation can incur charges.
 
 | To change… | Edit |
 | --- | --- |

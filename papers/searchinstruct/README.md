@@ -36,7 +36,6 @@ Run `uv run verify.py searchinstruct` from the repository root for an offline ch
 grad papers fork searchinstruct
 cd searchinstruct
 grad train --plan
-grad papers check
 grad train
 ```
 

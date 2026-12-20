@@ -31,7 +31,6 @@ Run `uv run verify.py swe-gym` in an OpenFrontier clone to check both the defaul
 grad papers fork swe-gym
 cd swe-gym
 grad train --plan
-grad papers check
 grad train
 ```
 

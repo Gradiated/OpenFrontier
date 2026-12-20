@@ -36,7 +36,6 @@ Run `uv run verify.py long-cot` from the repository root for an offline check wi
 grad papers fork long-cot
 cd long-cot
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -36,7 +36,6 @@ Run `uv run verify.py aot` from the repository root for an offline check with sy
 grad papers fork aot
 cd aot
 grad train --plan
-grad papers check
 grad train
 ```
 

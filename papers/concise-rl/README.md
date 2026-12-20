@@ -36,7 +36,6 @@ Run `uv run verify.py concise-rl` from the repository root for an offline check 
 grad papers fork concise-rl
 cd concise-rl
 grad train --plan
-grad papers check
 grad train
 ```
 

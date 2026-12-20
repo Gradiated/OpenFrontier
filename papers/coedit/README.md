@@ -36,7 +36,6 @@ Run `uv run verify.py coedit` from the repository root for an offline check with
 grad papers fork coedit
 cd coedit
 grad train --plan
-grad papers check
 grad train
 ```
 

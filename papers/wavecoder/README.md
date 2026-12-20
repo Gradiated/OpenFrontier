@@ -36,7 +36,6 @@ Run `uv run verify.py wavecoder` from the repository root for an offline check w
 grad papers fork wavecoder
 cd wavecoder
 grad train --plan
-grad papers check
 grad train
 ```
 

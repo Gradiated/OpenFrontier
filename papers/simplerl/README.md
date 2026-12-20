@@ -36,7 +36,6 @@ Run `uv run verify.py simplerl` from the repository root for an offline check wi
 grad papers fork simplerl
 cd simplerl
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -36,7 +36,6 @@ Run `uv run verify.py repeat-cot` from the repository root for an offline check 
 grad papers fork repeat-cot
 cd repeat-cot
 grad train --plan
-grad papers check
 grad train
 ```
 

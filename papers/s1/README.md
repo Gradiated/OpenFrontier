@@ -31,7 +31,7 @@ grad papers fork s1 && cd s1
 grad train --plan
 ```
 
-Open [train.py](train.py) to change the method and [paper.toml](paper.toml) to set the budget. The [worked-math dataset](../../datasets/worked-math/) starts with synthetic examples. Install [uv](https://docs.astral.sh/uv/) and run `grad papers check` to test an update without a GPU.
+Open [train.py](train.py) to change the method and [paper.toml](paper.toml) to set the budget. The [worked-math dataset](../../datasets/worked-math/) starts with synthetic examples. Install [uv](https://docs.astral.sh/uv/) before training.
 
 To try real training data, inspect [the pinned simplescaling/s1K split](https://huggingface.co/datasets/simplescaling/s1K/tree/278d72baaa2b887a7e76a70a0ae254a5a45536e4) and its terms. Prepare a small sample from `train`. Review `train.jsonl` before replacing [train.jsonl](../../datasets/worked-math/train.jsonl).
 

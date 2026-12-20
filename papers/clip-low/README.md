@@ -36,7 +36,6 @@ Run `uv run verify.py clip-low` from the repository root for an offline check wi
 grad papers fork clip-low
 cd clip-low
 grad train --plan
-grad papers check
 grad train
 ```
 

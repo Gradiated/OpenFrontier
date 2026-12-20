@@ -36,7 +36,6 @@ Run `uv run verify.py reasoning-patterns` from the repository root for an offlin
 grad papers fork reasoning-patterns
 cd reasoning-patterns
 grad train --plan
-grad papers check
 grad train
 ```
 

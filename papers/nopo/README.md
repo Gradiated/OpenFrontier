@@ -36,7 +36,6 @@ Run `uv run verify.py nopo` from the repository root for an offline check with s
 grad papers fork nopo
 cd nopo
 grad train --plan
-grad papers check
 grad train
 ```
 

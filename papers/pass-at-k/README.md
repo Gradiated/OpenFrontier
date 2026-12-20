@@ -36,7 +36,6 @@ Run `uv run verify.py pass-at-k` from the repository root for an offline check w
 grad papers fork pass-at-k
 cd pass-at-k
 grad train --plan
-grad papers check
 grad train
 ```
 

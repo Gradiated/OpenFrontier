@@ -36,7 +36,6 @@ Run `uv run verify.py self-training-dpo` from the repository root for an offline
 grad papers fork self-training-dpo
 cd self-training-dpo
 grad train --plan
-grad papers check
 grad train
 ```
 

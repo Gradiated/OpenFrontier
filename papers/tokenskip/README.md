@@ -36,7 +36,6 @@ Run `uv run verify.py tokenskip` from the repository root for an offline check w
 grad papers fork tokenskip
 cd tokenskip
 grad train --plan
-grad papers check
 grad train
 ```
 

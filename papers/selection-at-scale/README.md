@@ -36,7 +36,6 @@ Run `uv run verify.py selection-at-scale` from the repository root for an offlin
 grad papers fork selection-at-scale
 cd selection-at-scale
 grad train --plan
-grad papers check
 grad train
 ```
 

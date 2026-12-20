@@ -36,7 +36,6 @@ Run `uv run verify.py gamma-po` from the repository root for an offline check wi
 grad papers fork gamma-po
 cd gamma-po
 grad train --plan
-grad papers check
 grad train
 ```
 

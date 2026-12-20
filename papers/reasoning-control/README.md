@@ -36,7 +36,6 @@ Run `uv run verify.py reasoning-control` from the repository root for an offline
 grad papers fork reasoning-control
 cd reasoning-control
 grad train --plan
-grad papers check
 grad train
 ```
 

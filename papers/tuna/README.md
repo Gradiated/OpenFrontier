@@ -36,7 +36,6 @@ Run `uv run verify.py tuna` from the repository root for an offline check with s
 grad papers fork tuna
 cd tuna
 grad train --plan
-grad papers check
 grad train
 ```
 

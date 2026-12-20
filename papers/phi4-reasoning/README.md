@@ -36,7 +36,6 @@ Run `uv run verify.py phi4-reasoning` from the repository root for an offline ch
 grad papers fork phi4-reasoning
 cd phi4-reasoning
 grad train --plan
-grad papers check
 grad train
 ```
 

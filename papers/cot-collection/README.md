@@ -36,7 +36,6 @@ Run `uv run verify.py cot-collection` from the repository root for an offline ch
 grad papers fork cot-collection
 cd cot-collection
 grad train --plan
-grad papers check
 grad train
 ```
 

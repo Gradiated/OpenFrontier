@@ -36,7 +36,6 @@ Run `uv run verify.py meds` from the repository root for an offline check with s
 grad papers fork meds
 cd meds
 grad train --plan
-grad papers check
 grad train
 ```
 

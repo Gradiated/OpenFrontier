@@ -36,7 +36,6 @@ Run `uv run verify.py dpo-shift` from the repository root for an offline check w
 grad papers fork dpo-shift
 cd dpo-shift
 grad train --plan
-grad papers check
 grad train
 ```
 

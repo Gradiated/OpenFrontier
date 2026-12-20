@@ -33,7 +33,6 @@ Run `uv run verify.py reinforce-plus-plus` in an OpenFrontier clone to check bot
 grad papers fork reinforce-plus-plus
 cd reinforce-plus-plus
 grad train --plan
-grad papers check
 grad train
 ```
 

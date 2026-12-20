@@ -36,7 +36,6 @@ Run `uv run verify.py swe-rl` from the repository root for an offline check with
 grad papers fork swe-rl
 cd swe-rl
 grad train --plan
-grad papers check
 grad train
 ```
 

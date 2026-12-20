@@ -36,7 +36,6 @@ Run `uv run verify.py agent-r` from the repository root for an offline check wit
 grad papers fork agent-r
 cd agent-r
 grad train --plan
-grad papers check
 grad train
 ```
 

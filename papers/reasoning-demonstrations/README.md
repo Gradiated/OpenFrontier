@@ -36,7 +36,6 @@ Run `uv run verify.py reasoning-demonstrations` from the repository root for an 
 grad papers fork reasoning-demonstrations
 cd reasoning-demonstrations
 grad train --plan
-grad papers check
 grad train
 ```
 

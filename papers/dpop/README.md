@@ -36,7 +36,6 @@ Run `uv run verify.py dpop` from the repository root for an offline check with s
 grad papers fork dpop
 cd dpop
 grad train --plan
-grad papers check
 grad train
 ```
 

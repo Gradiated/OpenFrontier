@@ -36,7 +36,6 @@ Run `uv run verify.py online-difficulty` from the repository root for an offline
 grad papers fork online-difficulty
 cd online-difficulty
 grad train --plan
-grad papers check
 grad train
 ```
 

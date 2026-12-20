@@ -31,7 +31,6 @@ From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFronti
 ```sh
 grad papers fork reward-overoptimization && cd reward-overoptimization
 grad train --plan
-grad papers check
 ```
 
 Open [train.py](train.py) to change the method. Change the comparison in [experiments.py](experiments.py). Start with the synthetic [math-reasoning tasks](../../environments/math-reasoning/tasks.jsonl) and replace them before drawing conclusions. The example uses Qwen3.5-2B and a short training budget. It does not reproduce the published scores.

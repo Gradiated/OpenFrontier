@@ -36,7 +36,6 @@ Run `uv run verify.py mammoth-2` from the repository root for an offline check w
 grad papers fork mammoth-2
 cd mammoth-2
 grad train --plan
-grad papers check
 grad train
 ```
 

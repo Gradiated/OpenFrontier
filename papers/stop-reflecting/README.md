@@ -36,7 +36,6 @@ Run `uv run verify.py stop-reflecting` from the repository root for an offline c
 grad papers fork stop-reflecting
 cd stop-reflecting
 grad train --plan
-grad papers check
 grad train
 ```
 

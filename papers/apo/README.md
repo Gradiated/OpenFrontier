@@ -36,7 +36,6 @@ Run `uv run verify.py apo` from the repository root for an offline check with sy
 grad papers fork apo
 cd apo
 grad train --plan
-grad papers check
 grad train
 ```
 

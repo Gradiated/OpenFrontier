@@ -36,7 +36,6 @@ Run `uv run verify.py draft-thinking` from the repository root for an offline ch
 grad papers fork draft-thinking
 cd draft-thinking
 grad train --plan
-grad papers check
 grad train
 ```
 

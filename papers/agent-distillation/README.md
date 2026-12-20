@@ -36,7 +36,6 @@ Run `uv run verify.py agent-distillation` from the repository root for an offlin
 grad papers fork agent-distillation
 cd agent-distillation
 grad train --plan
-grad papers check
 grad train
 ```
 

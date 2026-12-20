@@ -36,7 +36,6 @@ Run `uv run verify.py sequential-dpo` from the repository root for an offline ch
 grad papers fork sequential-dpo
 cd sequential-dpo
 grad train --plan
-grad papers check
 grad train
 ```
 

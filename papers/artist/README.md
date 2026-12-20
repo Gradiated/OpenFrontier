@@ -36,7 +36,6 @@ Run `uv run verify.py artist` from the repository root for an offline check with
 grad papers fork artist
 cd artist
 grad train --plan
-grad papers check
 grad train
 ```
 

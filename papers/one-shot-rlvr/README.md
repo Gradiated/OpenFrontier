@@ -36,7 +36,6 @@ Run `uv run verify.py one-shot-rlvr` from the repository root for an offline che
 grad papers fork one-shot-rlvr
 cd one-shot-rlvr
 grad train --plan
-grad papers check
 grad train
 ```
 

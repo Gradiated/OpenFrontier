@@ -36,7 +36,6 @@ Run `uv run verify.py openchat` from the repository root for an offline check wi
 grad papers fork openchat
 cd openchat
 grad train --plan
-grad papers check
 grad train
 ```
 

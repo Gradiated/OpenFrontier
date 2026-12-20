@@ -36,7 +36,6 @@ Run `uv run verify.py learning-from-mistakes` from the repository root for an of
 grad papers fork learning-from-mistakes
 cd learning-from-mistakes
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -36,7 +36,6 @@ Run `uv run verify.py sycophancy` from the repository root for an offline check 
 grad papers fork sycophancy
 cd sycophancy
 grad train --plan
-grad papers check
 grad train
 ```
 

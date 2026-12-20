@@ -36,7 +36,6 @@ Run `uv run verify.py olmo-2` from the repository root for an offline check with
 grad papers fork olmo-2
 cd olmo-2
 grad train --plan
-grad papers check
 grad train
 ```
 

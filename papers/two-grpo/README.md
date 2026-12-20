@@ -36,7 +36,6 @@ Run `uv run verify.py two-grpo` from the repository root for an offline check wi
 grad papers fork two-grpo
 cd two-grpo
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -36,7 +36,6 @@ Run `uv run verify.py laser` from the repository root for an offline check with 
 grad papers fork laser
 cd laser
 grad train --plan
-grad papers check
 grad train
 ```
 

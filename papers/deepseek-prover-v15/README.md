@@ -36,7 +36,6 @@ Run `uv run verify.py deepseek-prover-v15` from the repository root for an offli
 grad papers fork deepseek-prover-v15
 cd deepseek-prover-v15
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -31,7 +31,6 @@ From the root of an [OpenFrontier clone](https://github.com/Gradiated/OpenFronti
 ```sh
 grad papers fork recursive-summarization && cd recursive-summarization
 grad train --plan
-grad papers check
 ```
 
 Open [train.py](train.py) to change the method. Start with the synthetic [summaries tasks](../../datasets/summaries/train.jsonl) and replace them before drawing conclusions. The example uses Qwen3.5-2B and a short training budget. It does not reproduce the published scores.

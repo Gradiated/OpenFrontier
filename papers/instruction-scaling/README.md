@@ -36,7 +36,6 @@ Run `uv run verify.py instruction-scaling` from the repository root for an offli
 grad papers fork instruction-scaling
 cd instruction-scaling
 grad train --plan
-grad papers check
 grad train
 ```
 

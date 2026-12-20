@@ -36,7 +36,6 @@ Run `uv run verify.py specialize-reasoners` from the repository root for an offl
 grad papers fork specialize-reasoners
 cd specialize-reasoners
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -36,7 +36,6 @@ Run `uv run verify.py plc-dpo` from the repository root for an offline check wit
 grad papers fork plc-dpo
 cd plc-dpo
 grad train --plan
-grad papers check
 grad train
 ```
 

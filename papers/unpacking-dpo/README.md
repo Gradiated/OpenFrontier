@@ -36,7 +36,6 @@ Run `uv run verify.py unpacking-dpo` from the repository root for an offline che
 grad papers fork unpacking-dpo
 cd unpacking-dpo
 grad train --plan
-grad papers check
 grad train
 ```
 

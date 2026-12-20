@@ -36,7 +36,6 @@ Run `uv run verify.py cac-cot` from the repository root for an offline check wit
 grad papers fork cac-cot
 cd cac-cot
 grad train --plan
-grad papers check
 grad train
 ```
 

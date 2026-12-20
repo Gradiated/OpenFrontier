@@ -36,7 +36,6 @@ Run `uv run verify.py uft` from the repository root for an offline check with sy
 grad papers fork uft
 cd uft
 grad train --plan
-grad papers check
 grad train
 ```
 

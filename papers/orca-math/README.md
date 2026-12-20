@@ -36,7 +36,6 @@ Run `uv run verify.py orca-math` from the repository root for an offline check w
 grad papers fork orca-math
 cd orca-math
 grad train --plan
-grad papers check
 grad train
 ```
 

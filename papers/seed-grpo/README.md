@@ -36,7 +36,6 @@ Run `uv run verify.py seed-grpo` from the repository root for an offline check w
 grad papers fork seed-grpo
 cd seed-grpo
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -36,7 +36,6 @@ Run `uv run verify.py walk-before-run` from the repository root for an offline c
 grad papers fork walk-before-run
 cd walk-before-run
 grad train --plan
-grad papers check
 grad train
 ```
 

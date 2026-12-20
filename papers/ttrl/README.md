@@ -36,7 +36,6 @@ Run `uv run verify.py ttrl` from the repository root for an offline check with s
 grad papers fork ttrl
 cd ttrl
 grad train --plan
-grad papers check
 grad train
 ```
 

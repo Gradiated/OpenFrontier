@@ -36,7 +36,6 @@ Run `uv run verify.py platypus` from the repository root for an offline check wi
 grad papers fork platypus
 cd platypus
 grad train --plan
-grad papers check
 grad train
 ```
 

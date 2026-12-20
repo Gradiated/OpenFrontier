@@ -36,7 +36,6 @@ Run `uv run verify.py cotranslator` from the repository root for an offline chec
 grad papers fork cotranslator
 cd cotranslator
 grad train --plan
-grad papers check
 grad train
 ```
 

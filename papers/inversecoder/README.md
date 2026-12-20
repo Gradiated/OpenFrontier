@@ -36,7 +36,6 @@ Run `uv run verify.py inversecoder` from the repository root for an offline chec
 grad papers fork inversecoder
 cd inversecoder
 grad train --plan
-grad papers check
 grad train
 ```
 

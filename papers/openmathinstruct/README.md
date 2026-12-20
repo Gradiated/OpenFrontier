@@ -36,7 +36,6 @@ Run `uv run verify.py openmathinstruct` from the repository root for an offline 
 grad papers fork openmathinstruct
 cd openmathinstruct
 grad train --plan
-grad papers check
 grad train
 ```
 

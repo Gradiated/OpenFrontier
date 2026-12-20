@@ -36,7 +36,6 @@ Run `uv run verify.py instruction-backtranslation` from the repository root for 
 grad papers fork instruction-backtranslation
 cd instruction-backtranslation
 grad train --plan
-grad papers check
 grad train
 ```
 

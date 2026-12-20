@@ -36,7 +36,6 @@ Run `uv run verify.py gapo` from the repository root for an offline check with s
 grad papers fork gapo
 cd gapo
 grad train --plan
-grad papers check
 grad train
 ```
 

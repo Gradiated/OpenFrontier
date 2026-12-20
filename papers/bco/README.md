@@ -36,7 +36,6 @@ Run `uv run verify.py bco` from the repository root for an offline check with sy
 grad papers fork bco
 cd bco
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -36,7 +36,6 @@ Run `uv run verify.py cross-language-code` from the repository root for an offli
 grad papers fork cross-language-code
 cd cross-language-code
 grad train --plan
-grad papers check
 grad train
 ```
 

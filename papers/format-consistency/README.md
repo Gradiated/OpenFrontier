@@ -36,7 +36,6 @@ Run `uv run verify.py format-consistency` from the repository root for an offlin
 grad papers fork format-consistency
 cd format-consistency
 grad train --plan
-grad papers check
 grad train
 ```
 

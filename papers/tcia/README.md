@@ -36,7 +36,6 @@ Run `uv run verify.py tcia` from the repository root for an offline check with s
 grad papers fork tcia
 cd tcia
 grad train --plan
-grad papers check
 grad train
 ```
 

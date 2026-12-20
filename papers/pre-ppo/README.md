@@ -36,7 +36,6 @@ Run `uv run verify.py pre-ppo` from the repository root for an offline check wit
 grad papers fork pre-ppo
 cd pre-ppo
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -36,7 +36,6 @@ Run `uv run verify.py reasonrank` from the repository root for an offline check 
 grad papers fork reasonrank
 cd reasonrank
 grad train --plan
-grad papers check
 grad train
 ```
 

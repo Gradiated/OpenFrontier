@@ -36,7 +36,6 @@ Run `uv run verify.py metamath` from the repository root for an offline check wi
 grad papers fork metamath
 cd metamath
 grad train --plan
-grad papers check
 grad train
 ```
 

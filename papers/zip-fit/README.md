@@ -36,7 +36,6 @@ Run `uv run verify.py zip-fit` from the repository root for an offline check wit
 grad papers fork zip-fit
 cd zip-fit
 grad train --plan
-grad papers check
 grad train
 ```
 

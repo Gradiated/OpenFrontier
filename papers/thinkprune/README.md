@@ -36,7 +36,6 @@ Run `uv run verify.py thinkprune` from the repository root for an offline check 
 grad papers fork thinkprune
 cd thinkprune
 grad train --plan
-grad papers check
 grad train
 ```
 

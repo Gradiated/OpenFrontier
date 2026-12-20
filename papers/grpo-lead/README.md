@@ -36,7 +36,6 @@ Run `uv run verify.py grpo-lead` from the repository root for an offline check w
 grad papers fork grpo-lead
 cd grpo-lead
 grad train --plan
-grad papers check
 grad train
 ```
 

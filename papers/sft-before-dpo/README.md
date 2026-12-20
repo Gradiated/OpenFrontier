@@ -36,7 +36,6 @@ Run `uv run verify.py sft-before-dpo` from the repository root for an offline ch
 grad papers fork sft-before-dpo
 cd sft-before-dpo
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -36,7 +36,6 @@ Run `uv run verify.py reference-policies` from the repository root for an offlin
 grad papers fork reference-policies
 cd reference-policies
 grad train --plan
-grad papers check
 grad train
 ```
 

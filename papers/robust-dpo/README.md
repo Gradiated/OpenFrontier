@@ -36,7 +36,6 @@ Run `uv run verify.py robust-dpo` from the repository root for an offline check 
 grad papers fork robust-dpo
 cd robust-dpo
 grad train --plan
-grad papers check
 grad train
 ```
 

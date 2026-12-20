@@ -1,7 +1,7 @@
 # Working in this fork
 
 - Read README.md and paper.toml. The editable method lives in train.py. Add named keyword arguments in experiments.py or write a loop using the functions in training.py. Keep experiments.py importable without side effects. Keep a baseline when testing a change.
-- Use `--experiment NAME` on check, train and eval --latest to keep separate comparisons. Run `grad train --plan --json` for a static plan. Python entrypoints use the installed grad CLI for planning. Run `grad papers check` to exercise local code on synthetic inputs after reviewing it.
+- Use `--experiment NAME` with `grad train` and `grad eval --latest` to keep separate comparisons. Run `grad train --plan --json` for a static plan. Python entrypoints use the installed grad CLI for planning.
 - Check dataset in paper.toml. Offline training reads datasets/NAME/train.jsonl without a sandbox. Keep prompt, answer and method-specific fields when replacing the data. A Python environment can also read a compatible dataset.
 - Each environment is a Harbor package. After changing training rows, run `uv run pack_harbor.py environments/NAME` before sharing the portable task. Review public inputs, reference solutions and tests.
 - Replace training tasks in environments/ or select a different environment in paper.toml. Keep held-out benchmark data out of training.

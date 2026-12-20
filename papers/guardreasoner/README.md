@@ -36,7 +36,6 @@ Run `uv run verify.py guardreasoner` from the repository root for an offline che
 grad papers fork guardreasoner
 cd guardreasoner
 grad train --plan
-grad papers check
 grad train
 ```
 

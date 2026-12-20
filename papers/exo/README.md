@@ -36,7 +36,6 @@ Run `uv run verify.py exo` from the repository root for an offline check with sy
 grad papers fork exo
 cd exo
 grad train --plan
-grad papers check
 grad train
 ```
 

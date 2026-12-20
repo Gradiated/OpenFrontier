@@ -36,7 +36,6 @@ Run `uv run verify.py frugal-reasoning` from the repository root for an offline 
 grad papers fork frugal-reasoning
 cd frugal-reasoning
 grad train --plan
-grad papers check
 grad train
 ```
 

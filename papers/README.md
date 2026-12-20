@@ -7,7 +7,7 @@ grad papers list
 grad papers fork dr-grpo && cd dr-grpo && grad train --plan
 ```
 
-Git fetches the latest OpenFrontier commit. Planning reads local files without signing in or running Python. Review the code, then run `grad papers check` with [uv](https://docs.astral.sh/uv/) installed. It exercises the update with synthetic responses and the Python SDK. The fork’s `requirements.txt` pins the published SDK used to test that revision. Examples marked `torch = true` use PyTorch for the loss.
+Git fetches the latest OpenFrontier commit. Planning reads local files without signing in or running Python. Review the code and install [uv](https://docs.astral.sh/uv/) before training. The fork’s `requirements.txt` pins the published SDK used to test that revision. Examples marked `torch = true` use PyTorch for the loss.
 
 ## What to fork
 
@@ -68,7 +68,6 @@ Inside the Dr. GRPO fork, try these in order.
 ```sh
 grad train --plan
 grad train --experiment ablation --plan
-grad papers check --experiment ablation
 grad train --experiment ablation
 grad datasets import benchmark math500
 grad eval --latest --experiment ablation --limit 8 --plan

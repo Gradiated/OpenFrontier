@@ -36,7 +36,6 @@ Run `uv run verify.py luspo` from the repository root for an offline check with 
 grad papers fork luspo
 cd luspo
 grad train --plan
-grad papers check
 grad train
 ```
 

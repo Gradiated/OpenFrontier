@@ -36,7 +36,6 @@ Run `uv run verify.py opencodeinterpreter` from the repository root for an offli
 grad papers fork opencodeinterpreter
 cd opencodeinterpreter
 grad train --plan
-grad papers check
 grad train
 ```
 

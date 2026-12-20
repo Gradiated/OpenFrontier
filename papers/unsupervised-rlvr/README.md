@@ -36,7 +36,6 @@ Run `uv run verify.py unsupervised-rlvr` from the repository root for an offline
 grad papers fork unsupervised-rlvr
 cd unsupervised-rlvr
 grad train --plan
-grad papers check
 grad train
 ```
 

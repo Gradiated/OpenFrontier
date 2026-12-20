@@ -36,7 +36,6 @@ Run `uv run verify.py infinitymath` from the repository root for an offline chec
 grad papers fork infinitymath
 cd infinitymath
 grad train --plan
-grad papers check
 grad train
 ```
 

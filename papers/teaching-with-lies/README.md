@@ -36,7 +36,6 @@ Run `uv run verify.py teaching-with-lies` from the repository root for an offlin
 grad papers fork teaching-with-lies
 cd teaching-with-lies
 grad train --plan
-grad papers check
 grad train
 ```
 

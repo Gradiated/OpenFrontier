@@ -36,7 +36,6 @@ Run `uv run verify.py thinkpo` from the repository root for an offline check wit
 grad papers fork thinkpo
 cd thinkpo
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -36,7 +36,6 @@ Run `uv run verify.py ilr-dpo` from the repository root for an offline check wit
 grad papers fork ilr-dpo
 cd ilr-dpo
 grad train --plan
-grad papers check
 grad train
 ```
 

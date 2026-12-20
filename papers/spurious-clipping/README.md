@@ -36,7 +36,6 @@ Run `uv run verify.py spurious-clipping` from the repository root for an offline
 grad papers fork spurious-clipping
 cd spurious-clipping
 grad train --plan
-grad papers check
 grad train
 ```
 

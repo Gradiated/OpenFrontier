@@ -36,7 +36,6 @@ Run `uv run verify.py mc-grpo` from the repository root for an offline check wit
 grad papers fork mc-grpo
 cd mc-grpo
 grad train --plan
-grad papers check
 grad train
 ```
 

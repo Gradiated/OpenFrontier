@@ -36,7 +36,6 @@ Run `uv run verify.py stable-efficient-rl` from the repository root for an offli
 grad papers fork stable-efficient-rl
 cd stable-efficient-rl
 grad train --plan
-grad papers check
 grad train
 ```
 

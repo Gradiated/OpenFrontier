@@ -36,7 +36,6 @@ Run `uv run verify.py magicoder` from the repository root for an offline check w
 grad papers fork magicoder
 cd magicoder
 grad train --plan
-grad papers check
 grad train
 ```
 

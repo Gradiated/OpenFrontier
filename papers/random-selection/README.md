@@ -36,7 +36,6 @@ Run `uv run verify.py random-selection` from the repository root for an offline 
 grad papers fork random-selection
 cd random-selection
 grad train --plan
-grad papers check
 grad train
 ```
 

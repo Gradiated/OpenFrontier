@@ -36,7 +36,6 @@ Run `uv run verify.py qwen` from the repository root for an offline check with s
 grad papers fork qwen
 cd qwen
 grad train --plan
-grad papers check
 grad train
 ```
 

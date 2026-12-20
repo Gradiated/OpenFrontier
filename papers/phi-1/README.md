@@ -36,7 +36,6 @@ Run `uv run verify.py phi-1` from the repository root for an offline check with 
 grad papers fork phi-1
 cd phi-1
 grad train --plan
-grad papers check
 grad train
 ```
 

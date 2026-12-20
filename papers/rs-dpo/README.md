@@ -36,7 +36,6 @@ Run `uv run verify.py rs-dpo` from the repository root for an offline check with
 grad papers fork rs-dpo
 cd rs-dpo
 grad train --plan
-grad papers check
 grad train
 ```
 

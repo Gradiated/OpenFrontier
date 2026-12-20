@@ -36,7 +36,6 @@ Run `uv run verify.py pspo` from the repository root for an offline check with s
 grad papers fork pspo
 cd pspo
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -36,7 +36,6 @@ Run `uv run verify.py teacher-compatibility` from the repository root for an off
 grad papers fork teacher-compatibility
 cd teacher-compatibility
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -36,7 +36,6 @@ Run `uv run verify.py modpo` from the repository root for an offline check with 
 grad papers fork modpo
 cd modpo
 grad train --plan
-grad papers check
 grad train
 ```
 

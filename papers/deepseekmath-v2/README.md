@@ -36,7 +36,6 @@ Run `uv run verify.py deepseekmath-v2` from the repository root for an offline c
 grad papers fork deepseekmath-v2
 cd deepseekmath-v2
 grad train --plan
-grad papers check
 grad train
 ```
 

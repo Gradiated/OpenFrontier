@@ -36,7 +36,6 @@ Run `uv run verify.py igrpo` from the repository root for an offline check with 
 grad papers fork igrpo
 cd igrpo
 grad train --plan
-grad papers check
 grad train
 ```
 

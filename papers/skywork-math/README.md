@@ -36,7 +36,6 @@ Run `uv run verify.py skywork-math` from the repository root for an offline chec
 grad papers fork skywork-math
 cd skywork-math
 grad train --plan
-grad papers check
 grad train
 ```
 

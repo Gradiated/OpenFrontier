@@ -36,7 +36,6 @@ Run `uv run verify.py adversarial-sft` from the repository root for an offline c
 grad papers fork adversarial-sft
 cd adversarial-sft
 grad train --plan
-grad papers check
 grad train
 ```
 

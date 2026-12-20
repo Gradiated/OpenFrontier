@@ -36,7 +36,6 @@ Run `uv run verify.py overconfident-errors` from the repository root for an offl
 grad papers fork overconfident-errors
 cd overconfident-errors
 grad train --plan
-grad papers check
 grad train
 ```
 

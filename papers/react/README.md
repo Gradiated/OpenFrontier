@@ -31,7 +31,6 @@ Run `uv run verify.py react` in an OpenFrontier clone to check both the default 
 grad papers fork react
 cd react
 grad train --plan
-grad papers check
 grad train
 ```
 

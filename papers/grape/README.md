@@ -36,7 +36,6 @@ Run `uv run verify.py grape` from the repository root for an offline check with 
 grad papers fork grape
 cd grape
 grad train --plan
-grad papers check
 grad train
 ```
 

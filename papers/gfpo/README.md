@@ -36,7 +36,6 @@ Run `uv run verify.py gfpo` from the repository root for an offline check with s
 grad papers fork gfpo
 cd gfpo
 grad train --plan
-grad papers check
 grad train
 ```
 

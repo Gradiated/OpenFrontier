@@ -36,7 +36,6 @@ Run `uv run verify.py discopop` from the repository root for an offline check wi
 grad papers fork discopop
 cd discopop
 grad train --plan
-grad papers check
 grad train
 ```
 

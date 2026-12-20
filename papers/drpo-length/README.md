@@ -36,7 +36,6 @@ Run `uv run verify.py drpo-length` from the repository root for an offline check
 grad papers fork drpo-length
 cd drpo-length
 grad train --plan
-grad papers check
 grad train
 ```
 

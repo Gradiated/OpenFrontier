@@ -36,7 +36,6 @@ Run `uv run verify.py concise-self-training` from the repository root for an off
 grad papers fork concise-self-training
 cd concise-self-training
 grad train --plan
-grad papers check
 grad train
 ```
 

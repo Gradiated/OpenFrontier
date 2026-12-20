@@ -36,7 +36,6 @@ Run `uv run verify.py exploration-confidence` from the repository root for an of
 grad papers fork exploration-confidence
 cd exploration-confidence
 grad train --plan
-grad papers check
 grad train
 ```
 

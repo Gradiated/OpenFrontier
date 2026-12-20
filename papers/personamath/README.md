@@ -36,7 +36,6 @@ Run `uv run verify.py personamath` from the repository root for an offline check
 grad papers fork personamath
 cd personamath
 grad train --plan
-grad papers check
 grad train
 ```
 

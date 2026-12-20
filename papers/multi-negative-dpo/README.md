@@ -36,7 +36,6 @@ Run `uv run verify.py multi-negative-dpo` from the repository root for an offlin
 grad papers fork multi-negative-dpo
 cd multi-negative-dpo
 grad train --plan
-grad papers check
 grad train
 ```
 

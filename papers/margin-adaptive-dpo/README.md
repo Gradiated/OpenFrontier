@@ -36,7 +36,6 @@ Run `uv run verify.py margin-adaptive-dpo` from the repository root for an offli
 grad papers fork margin-adaptive-dpo
 cd margin-adaptive-dpo
 grad train --plan
-grad papers check
 grad train
 ```
 

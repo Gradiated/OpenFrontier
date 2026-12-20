@@ -36,7 +36,6 @@ Run `uv run verify.py sppo` from the repository root for an offline check with s
 grad papers fork sppo
 cd sppo
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -36,7 +36,6 @@ Run `uv run verify.py llama-3` from the repository root for an offline check wit
 grad papers fork llama-3
 cd llama-3
 grad train --plan
-grad papers check
 grad train
 ```
 

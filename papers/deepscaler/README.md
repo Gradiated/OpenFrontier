@@ -38,7 +38,6 @@ Run `uv run verify.py deepscaler` in an OpenFrontier clone to check both the def
 grad papers fork deepscaler
 cd deepscaler
 grad train --plan
-grad papers check
 grad train
 ```
 

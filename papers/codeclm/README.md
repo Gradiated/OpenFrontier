@@ -36,7 +36,6 @@ Run `uv run verify.py codeclm` from the repository root for an offline check wit
 grad papers fork codeclm
 cd codeclm
 grad train --plan
-grad papers check
 grad train
 ```
 

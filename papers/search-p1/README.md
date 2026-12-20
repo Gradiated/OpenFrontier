@@ -36,7 +36,6 @@ Run `uv run verify.py search-p1` from the repository root for an offline check w
 grad papers fork search-p1
 cd search-p1
 grad train --plan
-grad papers check
 grad train
 ```
 

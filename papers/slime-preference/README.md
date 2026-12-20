@@ -36,7 +36,6 @@ Run `uv run verify.py slime-preference` from the repository root for an offline 
 grad papers fork slime-preference
 cd slime-preference
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -36,7 +36,6 @@ Run `uv run verify.py sweet-spot` from the repository root for an offline check 
 grad papers fork sweet-spot
 cd sweet-spot
 grad train --plan
-grad papers check
 grad train
 ```
 

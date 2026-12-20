@@ -36,7 +36,6 @@ Run `uv run verify.py pinch` from the repository root for an offline check with 
 grad papers fork pinch
 cd pinch
 grad train --plan
-grad papers check
 grad train
 ```
 

@@ -36,7 +36,6 @@ Run `uv run verify.py implicit-reward-bridge` from the repository root for an of
 grad papers fork implicit-reward-bridge
 cd implicit-reward-bridge
 grad train --plan
-grad papers check
 grad train
 ```
 

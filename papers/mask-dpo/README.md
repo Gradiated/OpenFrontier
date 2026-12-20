@@ -36,7 +36,6 @@ Run `uv run verify.py mask-dpo` from the repository root for an offline check wi
 grad papers fork mask-dpo
 cd mask-dpo
 grad train --plan
-grad papers check
 grad train
 ```
 

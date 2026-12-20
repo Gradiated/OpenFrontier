@@ -36,7 +36,6 @@ Run `uv run verify.py step-dpo` from the repository root for an offline check wi
 grad papers fork step-dpo
 cd step-dpo
 grad train --plan
-grad papers check
 grad train
 ```
 

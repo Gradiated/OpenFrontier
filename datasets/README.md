@@ -1,6 +1,6 @@
 # Training records
 
-Run `grad datasets pull grad/preferences` to get a local copy. To train with it, set `dataset = "preferences"` in a fork’s `paper.toml` and run `grad train --plan` followed by `grad papers check`. The plan reads the file without uploading it. Changes to `train.jsonl` change the input hash.
+Run `grad datasets pull grad/preferences` to get a local copy. To train with it, set `dataset = "preferences"` in a fork’s `paper.toml` and run `grad train --plan`. The plan reads the file without uploading it. Changes to `train.jsonl` change the input hash.
 
 - [Instructions](instructions/train.jsonl) need a prompt and an answer. Extra fields are available on `task.metadata`.
 - [Preferences](preferences/train.jsonl) also need a rejected answer. [Ranked answers](ranked-answers/train.jsonl) include candidate replies and synthetic rewards.

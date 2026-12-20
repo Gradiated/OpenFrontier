@@ -36,7 +36,6 @@ Run `uv run verify.py deita` from the repository root for an offline check with 
 grad papers fork deita
 cd deita
 grad train --plan
-grad papers check
 grad train
 ```
 

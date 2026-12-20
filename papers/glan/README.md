@@ -36,7 +36,6 @@ Run `uv run verify.py glan` from the repository root for an offline check with s
 grad papers fork glan
 cd glan
 grad train --plan
-grad papers check
 grad train
 ```
 

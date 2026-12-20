@@ -36,7 +36,6 @@ Run `uv run verify.py nca` from the repository root for an offline check with sy
 grad papers fork nca
 cd nca
 grad train --plan
-grad papers check
 grad train
 ```
 
