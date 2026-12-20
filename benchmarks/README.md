@@ -4,7 +4,7 @@ A benchmark answers a question about a model or agent. Can it solve held-out mat
 
 A single task can belong to multiple [datasets](https://docs.harborframework.com/datasets/create-a-dataset). For example, a fast check on every commit might use ten tasks from a longer nightly suite. Both can point to the same tasks. A paper can train on [math reasoning](../environments/math-reasoning/) and evaluate on both [MATH500](math500/) and [GSM8K](gsm8k/). Keep held-out examples out of training.
 
-Direct benchmarks keep the source repository, configuration, commit, split, score name and validator in the same file as sampling settings. Choose a supported validator in that file. [Read the grading code](https://github.com/Gradiated/grad/blob/102f8131c517e07b1daa9f037857873c4ecf8c23/cli/src/commands/benchmark.py) or edit [score.py](score.py) for the Harbor export. Grad never imports a downloaded Python grader during planning.
+Direct benchmarks keep the source repository, configuration, commit, split, score name and validator in the same file as sampling settings. Choose a supported validator in that file. [Read the grading code](https://github.com/Gradiated/grad/blob/de7686a25d3d74dc1d855980c2a4f98e52a184a2/cli/src/commands/benchmark.py) or edit [score.py](score.py) for the Harbor export. Grad never imports a downloaded Python grader during planning.
 
 Import the full benchmark once into a fresh Grad dataset. The sampler checks the import job for version 1 against the pinned source. Later versions may include extra rows. If you appended data, select the original import with `--dataset-version 1`. For a quick comparison, put `--limit 8` on `grad eval` and leave the import complete.
 
