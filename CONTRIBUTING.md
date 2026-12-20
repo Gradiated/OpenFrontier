@@ -10,6 +10,8 @@ A good contribution makes one research question easier to test. Small fixes to l
 4. Write a test for something that could silently go wrong. For example, [DPO](papers/dpo/test_objective.py) checks the direction of the gradient and [Dr. GRPO](papers/dr-grpo/test_objective.py) checks the penalty per token.
 5. Add an entry to [papers/INDEX.md](papers/INDEX.md). Leave the historical citation ranking intact. Run `uv run verify.py YOUR-PAPER` from the repository root. Run `uv run verify.py all` for changes to shared code. Some examples install PyTorch.
 
+CI always checks the catalog. It runs edited papers and papers that use a changed dataset, environment or benchmark. Resource changes also run the Docker Harbor tests. Shared code, CI changes and unrecognized paths trigger the full suite. README and documentation edits only need the catalog and CI selector tests.
+
 ## Manifest compatibility
 
 Run `grad run train.py --plan` inside a fork to inspect the arguments. Planning runs local code. `grad run train.py --check` exercises the training loop with synthetic responses.
