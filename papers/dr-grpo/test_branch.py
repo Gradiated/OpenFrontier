@@ -3,11 +3,11 @@
 import contextlib
 import io
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from experiments import variants
 from runtime.driver import compare
-from train import train
+from train import DRIVER, checkpoint, train
 
 
 class BranchTest(unittest.TestCase):
@@ -31,16 +31,28 @@ class BranchTest(unittest.TestCase):
             driver="dr-grpo-v1",
         )
         with (
-            patch("runtime.launch.branch", return_value={**parent, **overrides}),
+            patch("grad.project.branch", return_value={**parent, **overrides}),
             contextlib.redirect_stdout(io.StringIO()),
         ):
             return compare(
                 train,
                 name="dr-grpo",
                 runs=variants,
+                checkpoint_driver=DRIVER,
                 preview=True,
                 **{**settings, "steps": 4, "group_size": 8},
             )
+
+    def test_save_only_selected_steps_with_the_next_task_cursor(self):
+        trainer = Mock(step=31)
+        checkpoint(trainer, 35, 100)
+        trainer.save_state.assert_not_called()
+        trainer.step = 32
+        checkpoint(trainer, 37, 100)
+        trainer.save_state.assert_called_once_with(
+            "step-32", metadata={"driver": DRIVER, "cursor": 37}
+        )
+        trainer.save_state.return_value.result.assert_called_once_with()
 
     def test_one_child_and_remaining_budget(self):
         plan = self.plan()
