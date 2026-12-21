@@ -5,6 +5,17 @@ import grad
 from grad.training import DEFAULT_SAMPLING, normalized_ppo, rollouts, update
 
 
+DRIVER = "dr-grpo-v1"
+
+
+def checkpoint(trainer, cursor, total):
+    """Checkpoint completed updates only. Synthetic trainers have no state."""
+    if hasattr(trainer, "save_state") and trainer.step in {2, 32, total}:
+        trainer.save_state(
+            f"step-{trainer.step}", metadata={"driver": DRIVER, "cursor": cursor}
+        ).result()
+
+
 def objective(groups, *, max_tokens, standardize=False, fixed_length=True):
     estimator = (
         grad.advantages.GroupStd() if standardize else grad.advantages.GroupMean()
@@ -23,13 +34,16 @@ def train(
     *,
     env,
     steps=4,
+    start=0,
+    cursor=0,
     sampling=DEFAULT_SAMPLING,
     standardize=False,
     fixed_length=True,
 ):
-    updates = 0
-    for step in range(steps):
-        groups = rollouts(trainer, env, tasks, sampling, step)
+    # A tied batch advances the task cursor without consuming an optimizer step.
+    updates = start
+    for index in range(cursor, cursor + 4 * (steps - start)):
+        groups = rollouts(trainer, env, tasks, sampling, index)
         lengths = {}
         for reward, label in [(1, "correct_tokens"), (0, "incorrect_tokens")]:
             sizes = [
@@ -51,13 +65,18 @@ def train(
                 trainer, batch, loss, "rl", reward=grad.mean_reward(groups), **lengths
             )
             updates += 1
-    if not updates:
-        raise ValueError("No mixed rewards. Check your tasks or increase max_tokens.")
+            checkpoint(trainer, index + 1, steps)
+            if updates == steps:
+                return
+    if updates < steps:
+        raise ValueError(
+            "Too few mixed rewards. Check your tasks or increase max_tokens."
+        )
 
 
 def main(runs=None, *, max_tokens=256):
     from runtime import run
-    from experiments import variants
+    from experiments import fork_files, variants
 
     if runs is None:
         runs = {"grpo": variants["grpo"], "dr-grpo": variants["dr-grpo"]}
@@ -65,6 +84,8 @@ def main(runs=None, *, max_tokens=256):
         train,
         runs=runs,
         name="dr-grpo",
+        checkpoint_driver=DRIVER,
+        fork_files=fork_files,
         model="qwen/qwen3.5-2b",
         dataset="math-reasoning",
         environment="math-reasoning",

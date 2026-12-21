@@ -8,6 +8,7 @@ import argparse
 import re
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 
@@ -53,6 +54,9 @@ def check_catalog(folders):
         raise ValueError("List every paper exactly once in papers/INDEX.md")
     citations = {}
     for folder in folders:
+        project = tomllib.loads((folder / "grad.toml").read_text())["project"]
+        if project.get("name") != folder.name:
+            raise ValueError(f"{folder} needs a matching Grad project name")
         for entry in folder.rglob("*"):
             if entry.is_symlink() and not entry.exists():
                 raise ValueError(f"Broken dependency: {entry}")
